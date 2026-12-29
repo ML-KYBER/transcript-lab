@@ -1,0 +1,57 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "transcript-lab"
+version = "1.0.0"
+description = "Transcribe a recording four times, find where the passes disagree and settle each dispute against the audio."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["transcription", "speech recognition", "whisper", "parakeet", "mlx", "speaker attribution"]
+classifiers = [
+    "Environment :: Console",
+    "Operating System :: MacOS",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+]
+dependencies = [
+    "numpy>=2.0",
+    "librosa>=1.0",
+    "scikit-learn>=1.9",
+]
+
+[project.optional-dependencies]
+mlx = [
+    "parakeet-mlx>=0.7; sys_platform == 'darwin' and platform_machine == 'arm64'",
+    "mlx-whisper>=0.4.3; sys_platform == 'darwin' and platform_machine == 'arm64'",
+]
+dev = [
+    "pytest>=8",
+    "ruff>=0.9",
+]
+figures = [
+    "matplotlib>=3.9",
+]
+
+[project.scripts]
+tlab = "transcript_lab.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/transcript_lab"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 140
+target-version = "py312"
+src = ["src", "tests", "tools", "demo"]
+extend-exclude = ["._*"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "W"]
+ignore = ["E731", "E741"]

@@ -1,0 +1,91 @@
+import argparse
+import json
+import os
+from collections import Counter
+
+from .passes import align, load_all, names, platform_words, ts, window
+
+
+def bound(oc, x, side):
+    c = []
+    for tag, i1, i2, j1, j2 in oc:
+        if not (i1 <= x <= i2):
+            continue
+        if tag == "equal":
+            c.append(j1 + (x - i1))
+        elif x == i1:
+            c.append(j1)
+        elif x == i2:
+            c.append(j2)
+        else:
+            c.append(j1 if side == "s" else j2)
+    return min(c) if side == "s" else max(c)
+
+
+def short(s, n=150):
+    return s if len(s) <= n else s[:n] + "..."
+
+
+def disputed(ops, asr, size):
+    mark = [set() for _ in range(size + 1)]
+    for n in asr:
+        for tag, i1, i2, _, _ in ops[n]:
+            if tag != "equal":
+                for k in range(i1, max(i2, i1 + 1)):
+                    mark[min(k, size)].add(n)
+    regions, k = [], 0
+    while k <= size:
+        if mark[k]:
+            s = k
+            while k <= size and mark[k]:
+                k += 1
+            regions.append((s, min(k, size)))
+        else:
+            k += 1
+    return regions
+
+
+def main(argv=None, prog=None):
+    ap = argparse.ArgumentParser(prog=prog, description="List every region where the passes disagree, with the "
+                                 "passes that differ. Writes WORK/regions.json.")
+    ap.add_argument("work")
+    ap.add_argument("--ref", default=None, help="the pass the others are aligned to, default the first")
+    ap.add_argument("--platform", default=None, help="the platform's .docx, shown as an extra opinion (pl)")
+    ap.add_argument("--all", action="store_true", help="also show regions where only one pass differs")
+    ap.add_argument("--span", default=None, help="mm:ss-mm:ss")
+    a = ap.parse_args(argv)
+    P = load_all(a.work)
+    ref_name = a.ref or names(a.work)[0]
+    ref = P.pop(ref_name)
+    if a.platform:
+        P["pl"] = platform_words(a.platform)
+    asr = [n for n in P if n != "pl"]
+    ops = {n: align(ref, h) for n, h in P.items()}
+    N = len(ref)
+    lo, hi = window(a.span) if a.span else (0, 1e9)
+    out, cnt = [], Counter()
+    for s, e in disputed(ops, asr, N):
+        t0 = ref[min(s, N - 1)]["s"]
+        r = {"t": round(t0, 2), "ref": " ".join(w["n"] for w in ref[s:e]),
+             "pre": " ".join(w["n"] for w in ref[max(0, s - 4):s]), "post": " ".join(w["n"] for w in ref[e:e + 4])}
+        for n, oc in ops.items():
+            r[n] = " ".join(w["n"] for w in P[n][bound(oc, s, "s"):bound(oc, e, "e")])
+        r["differ"] = [n for n in asr if r[n] != r["ref"]]
+        out.append(r)
+        key = "+".join(r["differ"])
+        cnt[key] += 1
+        if not (lo <= t0 < hi) or (len(r["differ"]) < 2 and not a.all):
+            continue
+        alts = {}
+        for n in P:
+            alts.setdefault(r[n], []).append(n)
+        alt = " | ".join(f"{'/'.join(v)}: {short(k) if k else '(nothing)'}" for k, v in alts.items() if k != r["ref"])
+        print(f"{ts(t0)} [{key}] ...{r['pre']} [{short(r['ref']) or '(nothing)'}] {r['post']}...  -> {alt}")
+    json.dump({"ref": ref_name, "regions": out}, open(os.path.join(a.work, "regions.json"), "w", encoding="utf8"),
+              ensure_ascii=False, indent=1)
+    print(f"\nreference {ref_name}, {N} words, {len(out)} regions. Passes that differ: "
+          + ", ".join(f"{k} {v}" for k, v in cnt.most_common()))
+
+
+if __name__ == "__main__":
+    main()
