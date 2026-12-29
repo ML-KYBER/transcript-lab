@@ -1,12 +1,13 @@
 import argparse
 import difflib
 import math
+import os
 import re
 import sys
 import zipfile
 from xml.sax.saxutils import escape
 
-from .passes import TEMPLATE, load_all, norm, read_final
+from .passes import TEMPLATE, document_xml, load_all, norm, read_final
 
 
 def mmss(x):
@@ -42,13 +43,20 @@ def main(argv=None, prog=None):
                 tmap.setdefault(i + d, h[j + d])
     for k, t in enumerate(turns):
         idx = [i for i, o in enumerate(owner) if o == k and i in tmap]
-        if not idx:
-            sys.exit(f"turn {k + 1} ({t['sp']}) matches no pass")
-        t["s"], t["e"] = tmap[idx[0]]["s"], tmap[idx[-1]]["e"]
+        t["s"], t["e"] = (tmap[idx[0]]["s"], tmap[idx[-1]]["e"]) if idx else (None, None)
         t["cov"] = len(idx) / max(1, owner.count(k))
-    zin = zipfile.ZipFile(template)
-    doc = zin.read("word/document.xml").decode("utf8")
+    if all(t["s"] is None for t in turns):
+        sys.exit("no turn matches any pass: is this the right work folder?")
+    for k, t in enumerate(turns):
+        if t["s"] is None:
+            before = [u["e"] for u in turns[:k] if u["e"] is not None]
+            t["s"] = t["e"] = before[-1] if before else next(u["s"] for u in turns[k:] if u["s"] is not None)
+    doc = document_xml(template)
+    with zipfile.ZipFile(template) as zin:
+        parts_in = [(item, zin.read(item.filename)) for item in zin.infolist() if not item.filename.endswith("/")]
     body = doc.index("<w:body>") + len("<w:body>")
+    if not re.match(r"\s*<w:p[ >]", doc[body:]):
+        sys.exit(f"{template} must start with a heading paragraph")
     head_end = doc.index("</w:p>", body) + len("</w:p>")
     head = doc[body:head_end]
     if a.title:
@@ -67,20 +75,20 @@ def main(argv=None, prog=None):
             parts.append(empty)
     parts.pop()
     parts.append(sect)
-    zout = zipfile.ZipFile(a.out, "w", zipfile.ZIP_DEFLATED)
-    for item in zin.infolist():
-        if item.filename.endswith("/"):
-            continue
-        data = zin.read(item.filename)
-        if item.filename == "word/document.xml":
-            data = "".join(parts).encode("utf8")
-        elif item.filename == "docProps/core.xml" and a.title:
-            data = re.sub(r"<dc:title>[^<]*</dc:title>|<dc:title/>", lambda m: f"<dc:title>{new}</dc:title>",
-                          data.decode("utf8")).encode("utf8")
-        zout.writestr(item, data)
-    zout.close()
+    unfinished = a.out + ".part"
+    with zipfile.ZipFile(unfinished, "w", zipfile.ZIP_DEFLATED) as zout:
+        for item, data in parts_in:
+            if item.filename == "word/document.xml":
+                data = "".join(parts).encode("utf8")
+            elif item.filename == "docProps/core.xml" and a.title:
+                data = re.sub(r"<dc:title>[^<]*</dc:title>|<dc:title/>", lambda m: f"<dc:title>{new}</dc:title>",
+                              data.decode("utf8")).encode("utf8")
+            zout.writestr(item, data)
+    os.replace(unfinished, a.out)
     for t in turns:
         flag = "" if t["cov"] > 0.8 else "   <- few words matched, check this time"
+        if not t["cov"]:
+            flag = "   <- no words matched, the time is borrowed from the turn beside it"
         print(f"{t['sp'][:20]:20s} {mmss(t['s'])}-{mmss(t['e'])}  {len(t['paras'])} para  {t['cov']:.0%}{flag}")
     print(f"{len(turns)} turns, {sum(len(p.split()) for t in turns for p in t['paras'])} words -> {a.out}")
 
