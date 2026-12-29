@@ -1,3 +1,4 @@
+import argparse
 import difflib
 import html
 import json
@@ -170,7 +171,11 @@ TRAPS = [
 ]
 
 
-def main():
+def main(argv=None):
+    ap = argparse.ArgumentParser(description="Score the platform transcript, the four passes and the finished "
+                                 "transcript of the demo against the answer key.")
+    ap.add_argument("--out", default=path("results.json"))
+    a = ap.parse_args(argv)
     timeline = json.load(open(path("key", "timeline.json"), encoding="utf8"))
     cast = [c["name"] for c in timeline["cast"].values()]
     clean = Text.from_turns(read_final(path("key", "clean.txt")), cast)
@@ -196,7 +201,7 @@ def main():
         "final_style": style(read_final(path("key", "clean.txt")), read_final(path("job", "final.txt"))),
         "labels": {"platform": "Platform transcript", **PASSES, "final": "Finished transcript"},
     }
-    json.dump(out, open(path("results.json"), "w", encoding="utf8"), ensure_ascii=False, indent=1)
+    json.dump(out, open(a.out, "w", encoding="utf8"), ensure_ascii=False, indent=1)
     print(f"key: {out['key_words']['spoken']} words as spoken, {out['key_words']['clean']} words clean")
     print(f"four passes: {out['asr']['total']} s of model time for {out['asr']['audio_seconds']} s of audio\n")
     print("word error rate against what was said:")

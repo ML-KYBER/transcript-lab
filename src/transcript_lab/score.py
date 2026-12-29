@@ -65,6 +65,17 @@ def parakeet_pass(repo, audio, jobs, res, name):
             res[j["id"]]["free"][name] = r.text.strip() + (f"   [low: {' '.join(low)}]" if low else "")
 
 
+def report(jobs, res):
+    for j in jobs:
+        r = res[j["id"]]
+        print(f"== {j['id']} {r['span'][0]:.1f}-{r['span'][1]:.1f} s")
+        for n, t in r["free"].items():
+            print(f"   free {n}: {t}")
+        for n, sc in r["scores"].items():
+            for k, (lp, c) in enumerate(sc):
+                print(f"   {'score ' + n if k == 0 else ' ' * 9}: {lp:8.2f}  {c}")
+
+
 def main(argv=None, prog=None):
     ap = argparse.ArgumentParser(prog=prog, description="For each disputed clip: the free transcription by all four "
                                  "models, then the log-likelihood of each candidate wording under both Whisper "
@@ -89,14 +100,7 @@ def main(argv=None, prog=None):
             if name == "pk2" and a.lang != "en":
                 continue
             parakeet_pass(repo, audio, jobs, res, name)
-    for j in jobs:
-        r = res[j["id"]]
-        print(f"== {j['id']} {r['span'][0]:.1f}-{r['span'][1]:.1f} s")
-        for n, t in r["free"].items():
-            print(f"   free {n}: {t}")
-        for n, sc in r["scores"].items():
-            for k, (lp, c) in enumerate(sc):
-                print(f"   {'score ' + n if k == 0 else ' ' * 9}: {lp:8.2f}  {c}")
+    report(jobs, res)
     out = os.path.join(a.work, "scores_" + os.path.splitext(os.path.basename(a.jobs))[0] + ".json")
     json.dump(res, open(out, "w", encoding="utf8"), ensure_ascii=False, indent=1)
 
