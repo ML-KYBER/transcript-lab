@@ -71,7 +71,7 @@ def platform_words(docx_path):
         text = html.unescape("".join(re.findall(r"<w:t[^>]*>([^<]*)</w:t>", p))).strip()
         if not text or re.search(r'<w:pStyle w:val="[^"]*(Heading|Overskrift|Title)', p):
             continue
-        if "<w:b/>" in p and re.match(r"^.+\(\d\d:\d\d(:\d\d)?\s*-\s*\d\d:\d\d(:\d\d)?\)$", text):
+        if "<w:b/>" in p and re.match(r"^.+\(\d{1,2}:\d\d(:\d\d)?\s*-\s*\d{1,2}:\d\d(:\d\d)?\)$", text):
             continue
         out += [{"n": n, "raw": n} for n in norm(text)]
     return out
@@ -105,7 +105,9 @@ def ts(t):
 
 def window(spec):
     def sec(v):
-        parts = [float(x) for x in v.split(":")]
-        return parts[0] * 60 + parts[1] if len(parts) == 2 else parts[0]
+        t = 0.0
+        for x in v.split(":"):
+            t = t * 60 + float(x)
+        return t
     a, b = spec.split("-")
     return sec(a), sec(b)
