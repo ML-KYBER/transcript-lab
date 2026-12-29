@@ -6,12 +6,12 @@ The transcript is clean verbatim: the speaker's own words, without the noise of 
 
 - Fillers: uh, um, er, and their cousins in other languages.
 - Stutters and restarts: "and we, we saw growth" becomes "and we saw growth".
-- Self-corrections: keep the corrected word, drop the slip and the "sorry". "A margin of 14, sorry, 15%" becomes "a margin of 15%".
+- Self-corrections: keep the corrected word, drop the slip and the "sorry". "A margin of 14, sorry, 15%" becomes "a margin of 15%". If the second try leaves out a word the sentence needs, keep that word: "And is that, sorry, is that at group margin?" becomes "And is that at group margin?".
 
 ## What stays
 
 - The speaker's own words and grammar, with contractions as spoken. No paraphrase, no tidying of sentences.
-- A slip that the speaker does not correct. The audio is the authority: the slip stays in the text and is flagged in the note to the reader.
+- A slip that the speaker does not correct, as long as the recording is intact at that point. The audio is the authority: the slip stays in the text and is flagged in the note to the reader.
 - Short interjections, each under the speaker who made it. An "Okay." from the analyst in the middle of an answer is a turn of its own.
 
 ## Names and terms
@@ -21,8 +21,10 @@ Names, product names and terms are fixed from the company's own material: the sl
 ## Numbers and notation
 
 - Numbers as digits: 412 million, 1.24 billion, 15%.
-- Write "$32 million" when the speaker says dollars, and "USD 30 million" when the speaker reads out the letters.
+- Write "$32 million" when the speaker says dollars, and "USD 30 million" when the speaker reads out the letters. Other currencies as spoken: "412 million euros".
 - Write "Q1 '27" when the speaker says "Q1 27".
+- Dates as spoken: "the 9th of February 2027".
+- Business areas and titles with the capitals the company uses.
 - No ellipses and no dashes for pauses. Use sentence breaks and commas.
 
 ## Turns and paragraphs

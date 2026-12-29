@@ -1,4 +1,4 @@
-# A person writes the final text
+# No command writes the final text
 
 ## Context
 
@@ -10,4 +10,4 @@ No command writes `final.txt`. The tool lists disputes, scores candidates and ch
 
 ## Consequence
 
-A job needs an operator and their time. Every word in the result is one a person chose, and `verify` asks for a reason where it departs from the passes.
+A job needs an operator and their time. Every word in the result is one the operator chose, and `verify` asks for a reason where it departs from the passes.

@@ -12,17 +12,19 @@ What the models and the recordings get wrong, and what to do about it. Most of t
 
 ## The recording
 
-- **Noise gates cut syllables to digital silence.** In `tlab acoustics` the energy reads 0. The audio cannot decide those: choose by the structure of the sentence and flag it. "Unchanged" and "changed" differ by one soft syllable.
+- **Noise gates cut syllables to digital silence.** In `tlab acoustics` the level reads 0. "Unchanged" and "changed" differ by one soft syllable, and a gate can take it. The audio cannot decide those: choose by the structure of the sentence and flag it.
+- **Not every silence is a cut.** On a gated recording every pause reads 0 as well. Three signs together point to a lost syllable: the gap is longer than the other pauses inside a sentence, the next word starts at once at full level, and the sentence now contradicts what comes before it. On the demo call the gap is 0.74 seconds, and the other pauses inside a sentence last 0.30 seconds or less ([the log](../demo/job/log.md)).
 - **Overlapping speech breaks the pitch track.** The margin between the voice models still shows who leads.
 - **Webcast recordings are often dual mono.** Both stereo channels hold the same signal, so the channels do not separate the speakers.
-- **Phone lines are narrow.** A caller's voice has no low end, and its pitch reads less reliably than a voice in the room.
+- **Phone lines are narrow.** A caller's voice has no low end, and its pitch reads less reliably than a voice in the room, or as 0.
+- **Phone lines hiss.** In a caller's pauses the level stays above that of a voice in the room. Hiss just before and just after a one-word remark shows that a caller made it, also when the voice models cannot tell.
 
 ## Platform transcripts
 
-A webcast platform's own transcript is often a language model's rewrite of a weak recognition pass. Typical faults:
+A webcast platform's own transcript can read like a rewrite of a weak recognition pass. Faults to look for:
 
 - speakers swapped, one speaker split into alternating turns, interjections missed.
 - paragraphs broken in the middle of a sentence.
 - invented sentences, wrong numbers, and now and then the opposite meaning.
 
-Treat it as one more opinion, never as the starting text.
+Treat it as one more opinion, never as the starting text. `tlab compare --platform FILE --all` lists where it stands alone.

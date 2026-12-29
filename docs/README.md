@@ -11,7 +11,7 @@
 | [Privacy](privacy.md) | what stays on your machine and what to protect |
 | [Glossary](glossary.md) | the words used in these pages |
 | [Decisions](decisions/README.md) | the main choices and why |
-| [The demo](demo.md) | the demo call, its traps and the answer key |
+| [The demo](demo.md) | a whole job on the demo call, with real output, results and what they do not show |
 | [Testing](testing.md) | how the tool is checked |
 | [Demo page](../lab/index.html) | the demo as one static page |
 

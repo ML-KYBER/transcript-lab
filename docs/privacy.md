@@ -27,5 +27,5 @@ Treat the folder, `final.txt` and the Word file as you treat the recording. Dele
 
 ## Two places that are easy to miss
 
-- `tlab score` writes each clip to a temporary file for the Parakeet models, in a new folder under the system's temporary directory, and does not delete it. The last clip stays there until the system or you clear it. `--no-free` skips this step.
+- `tlab score` writes each clip to a temporary file for the Parakeet models, in the system's temporary directory, and deletes it when the pass is done. If the run is broken off, the file may stay behind.
 - `tlab docx --template FILE` copies everything in the template except the body, so its document properties, header, footer and any comments go into your new file. Check them before you send it. The built-in template has no author.

@@ -15,7 +15,7 @@ One job has one work folder. Everything in it is made from your recording, so ke
 
 ## audio16k.wav
 
-The recording as one channel, 16 kHz, 16-bit PCM. `tlab asr` makes it only if it is not there yet. If you point `asr` at another recording and an old work folder, the old audio is used again. Give each recording a new folder.
+The recording as one channel, 16 kHz, 16-bit PCM. `tlab asr` makes it again on every run. Give each recording a folder of its own, so passes of two recordings never mix.
 
 ## pass_NAME.json
 
@@ -69,7 +69,7 @@ A NumPy archive with 100 frames for every second of audio.
 | `pre`, `post` | four reference words before and after |
 | `pk3`, `wv3`, `wtu` | what each other pass has there, empty for nothing. With another `--ref`, the keys change accordingly |
 | `pl` | the platform's wording, only with `--platform` |
-| `differ` | the passes whose words are not the reference's, `pl` never among them |
+| `differ` | the passes whose words are not the reference's; `pl` is only counted with `--all` |
 
 ## The jobs file
 
@@ -77,15 +77,15 @@ A JSON list you write for `tlab score`.
 
 ```json
 [
-  {"id": "guidance", "span": "02:46.0-02:51.5", "prompt": "The sentence before the clip.",
-   "candidates": ["so the margin guidance is changed.", "so the margin guidance is unchanged."]}
+  {"id": "fourth-only", "span": "03:59.2-04:01.0", "prompt": "The sentence before the clip.",
+   "candidates": ["and we expect to book it in the fourth quarter.", "and we expect to book it in the fourth year."]}
 ]
 ```
 
 | Field | Content |
 |---|---|
 | `id` | your name for the dispute, unique in the file |
-| `span` | `mm:ss.s-mm:ss.s`, or plain seconds `start-end`. Instead of `span` you may give the numbers `start` and `end` |
+| `span` | `mm:ss.s-mm:ss.s`, `h:mm:ss-h:mm:ss` or plain seconds `start-end`, 30 seconds at most. Instead of `span` you may give the numbers `start` and `end` |
 | `prompt` | optional: the text just before the clip |
 | `candidates` | optional: the wordings to score |
 

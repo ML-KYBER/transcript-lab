@@ -13,6 +13,7 @@
 | Margin | How far the best voice model leads the second for a word. |
 | Model family | Models built the same way. Here Parakeet and Whisper. |
 | Noise gate | A filter that cuts the signal below a level, sometimes taking soft syllables with it. |
+| Operator | Whoever does the job: runs the commands, settles the disputes and writes the final text. |
 | Pass | One transcription of the whole recording by one model. |
 | Platform transcript | The transcript a webcast platform made itself. |
 | Region | A stretch of words where at least one pass differs from the reference pass. |

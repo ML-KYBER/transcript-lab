@@ -5,14 +5,11 @@
 - Python 3.12 or later, and ffmpeg on the PATH.
 - `tlab asr` and `tlab score` run the models with MLX and need an Apple Silicon Mac.
 - Every other command runs without MLX, on a work folder that already holds the passes.
-- Disk space and a connection for the model downloads on first use.
+- Just under 10 GB of disk space for the four models, and a connection to download them on first use.
 
 ## Speed
 
-Times depend on the machine. Two measurements:
-
-- About 12 minutes per hour of audio for `tlab asr`, measured by the maker of Transcript Lab on an Apple M4 Pro with 24 GB. The recordings behind that figure are not part of this repository.
-- The demo call, 6.1 minutes: about 5 seconds for each Parakeet pass, 33 for Whisper large-v3 and 20 for turbo, about a minute in all with model loading. These are the `secs` fields of `demo/work/pass_*.json`.
+The demo call lasts 6.1 minutes. The four passes took 63 seconds of model time on an Apple M4 Pro with 24 GB of memory, which would be about ten minutes per hour of audio. The seconds of each pass are the `secs` fields of `demo/job/work/pass_*.json`, added up in `demo/results.json`. Other machines will differ.
 
 ## Languages
 
@@ -28,12 +25,12 @@ There is no automatic diarisation. You name the speakers and give each a stretch
 - **Gated or lost audio.** Where a noise gate or a dropout left digital silence, no model can recover the word, and a confident score there means little.
 - **Names all passes misspell.** Agreement hides them. Check names against the company's own material.
 - **Errors all passes share.** `compare` only shows disagreement.
-- **Long clips in `score`.** The candidate scoring covers 30 seconds of audio at most.
+- **Long clips in `score`.** A clip may last 30 seconds at most.
 - **Punctuation and paragraphs.** No step checks them.
 
 ## An operator is part of the design
 
-The tool does not produce a finished transcript. A person picks the seed stretches, reads the disputes, writes `final.txt` and takes responsibility for it.
+The tool does not produce a finished transcript. Somebody picks the seed stretches, reads the disputes, writes `final.txt` and answers for it. In the demo that work was done by a language model that followed the manual, see [the demo](demo.md).
 
 ## The demo is easier than real life
 

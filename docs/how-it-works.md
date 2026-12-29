@@ -39,7 +39,7 @@ Every comparison goes through `passes.norm`. It lowers the case, drops most punc
 
 `differ` lists the passes whose words are not the reference's. Regions where fewer than two passes differ are not printed without `--all`, because a single dissenter is usually wrong. They are still in `regions.json`. If the reference is the one that is wrong, the other three differ from it and the region is printed.
 
-A platform transcript given with `--platform` is read by `passes.platform_words` and shown as `pl`. It adds an opinion and never creates a region or counts in `differ`.
+A platform transcript given with `--platform` is read by `passes.platform_words` and shown as `pl`. It adds an opinion and never creates a region or counts in `differ`, unless you ask for `--all`: then the places where only the platform differs are listed too.
 
 ## Settling a dispute
 
@@ -55,7 +55,7 @@ Read the result with care:
 
 - The sum covers every token. Keep candidates identical apart from the words in doubt.
 - A gap under about 1.5 is a close call. This is a rule of thumb, stated in the command's help. The code does not apply it.
-- The scoring looks at the first 30 seconds of a clip at most, which is the length of Whisper's input window.
+- A clip longer than 30 seconds, the length of Whisper's input window, is refused.
 - A model can prefer the wrong wording, above all where the recording holds no sound.
 
 ## Who speaks
