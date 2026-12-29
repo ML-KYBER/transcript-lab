@@ -146,6 +146,20 @@ def around(opcodes, shown_by_token, s, e, reach=4):
             "final_post": shown_text(shown_by_token[b:after])}
 
 
+def notes():
+    lines = (DEMO / "job" / "note.md").read_text(encoding="utf8").splitlines()
+    found = [(re.match(r"(?:- )?(?:\*\*)?(\d\d:\d\d), ", line), line) for line in lines]
+    return [(seconds(m[1]), line.removeprefix("- ").replace("**", "")) for m, line in found if m]
+
+
+def overruled(opcodes, shown_by_token, ref, first, last):
+    for tag, i1, i2, _, _ in opcodes:
+        if tag != "equal" and first <= i1 < i2 <= last:
+            return {"pre": " ".join(w["n"] for w in ref[max(0, i1 - 4):i1]), "heard": " ".join(w["n"] for w in ref[i1:i2]),
+                    "final": around(opcodes, shown_by_token, i1, i2)["final"], "post": " ".join(w["n"] for w in ref[i2:i2 + 4])}
+    return None
+
+
 def regions(loaded, ref_name, final_tokens, shown_by_token, jobs):
     stored = load_json(WORK / "regions.json")["regions"]
     ref = loaded[ref_name]
@@ -197,7 +211,10 @@ def regions(loaded, ref_name, final_tokens, shown_by_token, jobs):
         last = first + len(inside)
         out.append({"id": f"j-{group['jobs'][0]}", "t": r2(s), "s": r2(s), "e": r2(e), "differ": [], "jobs": group["jobs"], "agreed": True,
                     "ref": " ".join(w["n"] for w in inside), "pre": "", "post": "",
-                    **around(to_final, shown_by_token, first, last)})
+                    "overruled": overruled(to_final, shown_by_token, ref, first, last), **around(to_final, shown_by_token, first, last)})
+    written = notes()
+    for item in out:
+        item["note"] = [text for t, text in written if item["s"] - 1 <= t + 0.99 and t <= item["e"] + 0.5]
     span = {job["id"]: job["span"] for job in jobs}
     for item in out:
         item["jobs"].sort(key=lambda i: (span[i][0], -span[i][1]))
@@ -250,6 +267,11 @@ def find_all(turns, fragment):
         for p, para in enumerate(turn["paras"]):
             hits += [(t, p, m.start(), m.end()) for m in pattern.finditer(para["text"])]
     return hits
+
+
+def at_break(turns, hit):
+    t, p, a, b = hit
+    return p >= 0 and (a == 0 or b == len(turns[t]["paras"][p]["text"]))
 
 
 def add_mark(turns, hit, mark):
@@ -345,6 +367,8 @@ def place_errors(turns, errors, lines):
             pieces = [(quoted[1] if quoted else stripped, real)]
         for fragment, said in pieces:
             for hit in find_all(turns, fragment):
+                if err["kind"] == "paragraph" and not at_break(turns, hit):
+                    continue
                 entry["placed"] |= add_mark(turns, hit, dict(mark, said=said))
         if not entry["placed"] and platform == "(nothing)":
             said = real.split(":", 1)[-1].strip()

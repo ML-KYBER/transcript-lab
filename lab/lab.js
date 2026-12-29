@@ -454,6 +454,8 @@ let openRegion = null;
 let disputeList = null;
 
 function preview(region) {
+  const over = region.overruled;
+  if (over) return [`${over.pre} [`, el("em", {}, heardText(over.heard)), " / ", el("em", {}, heardText(over.final)), `] ${over.post}`];
   if (region.agreed) return [`[${region.final}]`];
   const other = region.differ.map((n) => region[n]).find((text) => text !== region.ref);
   return [`${region.pre} [`, el("em", {}, heardText(region.ref)), " / ", el("em", {}, heardText(other)), `] ${region.post}`];
@@ -528,11 +530,14 @@ function detail(region) {
     el("button", { type: "button", class: "clip", onclick: () => playClip(region.s - 2, region.e + 1.5) }, "Play the clip"),
     trapNotes,
     region.agreed
-      ? el("p", {}, "All passes agree here. It was checked anyway, because agreement is not proof.")
+      ? el("p", {}, region.overruled
+          ? `All four passes wrote “${heardText(region.overruled.heard)}”. The finished transcript says “${heardText(region.overruled.final)}”: here the operator overruled them.`
+          : "All passes agree here. It was checked anyway, because agreement is not proof.")
       : [el("h4", {}, "What each one heard, normalised"), el("dl", { class: "heard" }, rows.map(([n, text]) => [el("dt", {}, label(n)), el("dd", {}, heardText(text))]))],
     region.jobs.map(scoreBlock),
     el("h4", {}, "In the finished transcript"),
     el("p", { class: "finalwords" }, region.agreed ? region.final : [`${region.final_pre} `, el("strong", {}, heardText(region.final)), ` ${region.final_post}`]),
+    region.note.map((text) => el("p", {}, el("strong", {}, "From the operator’s note. "), text)),
   );
 }
 
@@ -572,7 +577,7 @@ function buildDisputes() {
             },
           },
           el("span", { class: "when" }, clock(region.t)),
-          el("span", { class: "differs" }, region.agreed ? "All agree, checked" : `${region.differ.map(label).join(", ")} differ${region.differ.length > 1 ? "" : "s"}`, chips(region.s, region.e)),
+          el("span", { class: "differs" }, region.overruled ? "All agree, overruled" : region.agreed ? "All agree, checked" : `${region.differ.map(label).join(", ")} differ${region.differ.length > 1 ? "" : "s"}`, chips(region.s, region.e)),
           el("span", { class: "preview" }, preview(region)),
         ),
       ),
@@ -709,7 +714,7 @@ function buildPlatform() {
 const resultOrder = ["platform", "pk2", "pk3", "wv3", "wtu", "voice_models", "final"];
 
 function resultTables(results) {
-  const names = { platform: "Platform transcript", voice_models: "Voice models alone", final: "Finished transcript", ...results.labels };
+  const names = { platform: "Platform transcript", voice_models: "Voice models, first run", final: "Finished transcript", ...results.labels };
   const title = (n) => names[n] || label(n);
   const ordered = (object) => resultOrder.filter((n) => n in object).map((n) => [n, object[n]]);
   const table = (caption, columns, rows, extra) =>
