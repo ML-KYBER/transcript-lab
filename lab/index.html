@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Transcript Lab: the demo job</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<div class="page">
+<header class="top">
+<h1>Transcript Lab</h1>
+<p class="lead">The demo job: a six-minute call of an invented company, transcribed four times.</p>
+<p class="note">The call is synthetic. The company, the people and the figures are invented, and the voices are made by a speech model.</p>
+<p><a id="repo" hidden>Source code of Transcript Lab</a></p>
+<noscript><p class="note">This page needs JavaScript.</p></noscript>
+</header>
+
+<div class="transport" role="group" aria-label="Playback">
+<button type="button" id="play" class="primary">Play</button>
+<span class="clock"><span id="now">00:00.0</span> <span class="of">of <span id="total">00:00</span></span></span>
+<label class="speed">Speed
+<select id="speed">
+<option value="0.75">0.75</option>
+<option value="1" selected>1</option>
+<option value="1.25">1.25</option>
+<option value="1.5">1.5</option>
+</select>
+</label>
+<button type="button" id="card" role="switch" aria-checked="false"><span class="knob" aria-hidden="true"></span>Test card</button>
+<span id="status" class="status" role="status"></span>
+</div>
+<audio id="audio" preload="metadata" src="../demo/call/lumavik-q3-2026.mp3"></audio>
+
+<main>
+<section aria-labelledby="h-overview">
+<h2 id="h-overview">The whole call</h2>
+<p class="hint">Who speaks, the sound, where the four passes disagree and where the recording is digitally silent. Click or drag to move.</p>
+<div id="overview" role="slider" tabindex="0" aria-label="Position in the call" aria-valuemin="0">
+<canvas id="map"></canvas>
+<div id="cursor" aria-hidden="true"></div>
+</div>
+</section>
+
+<section aria-labelledby="h-bench">
+<h2 id="h-bench">The bench</h2>
+<p class="hint">A few seconds around the playhead. Each word sits at its own time. <span class="key-diff">Underlined</span> words are in a disagreement, <span class="key-low">grey</span> words had low confidence.</p>
+<div id="bench"></div>
+</section>
+
+<section class="panel" aria-label="Details">
+<div role="tablist" aria-label="Views of the job">
+<button type="button" role="tab" id="t-disputes" aria-controls="p-disputes" aria-selected="true">Disputes</button>
+<button type="button" role="tab" id="t-transcript" aria-controls="p-transcript" aria-selected="false" tabindex="-1">Transcript</button>
+<button type="button" role="tab" id="t-platform" aria-controls="p-platform" aria-selected="false" tabindex="-1">Platform</button>
+<button type="button" role="tab" id="t-test" aria-controls="p-test" aria-selected="false" tabindex="-1">Test card</button>
+</div>
+<div role="tabpanel" id="p-disputes" aria-labelledby="t-disputes"></div>
+<div role="tabpanel" id="p-transcript" aria-labelledby="t-transcript" hidden></div>
+<div role="tabpanel" id="p-platform" aria-labelledby="t-platform" hidden></div>
+<div role="tabpanel" id="p-test" aria-labelledby="t-test" tabindex="0" hidden></div>
+</section>
+</main>
+
+<footer>
+<p>The recording, the platform transcript, the work files and the answer key are in <code>demo/</code>. This page reads <code>lab/data.js</code>, built from them by <code>tools/build_lab_data.py</code>. MIT licence.</p>
+<p class="hint">Keys: space plays or pauses, left and right move 2 seconds, [ and ] step through the disputes.</p>
+</footer>
+</div>
+<script src="data.js"></script>
+<script src="lab.js"></script>
+</body>
+</html>
