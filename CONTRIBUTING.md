@@ -16,7 +16,7 @@ On an Apple Silicon Mac, add the model libraries:
 uv pip install -e ".[mlx]"
 ```
 
-Most work needs no models: the stored work folder in `demo/work/` is enough for every command except `asr` and `score`.
+Most work needs no models: the stored work folder in `demo/job/work/` is enough for every command except `asr` and `score`.
 
 ## Run the checks
 
@@ -25,6 +25,19 @@ tools/check.sh
 ```
 
 is the one command. The two main checks on their own are `ruff check .` and `pytest`. See [testing](docs/testing.md).
+
+## Figures and films
+
+They are drawn from the files in `demo/`, so run these after the demo has changed:
+
+```
+python demo/score.py
+python tools/build_lab_data.py
+python tools/figures.py
+node tools/films/films.js all
+```
+
+`figures.py` needs the `figures` extra (`uv pip install -e ".[figures]"`). The films need Node, Playwright with Chromium, ffmpeg and img2webp. If Playwright is installed elsewhere, give its folder in the variable `PLAYWRIGHT`.
 
 ## Style
 
