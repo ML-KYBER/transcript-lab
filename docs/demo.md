@@ -67,15 +67,19 @@ A caller says "Okay." in the middle of an answer. The voice models cannot tell w
 ```
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/dispute-dark.png">
-  <img src="images/dispute-light.png" alt="Both Whisper models score fourth quarter far closer to zero than fourth year." width="800">
+  <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="images/dispute-dark.png">
+  <source media="(max-width: 700px)" srcset="images/dispute-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="images/dispute-wide-dark.png">
+  <img src="images/dispute-wide-light.png" alt="Log-likelihoods for two clips and two Whisper models. Fourth quarter is much closer to zero than fourth year every time." width="1000">
 </picture>
 
 **A dispute the audio cannot settle.** All four passes hear "so the margin guidance is changed", and every score agrees. The sentence before it says that the range "stays where it was". `tlab acoustics` shows why the models are wrong: the level reads 0 for 0.74 seconds, and then the word starts at full level.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/gate-dark.png">
-  <img src="images/gate-light.png" alt="The waveform around 02:49 with a hatched stretch of digital silence, the word changed from all four passes, and the scores of changed and unchanged." width="800">
+  <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="images/gate-dark.png">
+  <source media="(max-width: 700px)" srcset="images/gate-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="images/gate-wide-dark.png">
+  <img src="images/gate-wide-light.png" alt="Waveform with 0.74 seconds of digital silence before the word changed, and scores where both Whisper models rate changed above unchanged." width="1000">
 </picture>
 
 The operator wrote "unchanged" from the rest of the sentence and the fact sheet, and flagged it in [the note to the reader](../demo/job/note.md) as something the recording cannot prove.
@@ -84,7 +88,9 @@ The operator wrote "unchanged" from the rest of the sentence and the fact sheet,
 
 **The Word file.** 23 turns, with the times taken from the passes.
 
-![The first page of the platform's transcript beside the first page of the finished one](images/before-after.png)
+<img src="images/before-after.png" alt="Two document pages side by side: the platform transcript, and the finished transcript with the names and speakers corrected." width="1000">
+
+The first page of each, as Quick Look on macOS shows them. Word uses the fonts of the template, Arial in the built-in one.
 
 ## How it came out
 
@@ -100,8 +106,10 @@ Against the clean transcript in the answer key, 851 words:
 | Finished transcript | 0 | 0.0% |
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/errors-dark.png">
-  <img src="images/errors-light.png" alt="Bars of the word error rate of the four passes and the finished transcript, with the platform transcript set apart." width="800">
+  <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="images/errors-dark.png">
+  <source media="(max-width: 700px)" srcset="images/errors-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="images/errors-wide-dark.png">
+  <img src="images/errors-wide-light.png" alt="Bar chart of word error rates: the four passes 2.1 to 3.2%, the finished transcript 0.0% and, set apart, the platform transcript 8.2%." width="1000">
 </picture>
 
 The passes write fillers and restarts, which the clean transcript leaves out, so part of their errors here are not mishearings. Against the 858 words as spoken they make 14, 17, 22 and 19.

@@ -20,8 +20,10 @@ On the [demo call](docs/demo.md) the first pass is wrong in 11 places. In 9 of t
 ## How a job goes
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/pipeline-dark.svg">
-  <img src="docs/images/pipeline-light.svg" alt="The job as a diagram: a recording goes through four passes, then speakers, comparison and scoring give evidence, the operator writes the final text, and the tool checks it and builds the Word file." width="1000">
+  <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="docs/images/pipeline-dark.svg">
+  <source media="(max-width: 700px)" srcset="docs/images/pipeline-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/pipeline-wide-dark.svg">
+  <img src="docs/images/pipeline-wide-light.svg" alt="Flow diagram from left to right: the recording, four passes in the Parakeet and Whisper families, the evidence (speakers, disagreements, scores, a closer look), the operator who writes the final text, a check that sends findings back to the operator, and the Word file." width="1000">
 </picture>
 
 | Command | What it does |
@@ -56,8 +58,10 @@ The numbers come from [`demo/score.py`](demo/score.py). Two things to keep in mi
 - No word errors on a short, clean, synthetic call is not a promise. Real calls are harder.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/speakers-dark.png">
-  <img src="docs/images/speakers-light.png" alt="Three bands show who speaks during the demo call: the answer key, the voice models and the platform transcript, with the wrong stretches marked." width="1000">
+  <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="docs/images/speakers-dark.png">
+  <source media="(max-width: 700px)" srcset="docs/images/speakers-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/speakers-wide-dark.png">
+  <img src="docs/images/speakers-wide-light.png" alt="Three speaker timelines of the demo call: the answer key, the voice models with three short errors, and the platform transcript, wrong for long stretches, mainly between minutes 1 and 3." width="1000">
 </picture>
 
 [The demo page](docs/demo.md) walks through the job with real output, and there is [a silent film of about a minute](docs/films/walkthrough.mp4). To move through the call yourself, clone the repository and open `lab/index.html` in a browser. Nothing is loaded from elsewhere.
