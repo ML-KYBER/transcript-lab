@@ -1,0 +1,110 @@
+[
+ {
+  "kind": "speaker",
+  "what": "one speaker split in two",
+  "platform": "Helena Brandt, from 'In July we closed'",
+  "truth": "Marcus Lindqvist is still speaking"
+ },
+ {
+  "kind": "speaker",
+  "what": "speakers swapped",
+  "platform": "Marcus Lindquist gives the financial review",
+  "truth": "Helena Brandt gives it"
+ },
+ {
+  "kind": "speaker",
+  "what": "speakers swapped",
+  "platform": "Helena Brandt answers the question on Poland",
+  "truth": "Marcus Lindqvist answers it"
+ },
+ {
+  "kind": "speaker",
+  "what": "interjection missed",
+  "platform": "(nothing)",
+  "truth": "Tom Okafor: Okay."
+ },
+ {
+  "kind": "speaker",
+  "what": "interjection missed",
+  "platform": "(nothing)",
+  "truth": "Sara Whitfield: Right."
+ },
+ {
+  "kind": "speaker",
+  "what": "question merged into the answer",
+  "platform": "Helena Brandt: Is that at group margin?",
+  "truth": "Tom Okafor: And is that at group margin?"
+ },
+ {
+  "kind": "invented",
+  "what": "a sentence nobody said",
+  "platform": "We are very pleased with this performance, which reflects the hard work of the whole team.",
+  "truth": "(nothing)"
+ },
+ {
+  "kind": "number",
+  "what": "wrong number",
+  "platform": "the order backlog passed 1.42 billion euros",
+  "truth": "the order backlog passed 1.24 billion euros"
+ },
+ {
+  "kind": "number",
+  "what": "the slip kept, the correction dropped",
+  "platform": "a margin of 14%",
+  "truth": "a margin of 15%"
+ },
+ {
+  "kind": "number",
+  "what": "wrong number",
+  "platform": "organic growth was a little under 20%",
+  "truth": "organic growth was a little under 12%"
+ },
+ {
+  "kind": "meaning",
+  "what": "opposite meaning, the syllable the noise gate cut",
+  "platform": "the margin guidance is changed",
+  "truth": "the margin guidance is unchanged"
+ },
+ {
+  "kind": "meaning",
+  "what": "opposite meaning, a dropped word",
+  "platform": "so we do see a risk for the projects in our backlog",
+  "truth": "so we do not see a risk for the projects in our backlog"
+ },
+ {
+  "kind": "paragraph",
+  "what": "paragraph broken in the middle of a sentence",
+  "platform": "... and Service / revenue was 125 million ...",
+  "truth": "one sentence"
+ },
+ {
+  "kind": "rewrite",
+  "what": "reworded",
+  "platform": "Demand for large heat pumps for district heating continues to be strong, particularly in",
+  "truth": "Demand for large heat pumps in district heating remains high, especially in"
+ },
+ {
+  "kind": "rewrite",
+  "what": "reworded",
+  "platform": "The improvement is driven by better pricing in Systems and a higher share",
+  "truth": "The improvement comes from better pricing in Systems and from a higher share"
+ },
+ {
+  "kind": "rewrite",
+  "what": "reworded",
+  "platform": "Total revenue was therefore 412 million euros",
+  "truth": "So total revenue was 412 million euros"
+ },
+ {
+  "kind": "name",
+  "what": "names as the recogniser heard them",
+  "platform": "Lumovic, Castrana, Lindquist, Dall, Okefer, Harbor Street Research, Sarah, Calder Fintch, Alborg",
+  "truth": "Lumavik, Kestrana, Lindqvist, Dahl, Okafor, Harbour Street Research, Sara, Calder Finch, Aalborg"
+ },
+ {
+  "kind": "notation",
+  "what": "notation changed",
+  "platform": "Q1 2027; 9 February 2027",
+  "truth": "Q1 '27; the 9th of February 2027"
+ }
+]
