@@ -155,8 +155,9 @@ def notes():
 def overruled(opcodes, shown_by_token, ref, first, last):
     for tag, i1, i2, _, _ in opcodes:
         if tag != "equal" and first <= i1 < i2 <= last:
+            said = around(opcodes, shown_by_token, i1, i2)["final"].strip(".,;:?!")
             return {"pre": " ".join(w["n"] for w in ref[max(0, i1 - 4):i1]), "heard": " ".join(w["n"] for w in ref[i1:i2]),
-                    "final": around(opcodes, shown_by_token, i1, i2)["final"], "post": " ".join(w["n"] for w in ref[i2:i2 + 4])}
+                    "final": said, "post": " ".join(w["n"] for w in ref[i2:i2 + 4])}
     return None
 
 
