@@ -240,7 +240,6 @@ z
 " clip-path="url(#p16b480ee2a)" style="fill: #5d6368; stroke: #5d6368; stroke-width: 1.6; stroke-linecap: round"/>
    </g>
    <g id="text_1">
-    <!-- The tool -->
     <g style="fill: #1b1d1f" transform="translate(50.4 30.24) scale(0.1656 -0.1656)">
      <defs>
       <path id="DejaVuSans-37" d="M -19 4666 
@@ -360,7 +359,6 @@ z
     </g>
    </g>
    <g id="text_2">
-    <!-- The operator -->
     <g style="fill: #1b1d1f" transform="translate(200.16 30.24) scale(0.1656 -0.1656)">
      <defs>
       <path id="DejaVuSans-53" d="M 1159 525 
@@ -455,7 +453,6 @@ z
     </g>
    </g>
    <g id="text_3">
-    <!-- The recording -->
     <g style="fill: #1b1d1f" transform="translate(197.287369 91.44) scale(0.1944 -0.1944)">
      <defs>
       <path id="DejaVuSans-Bold-37" d="M 31 4666 
@@ -688,7 +685,6 @@ z
     </g>
    </g>
    <g id="text_4">
-    <!-- Four passes, two model families -->
     <g style="fill: #1b1d1f" transform="translate(96.9876 163.44) scale(0.1944 -0.1944)">
      <defs>
       <path id="DejaVuSans-Bold-29" d="M 588 4666 
@@ -958,7 +954,6 @@ z
     </g>
    </g>
    <g id="text_5">
-    <!-- tlab asr -->
     <g style="fill: #b4321f" transform="translate(233.72145 187.2) scale(0.1656 -0.1656)">
      <defs>
       <path id="DejaVuSansMono-57" d="M 1919 4494 
@@ -1120,7 +1115,6 @@ z
     </g>
    </g>
    <g id="text_6">
-    <!-- Who speaks -->
     <g style="fill: #1b1d1f" transform="translate(207.754594 246.96) scale(0.1944 -0.1944)">
      <defs>
       <path id="DejaVuSans-Bold-3a" d="M 191 4666 
@@ -1167,7 +1161,6 @@ z
     </g>
    </g>
    <g id="text_7">
-    <!-- tlab speakers -->
     <g style="fill: #b4321f" transform="translate(208.797356 270.72) scale(0.1656 -0.1656)">
      <defs>
       <path id="DejaVuSansMono-53" d="M 1172 441 
@@ -1254,7 +1247,6 @@ z
     </g>
    </g>
    <g id="text_8">
-    <!-- Where the passes disagree -->
     <g style="fill: #1b1d1f" transform="translate(124.636444 330.48) scale(0.1944 -0.1944)">
      <use xlink:href="#DejaVuSans-Bold-3a"/>
      <use xlink:href="#DejaVuSans-Bold-4b" transform="translate(110.296875 0)"/>
@@ -1284,7 +1276,6 @@ z
     </g>
    </g>
    <g id="text_9">
-    <!-- tlab compare -->
     <g style="fill: #b4321f" transform="translate(213.782175 354.24) scale(0.1656 -0.1656)">
      <defs>
       <path id="DejaVuSansMono-46" d="M 3316 178 
@@ -1375,7 +1366,6 @@ z
     </g>
    </g>
    <g id="text_10">
-    <!-- Score each dispute against the audio -->
     <g style="fill: #1b1d1f" transform="translate(69.46785 414) scale(0.1944 -0.1944)">
      <defs>
       <path id="DejaVuSans-Bold-36" d="M 3834 4519 
@@ -1449,7 +1439,6 @@ z
     </g>
    </g>
    <g id="text_11">
-    <!-- tlab score -->
     <g style="fill: #b4321f" transform="translate(223.751812 437.76) scale(0.1656 -0.1656)">
      <use xlink:href="#DejaVuSansMono-57"/>
      <use xlink:href="#DejaVuSansMono-4f" transform="translate(60.203125 0)"/>
@@ -1464,7 +1453,6 @@ z
     </g>
    </g>
    <g id="text_12">
-    <!-- A closer look -->
     <g style="fill: #1b1d1f" transform="translate(203.21505 497.52) scale(0.1944 -0.1944)">
      <defs>
       <path id="DejaVuSans-Bold-24" d="M 3419 850 
@@ -1500,7 +1488,6 @@ z
     </g>
    </g>
    <g id="text_13">
-    <!-- tlab words, tlab acoustics -->
     <g style="fill: #b4321f" transform="translate(143.994712 521.28) scale(0.1656 -0.1656)">
      <defs>
       <path id="DejaVuSansMono-5a" d="M 0 3500 
@@ -1622,7 +1609,6 @@ z
     </g>
    </g>
    <g id="text_14">
-    <!-- The operator writes the final text -->
     <g style="fill: #1b1d1f" transform="translate(90.382556 581.04) scale(0.1944 -0.1944)">
      <defs>
       <path id="DejaVuSans-Bold-13ab" d="M 3078 4863 
@@ -1706,7 +1692,6 @@ z
     </g>
    </g>
    <g id="text_15">
-    <!-- final.txt, not written by the tool -->
     <g style="fill: #1b1d1f" transform="translate(143.65575 604.8) scale(0.1656 -0.1656)">
      <defs>
       <path id="DejaVuSans-13af" d="M 3431 3500 
@@ -1897,7 +1882,6 @@ z
     </g>
    </g>
    <g id="text_16">
-    <!-- Check the text against the passes -->
     <g style="fill: #1b1d1f" transform="translate(87.115725 664.56) scale(0.1944 -0.1944)">
      <defs>
       <path id="DejaVuSans-Bold-26" d="M 4288 256 
@@ -1958,7 +1942,6 @@ z
     </g>
    </g>
    <g id="text_17">
-    <!-- tlab verify -->
     <g style="fill: #b4321f" transform="translate(218.766994 688.32) scale(0.1656 -0.1656)">
      <defs>
       <path id="DejaVuSansMono-59" d="M 313 3500 
@@ -2025,7 +2008,6 @@ z
     </g>
    </g>
    <g id="text_18">
-    <!-- The Word file -->
     <g style="fill: #1b1d1f" transform="translate(200.756194 748.08) scale(0.1944 -0.1944)">
      <use xlink:href="#DejaVuSans-Bold-37"/>
      <use xlink:href="#DejaVuSans-Bold-4b" transform="translate(68.21875 0)"/>
@@ -2042,7 +2024,6 @@ z
     </g>
    </g>
    <g id="text_19">
-    <!-- tlab docx -->
     <g style="fill: #b4321f" transform="translate(228.736631 771.84) scale(0.1656 -0.1656)">
      <defs>
       <path id="DejaVuSansMono-5b" d="M 3494 3500 
