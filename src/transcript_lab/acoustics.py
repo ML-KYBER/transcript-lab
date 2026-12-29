@@ -3,7 +3,7 @@ import os
 
 import numpy as np
 
-from .passes import SR, read_wav, window
+from .passes import SR, inside, read_wav, window
 
 
 def main(argv=None, prog=None):
@@ -13,8 +13,8 @@ def main(argv=None, prog=None):
     ap.add_argument("span", help="mm:ss.s-mm:ss.s, keep it short")
     ap.add_argument("--step", type=float, default=0.02)
     a = ap.parse_args(argv)
-    lo, hi = window(a.span)
     y = read_wav(a.work) * 32768.0
+    lo, hi = inside(window(a.span), len(y) / SR)
     fz = os.path.join(a.work, "speaker_frames.npz")
     Z = np.load(fz) if os.path.exists(fz) else None
     if Z is not None and not np.all(np.isnan(Z["f0"][int(lo * 100):int(hi * 100)])):

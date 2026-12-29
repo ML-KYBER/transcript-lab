@@ -7,7 +7,7 @@ import wave
 
 import numpy as np
 
-from .passes import SR, read_wav, require_mlx, window
+from .passes import SR, inside, read_wav, require_mlx, window
 
 WHISPER = {"wv3": "mlx-community/whisper-large-v3-mlx", "wtu": "mlx-community/whisper-large-v3-turbo"}
 PARAKEET = {"pk2": "mlx-community/parakeet-tdt-0.6b-v2", "pk3": "mlx-community/parakeet-tdt-0.6b-v3"}
@@ -87,11 +87,15 @@ def main(argv=None, prog=None):
     a = ap.parse_args(argv)
     require_mlx()
     jobs = json.load(open(a.jobs, encoding="utf8"))
+    audio = read_wav(a.work)
     for j in jobs:
-        s0, s1 = span_of(j)
+        if "id" not in j or not ("span" in j or ("start" in j and "end" in j)):
+            sys.exit(f"every job needs an id and a span: {json.dumps(j, ensure_ascii=False)[:80]}")
+        s0, s1 = inside(span_of(j), len(audio) / SR, f"{j['id']}: ")
         if s1 - s0 > 30:
             sys.exit(f"{j['id']}: the clip is {s1 - s0:.0f} s long, and Whisper scores 30 s at most")
-    audio = read_wav(a.work)
+    if len({j["id"] for j in jobs}) < len(jobs):
+        sys.exit("two jobs have the same id")
     res = {j["id"]: {"span": span_of(j), "free": {}, "scores": {}} for j in jobs}
     for repo in WHISPER.values():
         whisper_pass(repo, audio, jobs, a.lang, res, not a.no_free)

@@ -1,11 +1,12 @@
 import argparse
 import json
 import os
+import sys
 from itertools import pairwise
 
 import numpy as np
 
-from .passes import SR, names, read_wav, ts, window
+from .passes import SR, inside, names, read_wav, ts, window
 
 HOP = 160
 FPS = SR // HOP
@@ -28,7 +29,9 @@ def features(y):
 def parse_speakers(specs):
     spk, regs = [], []
     for s in specs:
-        name, spans = s.split("=", 1)
+        name, eq, spans = s.partition("=")
+        if not eq:
+            sys.exit(f"'{s}' has no stretch: write it as Name=mm:ss-mm:ss")
         spk.append(name.strip())
         regs.append([window(x) for x in spans.split(",")])
     return spk, regs
@@ -203,7 +206,11 @@ def main(argv=None, prog=None):
     a = ap.parse_args(argv)
     spk, regs = parse_speakers(a.speaker)
     y = read_wav(a.work)
+    regs = [[inside(span, len(y) / SR, f"{name}: ") for span in rr] for name, rr in zip(spk, regs, strict=True)]
     X, voiced = features(y)
+    for name, rr in zip(spk, regs, strict=True):
+        if sum(int(voiced[int(s0 * FPS):int(s1 * FPS)].sum()) for s0, s1 in rr) < FPS:
+            sys.exit(f"{name}: less than a second of speech in the stretches given")
     L = voice_scores(X, voiced, regs)
     f0 = pitch_track(y, len(X), a.no_pitch)
     np.savez_compressed(os.path.join(a.work, "speaker_frames.npz"), L=L, voiced=voiced, f0=f0, names=np.array(spk))
