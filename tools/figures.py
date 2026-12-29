@@ -490,7 +490,7 @@ def errors(theme, colours):
     cv.line([x0, WIDTH - 24], [y, y], "rule", 3)
     bar(y + 46, "platform", "accent-soft", "accent")
     y += 130
-    note = ["Set apart: written by hand for this demo, with", "planted errors. Its score shows what was",
+    note = ["Set apart: written for this demo, with", "planted errors. Its score shows what was",
             "planted, and nothing about any real platform."]
     for i, part in enumerate(note):
         cv.text(x0, y + i * 32, part, 23)
@@ -529,7 +529,7 @@ def errors_wide(theme, colours):
     cv.line([24, WIDE - 24], [y, y], "rule", 3)
     bar(y + 20, "platform", "accent-soft", "accent")
     y += 82
-    note = ["Set apart: written by hand for this demo, with planted errors. Its score shows what was planted,",
+    note = ["Set apart: written for this demo, with planted errors. Its score shows what was planted,",
             "and nothing about any real platform."]
     for i, part in enumerate(note):
         cv.text(24, y + i * 24, part, 16)

@@ -25,7 +25,7 @@ Lumavik is an invented maker of heat pumps. Three of its people present the thir
 
 The script plants what makes real calls hard: fillers, restarts, corrected slips, invented names, figures that sound alike, a question spoken over the end of an answer, one-word interjections, and a noise gate that cuts one syllable.
 
-The platform's transcript was written by hand to have the faults such transcripts can have. It holds 18 planted errors, listed in `demo/key/platform-errors.json`. It is not the output of any real platform.
+The platform's transcript was written for the demo, with the faults such transcripts can have. It holds 18 planted errors, listed in `demo/key/platform-errors.json`. It is not the output of any real platform.
 
 ## Who did the job
 
@@ -154,7 +154,7 @@ What still differs from the key: 17 words in punctuation or capitals, and 36 par
 - The call is synthetic, short and clean. A real one has worse lines, more people talking at once and voices the models have a harder time with.
 - It is one call and one run by one operator.
 - The platform's errors were chosen, not found. Its numbers say what was planted.
-- The people who planted the faults also wrote the manual. A real call brings faults nobody thought of.
+- The planted faults and the manual come from the same maker. A real call brings faults nobody thought of.
 
 ## What the run changed
 

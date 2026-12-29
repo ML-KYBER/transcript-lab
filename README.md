@@ -54,7 +54,7 @@ The job was done blind, with only the manual and the material a real job would h
 
 The numbers come from [`demo/score.py`](demo/score.py). Two things to keep in mind:
 
-- The platform transcript was written by hand for this demo, with planted errors. Its row shows what was planted, and nothing about any real platform.
+- The platform transcript was written for this demo, with planted errors. Its row shows what was planted, and nothing about any real platform.
 - No word errors on a short, clean, synthetic call is not a promise. Real calls are harder.
 
 <picture>
