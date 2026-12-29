@@ -8,7 +8,7 @@ const speakers = LAB.meta.speakers.map((s) => s.name);
 const passLabel = { pk2: "Parakeet v2", pk3: "Parakeet v3", wv3: "Whisper large-v3", wtu: "Whisper turbo", pl: "Platform", ref: "Reference" };
 const trapText = {
   restart: "Restarted words",
-  name: "A name no model knows",
+  name: "An invented name",
   notation: "A choice of notation",
   numbers: "A run of figures",
   correction: "A speaker corrects a figure",

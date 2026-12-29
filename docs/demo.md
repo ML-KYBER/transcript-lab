@@ -23,7 +23,7 @@ The same film [as a video](films/walkthrough.mp4). To move through the call your
 
 Lumavik is an invented maker of heat pumps. Three of its people present the third quarter of 2026 from a room, and two analysts ask questions over the phone. The voices come from a speech model. The room, the phone line, the noise and the noise gate are added by a script.
 
-The script plants what makes real calls hard: fillers, restarts, corrected slips, names no recogniser knows, figures that sound alike, a question spoken over the end of an answer, one-word interjections, and a noise gate that cuts one syllable.
+The script plants what makes real calls hard: fillers, restarts, corrected slips, invented names, figures that sound alike, a question spoken over the end of an answer, one-word interjections, and a noise gate that cuts one syllable.
 
 The platform's transcript was written by hand to have the faults such transcripts can have. It holds 18 planted errors, listed in `demo/key/platform-errors.json`. It is not the output of any real platform.
 
@@ -37,13 +37,14 @@ Its files stand as it left them, with three exceptions. One sentence that descri
 
 **Four passes.** 63 seconds of model time for a call of just over six minutes.
 
-**Who speaks.** The operator ran `tlab speakers` with one safe stretch per person, then again with more of them. This is the end of the second run:
+**Who speaks.** The operator ran `tlab speakers` with one safe stretch per person, then again with more of them. From the end of the last run:
 
 ```
 short stretches where another voice dominates inside a turn (check these):
   Tom Okafor inside Marcus Lindqvist: 03:36.8-03:36.9 (0.2 s) | Okay.
   Sara Whitfield inside Marcus Lindqvist: 03:36.8-03:36.9 (0.2 s) | Okay.
   Tom Okafor inside Ingrid Dahl: 04:33.1-04:33.3 (0.2 s) | Perfect.
+  ...
 ```
 
 A caller says "Okay." in the middle of an answer. The voice models cannot tell which caller. The operator gave it to Tom Okafor, because the answer is to his question, and said so in the note.
@@ -57,7 +58,7 @@ A caller says "Okay." in the middle of an answer. The voice models cannot tell w
 04:00.6 [wv3+wtu] ...it in the fourth [year] is that sorry is...  -> wv3/wtu: quarter and | pl: quarter
 ```
 
-**A dispute the audio settles.** Helena Brandt says "fourth quarter" or "fourth year" while Tom Okafor starts to speak. The operator scored a clip that ends before his voice:
+**A dispute the audio settles.** Helena Brandt says "fourth quarter" or "fourth year" while Tom Okafor starts to speak. The operator scored a clip that ends before his voice. Whisper large-v3 answered:
 
 ```
 == fourth-only 239.2-241.0 s
@@ -84,7 +85,7 @@ A caller says "Okay." in the middle of an answer. The voice models cannot tell w
 
 The operator wrote "unchanged" from the rest of the sentence and the fact sheet, and flagged it in [the note to the reader](../demo/job/note.md) as something the recording cannot prove.
 
-**The check.** `tlab verify` asked for a reason in nine places: two spellings of Aalborg, the name Sara, "Q1 '27", the corrected slip "14, sorry", and "unchanged" among them. Each had one.
+**The check.** `tlab verify` listed ten places, and each had a reason: names from the fact sheet, the notation "Q1 '27", the corrected slip "14, sorry", and "unchanged" against "changed".
 
 **The Word file.** 23 turns, with the times taken from the passes.
 

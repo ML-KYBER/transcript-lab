@@ -23,7 +23,7 @@ Four passes from two model families: Parakeet v2 and v3, Whisper large-v3 and tu
 tlab text PLATFORM.docx
 ```
 
-prints a platform transcript: header, heading, speaker labels and paragraphs. Then find the company's own material, the slides and the report that came with the recording. Names, product names and figures are spelled there the way the company spells them, and no recogniser knows them. Earlier transcripts of the same series usually name the moderator.
+prints a platform transcript: header, heading, speaker labels and paragraphs. Then find the company's own material, the slides and the report that came with the recording. Names, product names and figures are spelled there the way the company spells them, and a recogniser can only guess them. Earlier transcripts of the same series usually name the moderator.
 
 ## Find out who speaks
 
