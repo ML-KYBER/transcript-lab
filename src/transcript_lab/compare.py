@@ -69,7 +69,7 @@ def main(argv=None, prog=None):
         r = {"t": round(t0, 2), "ref": " ".join(w["n"] for w in ref[s:e]),
              "pre": " ".join(w["n"] for w in ref[max(0, s - 4):s]), "post": " ".join(w["n"] for w in ref[e:e + 4])}
         for n, oc in ops.items():
-            r[n] = " ".join(w["n"] for w in P[n][bound(oc, s, "s"):bound(oc, e, "e")])
+            r[n] = " ".join(w["n"] for w in P[n][bound(oc, s, "s"):len(P[n]) if e == N else bound(oc, e, "e")])
         r["differ"] = [n for n in asr if r[n] != r["ref"]]
         out.append(r)
         key = "+".join(r["differ"])
