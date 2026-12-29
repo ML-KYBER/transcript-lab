@@ -51,7 +51,7 @@ def main(argv=None, prog=None):
     ap.add_argument("work")
     ap.add_argument("--ref", default=None, help="the pass the others are aligned to, default the first")
     ap.add_argument("--platform", default=None, help="the platform's .docx, shown as an extra opinion (pl)")
-    ap.add_argument("--all", action="store_true", help="also show regions where only one pass differs")
+    ap.add_argument("--all", action="store_true", help="also show regions where only one pass, or only the platform, differs")
     ap.add_argument("--span", default=None, help="mm:ss-mm:ss")
     a = ap.parse_args(argv)
     P = load_all(a.work)
@@ -59,18 +59,18 @@ def main(argv=None, prog=None):
     ref = P.pop(ref_name)
     if a.platform:
         P["pl"] = platform_words(a.platform)
-    asr = [n for n in P if n != "pl"]
+    voters = [n for n in P if a.all or n != "pl"]
     ops = {n: align(ref, h) for n, h in P.items()}
     N = len(ref)
     lo, hi = window(a.span) if a.span else (0, 1e9)
     out, cnt = [], Counter()
-    for s, e in disputed(ops, asr, N):
+    for s, e in disputed(ops, voters, N):
         t0 = ref[min(s, N - 1)]["s"]
         r = {"t": round(t0, 2), "ref": " ".join(w["n"] for w in ref[s:e]),
              "pre": " ".join(w["n"] for w in ref[max(0, s - 4):s]), "post": " ".join(w["n"] for w in ref[e:e + 4])}
         for n, oc in ops.items():
             r[n] = " ".join(w["n"] for w in P[n][bound(oc, s, "s"):len(P[n]) if e == N else bound(oc, e, "e")])
-        r["differ"] = [n for n in asr if r[n] != r["ref"]]
+        r["differ"] = [n for n in voters if r[n] != r["ref"]]
         out.append(r)
         key = "+".join(r["differ"])
         cnt[key] += 1
