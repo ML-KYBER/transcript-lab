@@ -220,7 +220,7 @@ def bands():
     lines = key["lines"]
     cast = [v["name"] for v in key["cast"].values()]
     truth = [(x["name"], x["start"], x["end"]) for x in lines]
-    words = read(WORK / "speakers.json")["words"]
+    words = read(DEMO / "job" / "speakers-first-run.json")["words"]
     voice = [(w["sp"], w["s"], w["e"]) for w in words]
     voice_wrong = []
     for who, s, e in voice:
@@ -235,7 +235,7 @@ def bands():
             platform_wrong.append(("x", s, e))
     return cast, key["duration"], [
         ("Answer key", None, merge(truth, 1.5), []),
-        ("Voice models", "voice_models", merge(voice, 1.5), merge(voice_wrong, 2)),
+        ("Voice models, first run", "voice_models", merge(voice, 1.5), merge(voice_wrong, 2)),
         ("Platform transcript", "platform", merge(platform, 1.5), merge(platform_wrong, 2)),
     ]
 
@@ -402,14 +402,14 @@ def gate(theme, colours, wide=False):
 
 def dispute(theme, colours, wide=False):
     scores = read(WORK / "scores_jobs.json")
-    clips = [("fourth-only", "Clip ends before the second voice"), ("fourth-quarter-overlap", "Clip with both voices")]
+    clips = [("fourth-only", "Clip ends as the second voice starts"), ("fourth-quarter-overlap", "Clip with both voices")]
     models = [("wv3", "Whisper large-v3"), ("wtu", "Whisper turbo")]
-    words = ("quarter", "year")
     data = {}
     for clip, _ in clips:
         for model, _ in models:
-            for word in words:
-                data[clip, model, word] = max(p for p, c in scores[clip]["scores"][model] if f"fourth {word}" in c)
+            table = {c: p for p, c in scores[clip]["scores"][model]}
+            year = next(c for c in table if "fourth year" in c and c.replace("fourth year", "fourth quarter") in table)
+            data[clip, model, "quarter"], data[clip, model, "year"] = table[year.replace("fourth year", "fourth quarter")], table[year]
     low = int(np.floor(min(data.values()) / 4) * 4)
     wins = all(data[c, m, "quarter"] > data[c, m, "year"] for c, _ in clips for m, _ in models)
     title = "“Fourth quarter” beats “fourth year”" if wins else "“Fourth quarter” against “fourth year”"
@@ -490,7 +490,7 @@ def errors(theme, colours):
     cv.line([x0, WIDTH - 24], [y, y], "rule", 3)
     bar(y + 46, "platform", "accent-soft", "accent")
     y += 130
-    note = ["Set apart: written by hand for this demo, with", "planted errors. Its score says how many were",
+    note = ["Set apart: written by hand for this demo, with", "planted errors. Its score shows what was",
             "planted, and nothing about any real platform."]
     for i, part in enumerate(note):
         cv.text(x0, y + i * 32, part, 23)
@@ -529,7 +529,7 @@ def errors_wide(theme, colours):
     cv.line([24, WIDE - 24], [y, y], "rule", 3)
     bar(y + 20, "platform", "accent-soft", "accent")
     y += 82
-    note = ["Set apart: written by hand for this demo, with planted errors. Its score says how many were planted,",
+    note = ["Set apart: written by hand for this demo, with planted errors. Its score shows what was planted,",
             "and nothing about any real platform."]
     for i, part in enumerate(note):
         cv.text(24, y + i * 24, part, 16)
