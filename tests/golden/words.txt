@@ -1,0 +1,52 @@
+=== 167-173
+pk2  167.08:it(1.00) 167.32:was.(0.91) 167.88:So(0.99) 168.04:the(1.00) 168.12:margin(1.00) 168.60:guidance(1.00) 169.24:is(1.00) 170.20:changed.(0.98) 171.16:And(0.98) 171.32:with(1.00) 171.56:that,(0.99) 171.96:back(1.00) 172.12:to(1.00) 172.28:you,(0.96) 172.52:Ingrid.(0.91)
+pk3  167.16:it(1.00) 167.40:was.(0.92) 167.72:So(0.99) 167.96:the(1.00) 168.20:margin(1.00) 168.68:guidance(1.00) 169.40:is(1.00) 170.28:changed.(0.93) 171.00:And(0.98) 171.24:with(1.00) 171.56:that,(0.97) 171.80:back(1.00) 172.04:to(1.00) 172.20:you,(0.97) 172.44:Ingrid.(0.99)
+wv3  167.04:was.(1.00) 167.44:So(1.00) 167.94:the(0.95) 168.06:margin(1.00) 168.40:guidance(0.99) 168.88:is(0.99) 169.28:changed.(0.55) 170.74:And(1.00) 171.20:with(1.00) 171.34:that,(1.00) 171.68:back(1.00) 172.10:to(1.00) 172.24:you,(1.00) 172.44:Ingrid.(1.00)
+wtu  167.08:was,(1.00) 167.54:so(1.00) 168.02:the(1.00) 168.14:margin(1.00) 168.50:guidance(1.00) 168.96:is...(0.62) 170.22:changed.(0.44) 170.90:And(1.00) 171.28:with(1.00) 171.42:that,(1.00) 171.98:back(1.00) 172.16:to(1.00) 172.32:you,(1.00) 172.54:Ingrid.(1.00)
+       167.08 Helena Brandt  voice Helena Brandt  margin  16.3 pitch  204 | it
+       167.32 Helena Brandt  voice Helena Brandt  margin   0.0 pitch    0 | was.
+       167.88 Helena Brandt  voice Helena Brandt  margin  11.8 pitch    0 | So
+       168.04 Helena Brandt  voice Helena Brandt  margin   8.1 pitch  251 | the
+       168.12 Helena Brandt  voice Helena Brandt  margin  18.3 pitch  235 | margin
+       168.60 Helena Brandt  voice Helena Brandt  margin  18.8 pitch  201 | guidance
+       169.24 Helena Brandt  voice Helena Brandt  margin   0.0 pitch    0 | is
+       170.20 Helena Brandt  voice Helena Brandt  margin  18.3 pitch  208 | changed.
+       171.16 Helena Brandt  voice Helena Brandt  margin  16.8 pitch  239 | And
+       171.32 Helena Brandt  voice Helena Brandt  margin   9.2 pitch  239 | with
+       171.56 Helena Brandt  voice Helena Brandt  margin   9.2 pitch  234 | that,
+       171.96 Helena Brandt  voice Helena Brandt  margin  11.9 pitch  199 | back
+       172.12 Helena Brandt  voice Helena Brandt  margin  14.0 pitch  200 | to
+       172.28 Helena Brandt  voice Helena Brandt  margin  12.5 pitch  185 | you,
+       172.52 Helena Brandt  voice Helena Brandt  margin  15.6 pitch  201 | Ingrid.
+=== 238-246
+pk2  238.00:million(1.00) 238.48:dollars,(0.89) 239.28:and(1.00) 239.44:we(1.00) 239.60:expect(1.00) 239.84:to(1.00) 240.00:book(1.00) 240.16:it(1.00) 240.32:in(1.00) 240.40:the(0.99) 240.48:fourth(0.84) 240.64:year.(0.69) 241.04:Is(0.91) 241.12:that(1.00) 241.36:sorry?(0.92) 241.92:Is(0.99) 242.08:that(1.00) 242.24:at(0.92) 242.40:group(0.99) 242.80:margin?(0.89) 243.92:Slightly(0.97) 244.48:below(1.00) 244.88:in(1.00) 245.04:the(1.00) 245.20:first(1.00) 245.44:year(1.00) 245.92:because(1.00)
+pk3  238.00:million(1.00) 238.56:dollars,(0.92) 239.12:and(1.00) 239.28:we(1.00) 239.44:expect(1.00) 239.76:to(1.00) 239.84:book(1.00) 240.08:it(1.00) 240.16:in(1.00) 240.24:the(1.00) 240.32:fourth(0.86) 240.64:year.(0.82) 241.04:Is(0.90) 241.20:that(1.00) 241.44:sorry?(0.92) 241.84:Is(1.00) 242.00:that(1.00) 242.24:at(0.92) 242.40:group(0.99) 242.88:margin?(0.95) 243.84:Slightly(0.98) 244.40:below(1.00) 244.80:in(1.00) 244.96:the(1.00) 245.20:first(1.00) 245.36:year,(0.91) 245.84:because(1.00)
+wv3  238.48:and(1.00) 239.32:we(1.00) 239.46:expect(1.00) 239.68:to(1.00) 240.04:book(1.00) 240.20:it(1.00) 240.34:in(1.00) 240.46:the(1.00) 240.52:fourth(0.97) 240.74:quarter.(0.99) 240.80:And(0.80) 240.86:is(1.00) 240.86:that,(1.00) 241.10:sorry,(1.00) 241.64:is(1.00) 241.96:that(1.00) 242.14:at(0.72) 242.28:group(0.99) 242.50:margin?(1.00) 243.64:Slightly(0.89) 244.22:below(1.00) 244.58:in(1.00) 244.82:the(1.00) 244.90:first(1.00) 245.14:year,(1.00) 245.54:because(1.00)
+wtu  238.64:and(1.00) 239.40:we(1.00) 239.52:expect(1.00) 239.88:to(1.00) 240.08:book(1.00) 240.26:it(1.00) 240.38:in(1.00) 240.52:the(1.00) 240.62:fourth(0.99) 240.80:quarter.(1.00) 240.80:And(0.80) 240.86:is(1.00) 240.98:that,(1.00) 241.16:sorry,(1.00) 241.76:is(1.00) 242.04:that(1.00) 242.22:at(0.89) 242.38:group(1.00) 242.58:margin?(1.00) 243.80:Slightly(1.00) 244.32:below(1.00) 244.68:in(1.00) 244.90:the(1.00) 244.98:first(1.00) 245.24:year,(1.00) 245.68:because(1.00)
+       238.00 Helena Brandt  voice Helena Brandt  margin  17.0 pitch  190 | million
+       238.48 Helena Brandt  voice Helena Brandt  margin  11.8 pitch  193 | dollars,
+       239.28 Helena Brandt  voice Helena Brandt  margin  12.6 pitch  224 | and
+       239.44 Helena Brandt  voice Helena Brandt  margin  12.4 pitch  278 | we
+       239.60 Helena Brandt  voice Helena Brandt  margin  12.4 pitch  243 | expect
+       239.84 Helena Brandt  voice Helena Brandt  margin   9.3 pitch  239 | to
+       240.00 Helena Brandt  voice Helena Brandt  margin  10.6 pitch  206 | book
+       240.16 Helena Brandt  voice Helena Brandt  margin   9.6 pitch  211 | it
+       240.32 Helena Brandt  voice Helena Brandt  margin   8.5 pitch  167 | in
+       240.40 Helena Brandt  voice Helena Brandt  margin   8.8 pitch  173 | the
+       240.48 Helena Brandt  voice Helena Brandt  margin   8.9 pitch  173 | fourth
+       240.64 Helena Brandt  voice Tom Okafor     margin   1.2 pitch  182 | year.
+       241.04 Tom Okafor     voice Tom Okafor     margin   5.2 pitch    0 | Is
+       241.12 Tom Okafor     voice Tom Okafor     margin   1.8 pitch    0 | that
+       241.36 Tom Okafor     voice Tom Okafor     margin   3.7 pitch    0 | sorry?
+       241.92 Tom Okafor     voice Tom Okafor     margin   8.4 pitch    0 | Is
+       242.08 Tom Okafor     voice Tom Okafor     margin   4.8 pitch    0 | that
+       242.24 Tom Okafor     voice Tom Okafor     margin   0.6 pitch    0 | at
+       242.40 Tom Okafor     voice Tom Okafor     margin   3.2 pitch    0 | group
+       242.80 Tom Okafor     voice Tom Okafor     margin   4.1 pitch    0 | margin?
+       243.92 Helena Brandt  voice Helena Brandt  margin  17.9 pitch  247 | Slightly
+       244.48 Helena Brandt  voice Helena Brandt  margin  10.6 pitch  193 | below
+       244.88 Helena Brandt  voice Helena Brandt  margin   9.7 pitch  170 | in
+       245.04 Helena Brandt  voice Helena Brandt  margin  10.6 pitch  193 | the
+       245.20 Helena Brandt  voice Helena Brandt  margin   8.7 pitch  186 | first
+       245.44 Helena Brandt  voice Helena Brandt  margin  13.7 pitch    0 | year
+       245.92 Helena Brandt  voice Helena Brandt  margin  14.6 pitch  241 | because

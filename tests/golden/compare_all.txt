@@ -1,0 +1,51 @@
+00:03.4 [pk3+pl] ...everyone and welcome to [lumavik's] presentation of the third...  -> pk3/pl: lumovic's
+00:08.6 [pk3+pl] ...my name is ingrid [dahl] and i'm head of...  -> pk3: darl | pl: dall
+00:09.3 [pl] ...is ingrid dahl and [i'm] head of investor relations...  -> pl: i am
+00:13.5 [pk3+wv3+wtu+pl] ...are our ceo marcus [lindfist] and our cfo helena...  -> pk3/wv3/wtu: lindqvist | pl: lindquist
+00:21.1 [pl] ...numbers and after that [we'll] open the line for...  -> pl: we will
+00:29.0 [wv3+wtu] ...ingrid and good morning [the] third quarter was a...  -> wv3: our the | wtu: our
+00:31.4 [pk3+wtu+pl] ...a strong one for [lumavik] revenue grew 14 percent...  -> pk3/wtu/pl: lumovic
+00:37.2 [pk3+wv3+wtu] ...412 million euros and [we] saw growth in both...  -> pk3/wv3/wtu: we we
+00:41.2 [pl] ...both systems and service [demand] for large heat pumps...  -> pl: we are very pleased with this performance which reflects the hard work of the whole team demand
+00:43.0 [pl] ...for large heat pumps [in] district heating remains high...  -> pl: for
+00:44.2 [pl] ...pumps in district heating [remains high especially] in germany and poland...  -> pl: continues to be strong particularly
+00:53.1 [wtu] ...euros which gives a [book to bill] of 1.14 and the...  -> wtu: booktobill
+00:57.2 [wv3+pl] ...and the order backlog [passed 1.24] billion euros for the...  -> wv3: past 1.24 | pl: passed 1.42
+01:04.0 [pl] ...closed the acquisition of [kestrana] the controls software company...  -> pl: castrana
+01:05.4 [pl] ...acquisition of kestrana the [controls] software company in gdansk...  -> pl: control
+01:11.4 [pk3+wtu+pl] ...plan and the first [lumavik] units with kestrana controls...  -> pk3/wtu/pl: lumovic
+01:12.7 [pl] ...first lumavik units with [kestrana] controls will ship in...  -> pl: castrana
+01:15.2 [wv3+wtu+pl] ...controls will ship in [q127] we have also decided...  -> wv3/wtu: q1-27 | pl: q1 2027
+01:20.6 [wv3+pl] ...expand the plant in [olborg the new] line adds capacity for...  -> wv3: olborg | pl: alborg the new
+01:36.9 [pl] ...come back to that [helena] thank you marcus let...  -> pl: (nothing)
+01:55.4 [pl] ...up from 115 million [so] total revenue was 412...  -> pl: (nothing)
+01:56.6 [pl] ...so total revenue was [412] million euros compared with...  -> pl: therefore 412
+01:58.4 [wv3] ...revenue was 412 million [euros] compared with 361 million...  -> wv3: (nothing)
+02:07.5 [wv3] ...in at 61.8 million [euros] a margin of 14...  -> wv3: (nothing)
+02:10.0 [pl] ...a margin of 14 [sorry 15] percent which is 180...  -> pl: (nothing)
+02:14.8 [wv3] ...180 basis points above [last year] the improvement comes from...  -> wv3: (nothing)
+02:16.5 [pl] ...last year the improvement [comes from] better pricing in systems...  -> pl: is driven by
+02:19.0 [pl] ...pricing in systems and [from] a higher share of...  -> pl: (nothing)
+02:29.7 [pl] ...includes the payment for [kestrana] turning to the outlook...  -> pl: castrana
+02:55.2 [pl] ...ingrid thank you helena [we'll] now take questions the...  -> pl: we will
+02:58.8 [wv3+wtu] ...question comes from tom [okefer] at harbor street research...  -> wv3: okafor | wtu: okafer
+02:59.5 [wv3+wtu] ...from tom okefer at [harbor] street research tom please...  -> wv3/wtu: harbour
+03:22.9 [pk3] ...the united states worth [usd] 30 million can you...  -> pk3: ufd
+03:36.8 [pl] ...around 650 million euros [okay] the rest runs into...  -> pl: (nothing)
+03:58.5 [wv3+wtu+pl] ...is about 32 million [dollars] and we expect to...  -> wv3/wtu/pl: (nothing)
+04:00.6 [wv3+wtu+pl] ...it in the fourth [year is that sorry] is that at group...  -> wv3/wtu: quarter and is that sorry | pl: quarter
+04:16.0 [wv3+wtu+pl] ...may the expansion in [albor] what is the investment...  -> wv3: aalborg | wtu: allborg | pl: alborg
+04:39.5 [pk3+wv3+wtu+pl] ...from sarah whitfield at [cold definch sara] please go ahead good...  -> pk3: cul de finch sara | wv3/wtu: calder finch sarah | pl: calder fintch sarah
+04:46.3 [wv3+wtu+pl] ...have a question on [kestrana] what did it contribute...  -> wv3/pl: castrana | wtu: kestrona
+04:53.7 [wv3+pl] ...the integration is done [kestrana] contributed 9 million euros...  -> wv3/pl: castrana
+04:59.4 [pl] ...was a little under [12] percent on margin software...  -> pl: 20
+05:04.3 [pl] ...margin than our hardware [right] so over time it...  -> pl: (nothing)
+05:10.5 [pl] ...take that away we [don't] expect a net effect...  -> pl: do not
+05:16.0 [pl] ...second half of 2027 [that's] clear and a follow...  -> pl: that is
+05:35.4 [pl] ...2029 so we do [not] see a risk for...  -> pl: (nothing)
+05:51.5 [wv3+wtu+pl] ...very much thank you [sara] there are no more...  -> wv3/wtu/pl: sarah
+05:56.4 [wv3] ...that concludes today's call [the] presentation and the report...  -> wv3: (nothing)
+06:02.9 [wv3+pl] ...quarter is due on [the 9th of] february 2027 thank you...  -> wv3/pl: 9
+06:07.3 [wtu] ...have a good day [(nothing)] ...  -> wtu: thank you
+
+reference pk2, 855 words, 49 regions. Passes that differ: pl 22, wv3+wtu+pl 6, wv3+pl 4, wv3 4, wv3+wtu 3, pk3+pl 2, pk3+wv3+wtu+pl 2, pk3+wtu+pl 2, wtu 2, pk3+wv3+wtu 1, pk3 1

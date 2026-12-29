@@ -1,0 +1,45 @@
+[header] This transcript was produced automatically and may contain errors.
+[Heading1] Transcript for "Lumavik Q3 2026"
+** Ingrid Dall (00:01-00:24)
+Good morning everyone, and welcome to Lumovic's presentation of the third quarter of 2026. My name is Ingrid Dall, and I am Head of Investor Relations. With me today are our CEO, Marcus Lindquist, and our CFO, Helena Brandt.
+Marcus will start with the highlights, Helena will go through the numbers, and after that we will open the line for Q&A. Marcus, please go ahead.
+** Marcus Lindquist (00:25-01:01)
+Thank you, Ingrid, and good morning. The third quarter was a strong one for Lumovic. Revenue grew 14% to 412 million euros, and we saw growth in both Systems and Service. We are very pleased with this performance, which reflects the hard work of the whole team.
+Demand for large heat pumps for district heating continues to be strong, particularly in Germany and Poland. Order intake was 468 million euros, which gives a book-to-bill of 1.14, and the order backlog passed 1.42 billion euros for the first time.
+** Helena Brandt (01:01-01:37)
+In July we closed the acquisition of Castrana, the control software company in Gdansk. The integration is on plan, and the first Lumovic units with Castrana controls will ship in Q1 2027. We have also decided to expand the plant in Alborg. The new line adds capacity for about 40 large units a year and will be ready by the summer of 2027.
+On that basis, we are raising our revenue guidance for the full year, and Helena will come back to that.
+** Marcus Lindquist (01:38-02:53)
+Thank you, Marcus. Let me start with revenue. Systems revenue was 287 million euros, up from 246 million last year, and Service
+revenue was 125 million, up from 115 million. Total revenue was therefore 412 million euros, compared with 361 million in the third quarter of 2025.
+EBITDA came in at 61.8 million euros, a margin of 14%, which is 180 basis points above last year. The improvement is driven by better pricing in Systems and a higher share of service contracts. Free cash flow was 38 million euros, and net debt ended at 1.3 times EBITDA, which includes the payment for Castrana.
+Turning to the outlook, we now expect revenue for the full year of 1.58 to 1.62 billion euros, up from 1.55 to 1.60 billion. The margin range of 14 to 15% stays where it was, so the margin guidance is changed. And with that, back to you, Ingrid.
+** Ingrid Dall (02:53-03:02)
+Thank you, Helena. We will now take questions. The first question comes from Tom Okefer at Harbor Street Research. Tom, please go ahead.
+** Tom Okefer (03:03-03:26)
+Yes, hi, good morning, and thanks for taking my questions. I have two questions, please. First, on the backlog. You mentioned 1.24 billion. How much of that is for delivery in 2027? And second, there was a report about a large order in the United States, worth USD 30 million. Can you confirm that?
+** Marcus Lindquist (03:27-03:54)
+Thanks, Tom. On the backlog, a bit more than half is for delivery next year, so around 650 million euros. The rest runs into 2028 and 2029, mostly the large German projects. On the American order, yes, we can confirm it. It is a district energy project in Minnesota. Helena, will you take that?
+** Helena Brandt (03:54-04:10)
+Sure. The contract value is about $32 million, and we expect to book it in the fourth quarter. Is that at group margin? Slightly below in the first year because of the startup costs, but in line with the group over the life of the contract.
+** Tom Okefer (04:11-04:20)
+Understood. And one more, if I may. The expansion in Alborg, what is the investment, and is it inside the capex guidance?
+** Helena Brandt (04:21-04:32)
+The investment is 45 million euros over two years, about 15 million of it this year, and yes, it is inside the guidance of 4% of revenue.
+** Tom Okefer (04:32-04:34)
+Perfect. Thank you.
+** Ingrid Dall (04:35-04:42)
+Thank you, Tom. The next question comes from Sarah Whitfield at Calder Fintch. Sarah, please go ahead.
+** Sarah Whitfield (04:42-04:53)
+Good morning, thank you. I have a question on Castrana. What did it contribute to revenue in the quarter, and what should we expect for the margin once the integration is done?
+** Helena Brandt (04:53-05:15)
+Castrana contributed 9 million euros in the quarter, so organic growth was a little under 20%. On margin, software has a higher margin than our hardware, so over time it helps, but in 2026 the integration costs take that away. We do not expect a net effect on the margin before the second half of 2027.
+** Sarah Whitfield (05:16-05:24)
+That is clear. And a follow-up on Poland, if I may. You said demand is high there. Is there any risk from the subsidy changes that were discussed?
+** Helena Brandt (05:25-05:46)
+We follow that closely. The scheme for district heating was confirmed in September, and it runs until the end of 2029, so we do see a risk for the projects in our backlog. For new orders, the customers tell us they will go ahead with or without the top-up. So, no, we are not concerned.
+** Sarah Whitfield (05:47-05:50)
+Great, thank you very much.
+** Ingrid Dall (05:50-06:07)
+Thank you, Sarah. There are no more questions on the line, so that concludes today's call. The presentation and the report are available on our website, and the next report, for the fourth quarter, is due on 9 February 2027. Thank you for joining, and have a good day.
+(43 paragraphs with text)
