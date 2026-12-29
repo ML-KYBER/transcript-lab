@@ -84,7 +84,7 @@ def main(argv=None, prog=None):
     json.dump({"ref": ref_name, "regions": out}, open(os.path.join(a.work, "regions.json"), "w", encoding="utf8"),
               ensure_ascii=False, indent=1)
     print(f"\nreference {ref_name}, {N} words, {len(out)} regions. Passes that differ: "
-          + ", ".join(f"{k} {v}" for k, v in cnt.most_common()))
+          + ", ".join(f"{k or 'none'} {v}" for k, v in cnt.most_common()))
 
 
 if __name__ == "__main__":
