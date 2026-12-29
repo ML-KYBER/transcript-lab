@@ -90,8 +90,13 @@
  "agreement": {
   "reference": "pk2",
   "wrong_places": 11,
-  "where_another_pass_differs": 9,
+  "where_another_pass_differs": 8,
   "shared_by_all": [
+   {
+    "before": "expand the plant in",
+    "key": "aalborg",
+    "heard": "olborg"
+   },
    {
     "before": "the margin guidance is",
     "key": "unchanged",
@@ -111,9 +116,15 @@
    "share": 0.6428
   },
   "voice_models": {
-   "right": 849,
+   "right": 841,
    "words": 858,
-   "share": 0.9895
+   "share": 0.9802,
+   "seed_seconds": 163.2,
+   "outside_the_seeds": {
+    "right": 488,
+    "words": 494,
+    "share": 0.9879
+   }
   },
   "final": {
    "right": 851,
@@ -136,13 +147,13 @@
   },
   {
    "id": "names",
-   "what": "nine names spelled the way the company spells them",
+   "what": "nine names spelled the way the company spells them, at every mention",
    "results": {
     "platform": "0 of 9",
     "pk2": "3 of 9",
     "pk3": "2 of 9",
-    "wv3": "8 of 9",
-    "wtu": "6 of 9",
+    "wv3": "6 of 9",
+    "wtu": "4 of 9",
     "final": "9 of 9"
    }
   },
@@ -225,7 +236,7 @@
     "platform": false,
     "pk2": true,
     "pk3": true,
-    "wv3": false,
+    "wv3": true,
     "wtu": true,
     "final": true
    }
