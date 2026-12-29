@@ -27,6 +27,7 @@ CC BY 4.0 asks for attribution when you share the material it covers. The Parake
 | mlx | arrays on Apple Silicon | MIT | https://pypi.org/pypi/mlx/json |
 | numpy | arrays | BSD-3-Clause, with parts under 0BSD, MIT or CC0-1.0 as listed by the project | https://pypi.org/pypi/numpy/json |
 | librosa | audio features and pitch | ISC | https://pypi.org/pypi/librosa/json |
+| numba | speed inside librosa | BSD-2-Clause | https://api.github.com/repos/numba/numba/license |
 | scikit-learn | Gaussian mixtures | BSD-3-Clause | https://pypi.org/pypi/scikit-learn/json |
 | scipy | filters in the demo maker | BSD-3-Clause | https://api.github.com/repos/scipy/scipy/license |
 | matplotlib | figures | Matplotlib licence, based on the Python Software Foundation licence | https://raw.githubusercontent.com/matplotlib/matplotlib/main/LICENSE/LICENSE |
