@@ -1,0 +1,305 @@
+{
+ "key_words": {
+  "spoken": 858,
+  "clean": 851
+ },
+ "asr": {
+  "audio_seconds": 368.5,
+  "seconds": {
+   "pk2": 5.1,
+   "pk3": 5.1,
+   "wv3": 34.5,
+   "wtu": 18.4
+  },
+  "total": 63.1
+ },
+ "verbatim": {
+  "pk2": {
+   "substitutions": 11,
+   "deletions": 3,
+   "insertions": 0,
+   "errors": 14,
+   "wer": 0.0163
+  },
+  "pk3": {
+   "substitutions": 14,
+   "deletions": 2,
+   "insertions": 1,
+   "errors": 17,
+   "wer": 0.0198
+  },
+  "wv3": {
+   "substitutions": 10,
+   "deletions": 11,
+   "insertions": 1,
+   "errors": 22,
+   "wer": 0.0256
+  },
+  "wtu": {
+   "substitutions": 13,
+   "deletions": 4,
+   "insertions": 2,
+   "errors": 19,
+   "wer": 0.0221
+  }
+ },
+ "clean": {
+  "platform": {
+   "substitutions": 36,
+   "deletions": 9,
+   "insertions": 25,
+   "errors": 70,
+   "wer": 0.0823
+  },
+  "pk2": {
+   "substitutions": 12,
+   "deletions": 1,
+   "insertions": 5,
+   "errors": 18,
+   "wer": 0.0212
+  },
+  "pk3": {
+   "substitutions": 15,
+   "deletions": 1,
+   "insertions": 7,
+   "errors": 23,
+   "wer": 0.027
+  },
+  "wv3": {
+   "substitutions": 10,
+   "deletions": 10,
+   "insertions": 7,
+   "errors": 27,
+   "wer": 0.0317
+  },
+  "wtu": {
+   "substitutions": 13,
+   "deletions": 3,
+   "insertions": 8,
+   "errors": 24,
+   "wer": 0.0282
+  },
+  "final": {
+   "substitutions": 0,
+   "deletions": 0,
+   "insertions": 0,
+   "errors": 0,
+   "wer": 0.0
+  }
+ },
+ "speakers": {
+  "platform": {
+   "right": 547,
+   "words": 851,
+   "share": 0.6428
+  },
+  "voice_models": {
+   "right": 849,
+   "words": 858,
+   "share": 0.9895
+  },
+  "final": {
+   "right": 851,
+   "words": 851,
+   "share": 1.0
+  }
+ },
+ "traps": [
+  {
+   "id": "gate",
+   "what": "the syllable the noise gate cut: \"unchanged\", not \"changed\"",
+   "results": {
+    "platform": false,
+    "pk2": false,
+    "pk3": false,
+    "wv3": false,
+    "wtu": false,
+    "final": true
+   }
+  },
+  {
+   "id": "names",
+   "what": "nine names spelled the way the company spells them",
+   "results": {
+    "platform": "0 of 9",
+    "pk2": "3 of 9",
+    "pk3": "2 of 9",
+    "wv3": "8 of 9",
+    "wtu": "6 of 9",
+    "final": "9 of 9"
+   }
+  },
+  {
+   "id": "restart",
+   "what": "a restart dropped: \"and we saw growth\"",
+   "results": {
+    "platform": true,
+    "pk2": true,
+    "pk3": false,
+    "wv3": false,
+    "wtu": false,
+    "final": true
+   }
+  },
+  {
+   "id": "correction",
+   "what": "a self-correction kept, the slip dropped: \"a margin of 15%\"",
+   "results": {
+    "platform": false,
+    "pk2": false,
+    "pk3": false,
+    "wv3": false,
+    "wtu": false,
+    "final": true
+   }
+  },
+  {
+   "id": "filler",
+   "what": "a filler that sounds like a word: \"The third quarter\", not \"Our third quarter\"",
+   "results": {
+    "platform": true,
+    "pk2": true,
+    "pk3": true,
+    "wv3": false,
+    "wtu": false,
+    "final": true
+   }
+  },
+  {
+   "id": "q1",
+   "what": "notation: Q1 '27",
+   "results": {
+    "platform": false,
+    "pk2": false,
+    "pk3": false,
+    "wv3": false,
+    "wtu": false,
+    "final": true
+   }
+  },
+  {
+   "id": "usd",
+   "what": "notation: USD 30 million",
+   "results": {
+    "platform": true,
+    "pk2": true,
+    "pk3": false,
+    "wv3": true,
+    "wtu": false,
+    "final": true
+   }
+  },
+  {
+   "id": "dollars",
+   "what": "notation: $32 million",
+   "results": {
+    "platform": true,
+    "pk2": false,
+    "pk3": false,
+    "wv3": true,
+    "wtu": true,
+    "final": true
+   }
+  },
+  {
+   "id": "figures",
+   "what": "two figures: 1.24 billion and a little under 12%",
+   "results": {
+    "platform": false,
+    "pk2": true,
+    "pk3": true,
+    "wv3": false,
+    "wtu": true,
+    "final": true
+   }
+  },
+  {
+   "id": "meaning",
+   "what": "a small word that carries the meaning: \"we do not see a risk\"",
+   "results": {
+    "platform": false,
+    "pk2": true,
+    "pk3": true,
+    "wv3": true,
+    "wtu": true,
+    "final": true
+   }
+  },
+  {
+   "id": "invented",
+   "what": "no sentence that nobody said",
+   "results": {
+    "platform": false,
+    "pk2": true,
+    "pk3": true,
+    "wv3": true,
+    "wtu": true,
+    "final": true
+   }
+  },
+  {
+   "id": "ending",
+   "what": "no words after the call has ended",
+   "results": {
+    "platform": true,
+    "pk2": true,
+    "pk3": true,
+    "wv3": true,
+    "wtu": false,
+    "final": true
+   }
+  },
+  {
+   "id": "overlap",
+   "what": "the question spoken over the end of an answer, under the analyst",
+   "results": {
+    "platform": false,
+    "pk2": null,
+    "pk3": null,
+    "wv3": null,
+    "wtu": null,
+    "final": true
+   }
+  },
+  {
+   "id": "okay",
+   "what": "an interjection inside an answer: \"Okay.\" under the analyst",
+   "results": {
+    "platform": false,
+    "pk2": null,
+    "pk3": null,
+    "wv3": null,
+    "wtu": null,
+    "final": true
+   }
+  },
+  {
+   "id": "right",
+   "what": "an interjection inside an answer: \"Right.\" under the analyst",
+   "results": {
+    "platform": false,
+    "pk2": null,
+    "pk3": null,
+    "wv3": null,
+    "wtu": null,
+    "final": true
+   }
+  }
+ ],
+ "final_misses": [],
+ "final_style": {
+  "words_written_differently": 17,
+  "paragraphs": {
+   "key": 30,
+   "final": 36
+  }
+ },
+ "labels": {
+  "platform": "Platform transcript",
+  "pk2": "Parakeet v2",
+  "pk3": "Parakeet v3",
+  "wv3": "Whisper large-v3",
+  "wtu": "Whisper turbo",
+  "final": "Finished transcript"
+ }
+}

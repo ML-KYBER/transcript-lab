@@ -5,7 +5,7 @@ import os
 import re
 import zipfile
 
-from transcript_lab.passes import load_all, norm, read_final
+from transcript_lab.passes import SR, load_all, norm, read_final, read_wav
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PASSES = {"pk2": "Parakeet v2", "pk3": "Parakeet v3", "wv3": "Whisper large-v3", "wtu": "Whisper turbo"}
@@ -130,6 +130,14 @@ def right_speaker(key, text):
     return {"right": right, "words": len(key.tokens), "share": round(right / len(key.tokens), 4)}
 
 
+def style(key_turns, text_turns):
+    a = [w for t in key_turns for p in t["paras"] for w in p.split()]
+    b = [w for t in text_turns for p in t["paras"] for w in p.split()]
+    ops = difflib.SequenceMatcher(a=a, b=b, autojunk=False).get_opcodes()
+    return {"words_written_differently": sum(max(i2 - i1, j2 - j1) for tag, i1, i2, j1, j2 in ops if tag != "equal"),
+            "paragraphs": {"key": sum(len(t["paras"]) for t in key_turns), "final": sum(len(t["paras"]) for t in text_turns)}}
+
+
 def has(text, phrase):
     return f" {' '.join(norm(phrase))} " in f" {text.norm} "
 
@@ -148,8 +156,8 @@ TRAPS = [
     ("q1", "notation: Q1 '27", lambda t: "Q1 '27" in t.raw or "Q1 \u201927" in t.raw),
     ("usd", "notation: USD 30 million", lambda t: "USD 30 million" in t.raw),
     ("dollars", "notation: $32 million", lambda t: "$32 million" in t.raw),
-    ("figures", "three figures: 1.24 billion, 15%, a little under 12%",
-     lambda t: has(t, "passed 1.24 billion") and has(t, "a margin of 15%") and has(t, "a little under 12%")),
+    ("figures", "two figures: 1.24 billion and a little under 12%",
+     lambda t: has(t, "passed 1.24 billion") and has(t, "a little under 12%")),
     ("meaning", "a small word that carries the meaning: \"we do not see a risk\"", lambda t: has(t, "we do not see a risk")),
     ("invented", "no sentence that nobody said", lambda t: not has(t, "the hard work of the whole team")),
     ("ending", "no words after the call has ended", lambda t: t.norm.endswith("have a good day")),
@@ -168,24 +176,29 @@ def main():
     clean = Text.from_turns(read_final(path("key", "clean.txt")), cast)
     spoken = Text.from_turns(read_final(path("key", "spoken.txt")), cast)
     texts = {"platform": Text.from_turns(docx_turns(path("call", "platform-transcript.docx")), cast)}
-    passes = load_all(path("work"))
+    passes = load_all(path("job", "work"))
     for name, words in passes.items():
         texts[name] = Text.from_pass(words)
-    texts["final"] = Text.from_turns(read_final(path("final.txt")), cast)
-    voice = json.load(open(path("work", "speakers.json"), encoding="utf8"))
+    texts["final"] = Text.from_turns(read_final(path("job", "final.txt")), cast)
+    voice = json.load(open(path("job", "work", "speakers.json"), encoding="utf8"))
     models = Text([(n, w["sp"]) for w in voice["words"] for n in norm(w["w"])])
+    secs = {n: json.load(open(path("job", "work", f"pass_{n}.json"), encoding="utf8"))["secs"] for n in passes}
     out = {
         "key_words": {"spoken": len(spoken.tokens), "clean": len(clean.tokens)},
+        "asr": {"audio_seconds": round(len(read_wav(path("job", "work"))) / SR, 1), "seconds": secs,
+                "total": round(sum(secs.values()), 1)},
         "verbatim": {n: word_errors(spoken, texts[n]) for n in passes},
         "clean": {n: word_errors(clean, t) for n, t in texts.items()},
         "speakers": {"platform": right_speaker(clean, texts["platform"]), "voice_models": right_speaker(spoken, models),
                      "final": right_speaker(clean, texts["final"])},
         "traps": [{"id": i, "what": what, "results": {n: test(t) for n, t in texts.items()}} for i, what, test in TRAPS],
         "final_misses": misses(clean, texts["final"]),
+        "final_style": style(read_final(path("key", "clean.txt")), read_final(path("job", "final.txt"))),
         "labels": {"platform": "Platform transcript", **PASSES, "final": "Finished transcript"},
     }
     json.dump(out, open(path("results.json"), "w", encoding="utf8"), ensure_ascii=False, indent=1)
-    print(f"key: {out['key_words']['spoken']} words as spoken, {out['key_words']['clean']} words clean\n")
+    print(f"key: {out['key_words']['spoken']} words as spoken, {out['key_words']['clean']} words clean")
+    print(f"four passes: {out['asr']['total']} s of model time for {out['asr']['audio_seconds']} s of audio\n")
     print("word error rate against what was said:")
     for n in passes:
         r = out["verbatim"][n]
@@ -201,6 +214,9 @@ def main():
     show = {True: "yes", False: "no", None: "n/a"}
     for t in out["traps"]:
         print(f"  {t['what'][:70]:70s}  " + "  ".join(f"{show.get(t['results'][c], t['results'][c]):>8s}" for c in cols))
+    s = out["final_style"]
+    print(f"\npunctuation and capitals: {s['words_written_differently']} words written differently from the key; "
+          f"{s['paragraphs']['final']} paragraphs against the key's {s['paragraphs']['key']}")
     print(f"\n{len(out['final_misses'])} places where the finished transcript differs from the key:")
     for m in out["final_misses"]:
         print(f"  ...{m['before']} [{m['key']}] -> [{m['text']}]")
