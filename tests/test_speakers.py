@@ -1,3 +1,7 @@
+import numpy as np
+import pytest
+
+from conftest import write_wav
 from transcript_lab import speakers
 
 
@@ -9,6 +13,22 @@ def test_parse_speakers():
     names, spans = speakers.parse_speakers([" Ada One =00:01-00:05,01:00-01:02", "Bo=7-9"])
     assert names == ["Ada One", "Bo"]
     assert spans == [[(1.0, 5.0), (60.0, 62.0)], [(7.0, 9.0)]]
+
+
+def test_a_speaker_without_a_stretch():
+    with pytest.raises(SystemExit, match="'Ada One' has no stretch"):
+        speakers.parse_speakers(["Ada One"])
+
+
+@pytest.mark.parametrize(("stretch", "message"), [
+    ("00:20-00:30", "Bo: 00:20.0-00:30.0 is outside the recording"),
+    ("00:06-00:09", "Bo: less than a second of speech"),
+])
+def test_a_stretch_must_hold_speech(stretch, message, tmp_path):
+    noise = np.random.default_rng(1).normal(0, 3000, 5 * speakers.SR)
+    write_wav(tmp_path, np.r_[noise, np.zeros(5 * speakers.SR)])
+    with pytest.raises(SystemExit, match=message):
+        speakers.main([str(tmp_path), "--speaker", "Ada=0-4", "--speaker", f"Bo={stretch}"])
 
 
 def test_pitch_separates():

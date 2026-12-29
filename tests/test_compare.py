@@ -1,5 +1,7 @@
 import json
 
+import pytest
+
 from conftest import paragraph, write_docx
 from transcript_lab import compare
 from transcript_lab.passes import align
@@ -52,3 +54,8 @@ def test_only_the_platform_differs(make_work, tmp_path, capsys):
     assert region["differ"] == ["pl"]
     assert region["pl"] == "changed"
     assert "pl: changed" in capsys.readouterr().out
+
+
+def test_a_reference_that_is_not_there(make_work):
+    with pytest.raises(SystemExit, match="there is no pass wv9, only pk2, wv3"):
+        compare.main([str(make_work(pk2="we are done", wv3="we are done")), "--ref", "wv9"])

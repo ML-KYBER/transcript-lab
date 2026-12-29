@@ -1,9 +1,10 @@
 import json
+from types import SimpleNamespace
 
 import pytest
 
-from conftest import ROOT
-from transcript_lab import __version__, asr, passes, score
+from conftest import ROOT, write_wav
+from transcript_lab import __version__, asr, passes, score, verify
 from transcript_lab.cli import COMMANDS, main
 
 JOB = ROOT / "demo" / "job"
@@ -34,18 +35,49 @@ def test_command_help(command, capsys):
     assert f"usage: tlab {command}" in capsys.readouterr().out
 
 
+def test_a_file_that_cannot_be_read(tmp_path):
+    with pytest.raises(SystemExit, match="tlab text: .*missing.docx"):
+        main(["text", str(tmp_path / "missing.docx")])
+    note = tmp_path / "note.docx"
+    note.write_text("plain text", encoding="utf8")
+    with pytest.raises(SystemExit, match="tlab text: File is not a zip file"):
+        main(["text", str(note)])
+
+
+def test_asr_names_the_file_ffmpeg_could_not_read(tmp_path, monkeypatch):
+    monkeypatch.setattr(asr.shutil, "which", lambda name: name)
+    monkeypatch.setattr(asr.subprocess, "run", lambda *args, **kwargs: SimpleNamespace(returncode=1))
+    with pytest.raises(SystemExit, match="ffmpeg could not read call.mp3"):
+        asr.to_wav("call.mp3", tmp_path)
+
+
+def test_verify_needs_both_families(make_work, tmp_path):
+    final = tmp_path / "final.txt"
+    final.write_text("# Ada One\nGood morning.\n", encoding="utf8")
+    with pytest.raises(SystemExit, match="one Parakeet and one Whisper pass, and there is only pk2, pk3"):
+        verify.main([str(make_work(pk2="good morning", pk3="good morning")), str(final)])
+
+
 def forbidden(*args, **kwargs):
-    raise AssertionError("a model or the audio was loaded")
+    raise AssertionError("a model was loaded")
 
 
-def test_score_refuses_a_long_clip_before_any_model_loads(tmp_path, monkeypatch):
-    for name in ("whisper_pass", "parakeet_pass", "read_wav"):
+@pytest.mark.parametrize(("jobs", "message"), [
+    ([{"id": "long", "span": "00:00-00:31"}], "long: the clip is 31 s long"),
+    ([{"id": "late", "span": "00:39-00:45"}], "late: 00:39.0-00:45.0 is outside the recording"),
+    ([{"span": "00:01-00:02"}], "every job needs an id and a span"),
+    ([{"id": "one", "start": 1}], "every job needs an id and a span"),
+    ([{"id": "one", "span": "00:01-00:02"}, {"id": "one", "start": 3, "end": 4}], "two jobs have the same id"),
+])
+def test_score_checks_the_jobs_before_any_model_loads(jobs, message, tmp_path, monkeypatch):
+    for name in ("whisper_pass", "parakeet_pass"):
         monkeypatch.setattr(score, name, forbidden)
     monkeypatch.setattr(score, "require_mlx", lambda: None)
-    jobs = tmp_path / "jobs.json"
-    jobs.write_text(json.dumps([{"id": "long", "span": "00:00-00:31", "candidates": []}]), encoding="utf8")
-    with pytest.raises(SystemExit, match="long: the clip is 31 s long"):
-        score.main([str(tmp_path), str(jobs)])
+    write_wav(tmp_path, [0] * 40 * score.SR)
+    path = tmp_path / "jobs.json"
+    path.write_text(json.dumps(jobs), encoding="utf8")
+    with pytest.raises(SystemExit, match=message):
+        score.main([str(tmp_path), str(path)])
 
 
 def test_report_prints_stored_results(capsys):

@@ -1,7 +1,9 @@
+import zipfile
+
 import pytest
 
 from conftest import paragraph, write_docx
-from transcript_lab.passes import norm, platform_words, read_final, ts, window
+from transcript_lab.passes import document_xml, inside, names, norm, platform_words, read_final, read_wav, ts, window
 
 
 @pytest.mark.parametrize(("text", "words"), [
@@ -19,10 +21,23 @@ def test_norm(text, words):
     assert norm(text) == words.split()
 
 
-def test_read_final(tmp_path):
+@pytest.mark.parametrize("encoding", ["utf-8", "utf-8-sig"])
+def test_read_final(encoding, tmp_path):
     path = tmp_path / "final.txt"
-    path.write_text("ignored\n\n# Ada One\nfirst line\nsame paragraph\n\nsecond\n\n\n# Bo Two\nlast\n", encoding="utf8")
+    path.write_text("# Ada One\nfirst line\nsame paragraph\n\nsecond\n\n\n# Bo Two\nlast\n", encoding=encoding)
     assert read_final(path) == [{"sp": "Ada One", "paras": ["first line same paragraph", "second"]}, {"sp": "Bo Two", "paras": ["last"]}]
+
+
+@pytest.mark.parametrize(("text", "message"), [
+    ("Hello.\n\n# Ada One\nHello.\n", "line 1: text before the first speaker line"),
+    ("# Ada One\nHello.\n\n#Bo Two\nHi.\n", "line 4: a speaker line needs a space"),
+    ("\n\n", "no speaker line"),
+])
+def test_read_final_says_what_is_wrong(text, message, tmp_path):
+    path = tmp_path / "final.txt"
+    path.write_text(text, encoding="utf8")
+    with pytest.raises(SystemExit, match=message):
+        read_final(path)
 
 
 @pytest.mark.parametrize(("spec", "span"), [
@@ -32,6 +47,39 @@ def test_read_final(tmp_path):
 ])
 def test_window(spec, span):
     assert window(spec) == span
+
+
+@pytest.mark.parametrize(("spec", "message"), [
+    ("01:30", "write it as mm:ss-mm:ss"),
+    ("1-2-3", "write it as mm:ss-mm:ss"),
+    ("start-end", "write it as mm:ss-mm:ss"),
+    ("02:00-01:00", "the end must come after the start"),
+])
+def test_window_says_what_is_wrong(spec, message):
+    with pytest.raises(SystemExit, match=message):
+        window(spec)
+
+
+def test_inside():
+    assert inside((2.0, 5.0), 10.0) == (2.0, 5.0)
+    assert inside((8.0, 10.5), 10.0) == (8.0, 10.0)
+    for span in ((8.0, 12.0), (10.0, 10.5)):
+        with pytest.raises(SystemExit, match="Ada: .* is outside the recording, which ends at 00:10.0"):
+            inside(span, 10.0, "Ada: ")
+
+
+@pytest.mark.parametrize(("read", "missing"), [(names, "no pass_"), (read_wav, "no audio16k.wav")])
+def test_an_empty_work_folder_is_named(read, missing, tmp_path):
+    with pytest.raises(SystemExit, match=missing):
+        read(tmp_path)
+
+
+def test_a_zip_that_is_no_word_file(tmp_path):
+    path = tmp_path / "book.xlsx"
+    with zipfile.ZipFile(path, "w") as z:
+        z.writestr("xl/workbook.xml", "<workbook/>")
+    with pytest.raises(SystemExit, match="is not a Word file"):
+        document_xml(path)
 
 
 def test_ts():

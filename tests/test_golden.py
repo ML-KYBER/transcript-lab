@@ -33,23 +33,34 @@ def test_word_file_matches_the_committed_one(folder):
             assert built.read(part) == stored.read(part)
 
 
-@pytest.fixture(scope="module")
-def voices(tmp_path_factory):
-    work = tmp_path_factory.mktemp("voices") / "work"
+def label(command, work):
     shutil.copytree(WORK, work, ignore=shutil.ignore_patterns("speaker*", "._*"))
-    command = (DEMO / "job" / "speakers-command.txt").read_text(encoding="utf8")
-    argv = [str(work) if part == "work" else part for part in shlex.split(command)[1:]]
+    text = (DEMO / "job" / command).read_text(encoding="utf8")
+    argv = [str(work) if part == "work" else part for part in shlex.split(text)[1:]]
     with contextlib.redirect_stdout(io.StringIO()):
         main(argv)
     return work
 
 
-def test_speakers_agree_with_the_stored_labels(voices):
-    built = json.loads((voices / "speakers.json").read_text(encoding="utf8"))["words"]
-    stored = json.loads((WORK / "speakers.json").read_text(encoding="utf8"))["words"]
+@pytest.fixture(scope="module")
+def voices(tmp_path_factory):
+    return label("speakers-command.txt", tmp_path_factory.mktemp("voices") / "work")
+
+
+def same_labels(work, stored):
+    built = json.loads((work / "speakers.json").read_text(encoding="utf8"))["words"]
+    stored = json.loads(stored.read_text(encoding="utf8"))["words"]
     assert [w["w"] for w in built] == [w["w"] for w in stored]
-    same = sum(a["sp"] == b["sp"] for a, b in zip(built, stored, strict=True))
-    assert same / len(stored) >= 0.99
+    return sum(a["sp"] == b["sp"] for a, b in zip(built, stored, strict=True)) / len(stored)
+
+
+def test_speakers_agree_with_the_stored_labels(voices):
+    assert same_labels(voices, WORK / "speakers.json") >= 0.99
+
+
+def test_the_first_run_agrees_with_its_stored_labels(tmp_path):
+    work = label("speakers-first-run.txt", tmp_path / "work")
+    assert same_labels(work, DEMO / "job" / "speakers-first-run.json") >= 0.99
 
 
 def test_acoustics_reads_zero_in_the_planted_silence(voices, capsys):

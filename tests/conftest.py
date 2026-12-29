@@ -1,9 +1,11 @@
 import importlib.util
 import json
 import sys
+import wave
 import zipfile
 from pathlib import Path
 
+import numpy as np
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -25,6 +27,14 @@ def write_pass(work, name, text):
     words = [{"w": w, "s": float(i), "e": i + 0.5, "p": 0.9} for i, w in enumerate(text.split())]
     data = {"name": name, "model": "made-up", "lang": "en", "secs": 0, "words": words, "sents": []}
     (work / f"pass_{name}.json").write_text(json.dumps(data), encoding="utf8")
+
+
+def write_wav(work, samples, rate=16000):
+    with wave.open(str(work / "audio16k.wav"), "w") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(rate)
+        w.writeframes(np.asarray(samples, dtype=np.int16).tobytes())
 
 
 def paragraph(text, style="", bold=False):
