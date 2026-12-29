@@ -214,7 +214,8 @@ def write_key(path, field):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Make the demo call: synthetic voices, a room, two phone lines, a noise gate and the planted traps.")
+    ap = argparse.ArgumentParser(description="Make the demo call: synthetic voices, a room, two phone lines, "
+                                 "a noise gate and the planted traps.")
     ap.add_argument("models", help="folder with kokoro-v1.0.onnx and voices-v1.0.bin")
     ap.add_argument("--cache", default=os.path.join(HERE, ".cache"), help="where the synthesized lines are kept")
     a = ap.parse_args()
