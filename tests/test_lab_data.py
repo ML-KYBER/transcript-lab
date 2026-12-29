@@ -38,6 +38,15 @@ def test_every_planted_error_has_a_time(built):
     assert all(0 <= m["s"] <= m["e"] <= data["meta"]["duration"] for m in marks)
 
 
+def test_a_misspelled_platform_speaker_is_matched_to_the_right_one(built):
+    data = parse(built)
+    speakers = {p["name"] for p in data["meta"]["speakers"]}
+    who = {t["sp"]: t["who"] for t in data["platform"]["turns"]}
+    assert set(who.values()) <= speakers
+    assert who["Marcus Lindquist"] == "Marcus Lindqvist"
+    assert who["Sarah Whitfield"] == "Sara Whitfield"
+
+
 def test_free_transcriptions_are_clean(built):
     free = [text for job in parse(built)["scores"].values() for text in job["free"].values()]
     assert free and not any("[low:" in text for text in free)

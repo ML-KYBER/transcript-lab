@@ -690,7 +690,7 @@ function buildPlatform() {
   const turns = LAB.platform.turns.map((turn) =>
     el(
       "article",
-      { class: "turn", style: `--c:${spColour(turn.sp)}` },
+      { class: "turn", style: `--c:${spColour(turn.who)}` },
       el(
         "header",
         {},

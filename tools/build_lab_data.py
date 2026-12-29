@@ -408,6 +408,8 @@ def build():
     errors = place_errors(platform, load_json(DEMO / "key" / "platform-errors.json"), timeline["lines"])
     time_marks(platform, loaded[ref_name], timeline["lines"])
     cast = {person["name"]: person for person in timeline["cast"].values()}
+    for turn in platform:
+        turn["who"] = difflib.get_close_matches(turn["sp"], cast, n=1, cutoff=0.5)[0]
     lines = []
     for line in timeline["lines"]:
         item = {"s": r2(line["start"]), "e": r2(line["end"]), "name": line["name"]}
