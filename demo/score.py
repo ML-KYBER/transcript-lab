@@ -131,6 +131,37 @@ def right_speaker(key, text):
     return {"right": right, "words": len(key.tokens), "share": round(right / len(key.tokens), 4)}
 
 
+def heard(key, text):
+    ref, hyp = [n for n, _ in key.tokens], [n for n, _ in text.tokens]
+    at = {i: [] for i in range(len(ref) + 1)}
+    nxt = 0
+    for i, j in edits(ref, hyp):
+        if i is None:
+            at[nxt].append(hyp[j])
+        else:
+            if j is not None:
+                at[i].append(hyp[j])
+            nxt = i + 1
+    return [" ".join(at[i]) for i in range(len(ref) + 1)]
+
+
+def agreement(key, passes):
+    ref = [n for n, _ in key.tokens] + [""]
+    rows = {n: heard(key, t) for n, t in passes.items()}
+    first = next(iter(rows))
+    places = []
+    for i, w in enumerate(ref):
+        if rows[first][i] != w:
+            if places and places[-1][1] == i:
+                places[-1][1] = i + 1
+            else:
+                places.append([i, i + 1])
+    hidden = [(s, e) for s, e in places if len({" ".join(r[s:e]) for r in rows.values()}) == 1]
+    return {"reference": first, "wrong_places": len(places), "where_another_pass_differs": len(places) - len(hidden),
+            "shared_by_all": [{"before": " ".join(ref[max(0, s - 4):s]), "key": " ".join(ref[s:e]),
+                               "heard": " ".join(rows[first][s:e])} for s, e in hidden]}
+
+
 def style(key_turns, text_turns):
     a = [w for t in key_turns for p in t["paras"] for w in p.split()]
     b = [w for t in text_turns for p in t["paras"] for w in p.split()]
@@ -194,6 +225,7 @@ def main(argv=None):
                 "total": round(sum(secs.values()), 1)},
         "verbatim": {n: word_errors(spoken, texts[n]) for n in passes},
         "clean": {n: word_errors(clean, t) for n, t in texts.items()},
+        "agreement": agreement(spoken, {n: texts[n] for n in passes}),
         "speakers": {"platform": right_speaker(clean, texts["platform"]), "voice_models": right_speaker(spoken, models),
                      "final": right_speaker(clean, texts["final"])},
         "traps": [{"id": i, "what": what, "results": {n: test(t) for n, t in texts.items()}} for i, what, test in TRAPS],
@@ -208,6 +240,11 @@ def main(argv=None):
     for n in passes:
         r = out["verbatim"][n]
         print(f"  {PASSES[n]:18s} {r['wer']:6.1%}  ({r['errors']} errors)")
+    g = out["agreement"]
+    print(f"\n{PASSES[g['reference']]} is wrong in {g['wrong_places']} places; "
+          f"in {g['where_another_pass_differs']} of them another pass differs")
+    for h in g["shared_by_all"]:
+        print(f"  all four agree and are wrong: ...{h['before']} [{h['key']}] -> [{h['heard']}]")
     print("\nword error rate against the clean transcript:")
     for n, r in out["clean"].items():
         print(f"  {out['labels'][n]:20s} {r['wer']:6.1%}  ({r['errors']} errors)")

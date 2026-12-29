@@ -87,6 +87,23 @@
    "wer": 0.0
   }
  },
+ "agreement": {
+  "reference": "pk2",
+  "wrong_places": 11,
+  "where_another_pass_differs": 9,
+  "shared_by_all": [
+   {
+    "before": "the margin guidance is",
+    "key": "unchanged",
+    "heard": "changed"
+   },
+   {
+    "before": "next question comes from",
+    "key": "sara",
+    "heard": "sarah"
+   }
+  ]
+ },
  "speakers": {
   "platform": {
    "right": 547,
