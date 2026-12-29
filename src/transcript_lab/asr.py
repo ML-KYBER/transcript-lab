@@ -18,11 +18,10 @@ MODELS = {
 
 def to_wav(src, work):
     dst = os.path.join(work, "audio16k.wav")
-    if not os.path.exists(dst):
-        if not shutil.which("ffmpeg"):
-            sys.exit("ffmpeg was not found on the PATH")
-        subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", src, "-ac", "1", "-ar", str(SR),
-                        "-c:a", "pcm_s16le", dst], check=True)
+    if not shutil.which("ffmpeg"):
+        sys.exit("ffmpeg was not found on the PATH")
+    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", src, "-ac", "1", "-ar", str(SR),
+                    "-c:a", "pcm_s16le", dst], check=True)
     return dst, read_wav(work)
 
 
