@@ -1,6 +1,7 @@
 import argparse
 import json
 import os
+import sys
 import tempfile
 import wave
 
@@ -50,18 +51,18 @@ def whisper_pass(repo, audio, jobs, lang, res, free):
 def parakeet_pass(repo, audio, jobs, res, name):
     from parakeet_mlx import from_pretrained
     m = from_pretrained(repo)
-    tmp = tempfile.mkdtemp()
-    for j in jobs:
-        s0, s1 = span_of(j)
+    with tempfile.TemporaryDirectory() as tmp:
         fn = os.path.join(tmp, "clip.wav")
-        with wave.open(fn, "w") as o:
-            o.setnchannels(1)
-            o.setsampwidth(2)
-            o.setframerate(SR)
-            o.writeframes((audio[int(s0 * SR):int(s1 * SR)] * 32768).astype(np.int16).tobytes())
-        r = m.transcribe(fn)
-        low = [f"{t.text.strip()}({t.confidence:.2f})" for s in r.sentences for t in s.tokens if t.confidence < 0.9]
-        res[j["id"]]["free"][name] = r.text.strip() + (f"   [low: {' '.join(low)}]" if low else "")
+        for j in jobs:
+            s0, s1 = span_of(j)
+            with wave.open(fn, "w") as o:
+                o.setnchannels(1)
+                o.setsampwidth(2)
+                o.setframerate(SR)
+                o.writeframes((audio[int(s0 * SR):int(s1 * SR)] * 32768).astype(np.int16).tobytes())
+            r = m.transcribe(fn)
+            low = [f"{t.text.strip()}({t.confidence:.2f})" for s in r.sentences for t in s.tokens if t.confidence < 0.9]
+            res[j["id"]]["free"][name] = r.text.strip() + (f"   [low: {' '.join(low)}]" if low else "")
 
 
 def main(argv=None, prog=None):
@@ -75,6 +76,10 @@ def main(argv=None, prog=None):
     a = ap.parse_args(argv)
     require_mlx()
     jobs = json.load(open(a.jobs, encoding="utf8"))
+    for j in jobs:
+        s0, s1 = span_of(j)
+        if s1 - s0 > 30:
+            sys.exit(f"{j['id']}: the clip is {s1 - s0:.0f} s long, and Whisper scores 30 s at most")
     audio = read_wav(a.work)
     res = {j["id"]: {"span": span_of(j), "free": {}, "scores": {}} for j in jobs}
     for repo in WHISPER.values():
