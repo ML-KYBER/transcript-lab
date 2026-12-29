@@ -69,8 +69,15 @@ def main(argv=None, prog=None):
     parts.append(sect)
     zout = zipfile.ZipFile(a.out, "w", zipfile.ZIP_DEFLATED)
     for item in zin.infolist():
-        if not item.filename.endswith("/"):
-            zout.writestr(item, "".join(parts).encode("utf8") if item.filename == "word/document.xml" else zin.read(item.filename))
+        if item.filename.endswith("/"):
+            continue
+        data = zin.read(item.filename)
+        if item.filename == "word/document.xml":
+            data = "".join(parts).encode("utf8")
+        elif item.filename == "docProps/core.xml" and a.title:
+            data = re.sub(r"<dc:title>[^<]*</dc:title>|<dc:title/>", lambda m: f"<dc:title>{new}</dc:title>",
+                          data.decode("utf8")).encode("utf8")
+        zout.writestr(item, data)
     zout.close()
     for t in turns:
         flag = "" if t["cov"] > 0.8 else "   <- few words matched, check this time"
