@@ -14,6 +14,7 @@ from transcript_lab.passes import SR, align, load_all, names, norm, platform_wor
 ROOT = Path(__file__).resolve().parent.parent
 DEMO = ROOT / "demo"
 WORK = DEMO / "job" / "work"
+REPO = "https://github.com/ML-KYBER/transcript-lab"
 PEAK_HOP = SR // 20
 SILENT_SAMPLES = SR * 60 // 1000
 PITCH_STEP = 2
@@ -128,10 +129,9 @@ def final_turns(loaded):
     return out, [{"n": n} for n in tokens], [shown[i]["w"] for i in owner]
 
 
-def final_text(opcodes, shown_by_token, s, e):
-    j1, j2 = bound(opcodes, s, "s"), bound(opcodes, e, "e")
+def shown_text(tokens):
     words, previous = [], None
-    for word in shown_by_token[j1:j2]:
+    for word in tokens:
         if word != previous:
             words.append(word)
         previous = word
@@ -140,8 +140,10 @@ def final_text(opcodes, shown_by_token, s, e):
 
 def around(opcodes, shown_by_token, s, e, reach=4):
     size = opcodes[-1][2]
-    return {"final": final_text(opcodes, shown_by_token, s, e), "final_pre": final_text(opcodes, shown_by_token, max(0, s - reach), s),
-            "final_post": final_text(opcodes, shown_by_token, e, min(size, e + reach))}
+    a, b = bound(opcodes, s, "s"), bound(opcodes, e, "e")
+    before, after = bound(opcodes, max(0, s - reach), "s"), bound(opcodes, min(size, e + reach), "e")
+    return {"final": shown_text(shown_by_token[a:b]), "final_pre": shown_text(shown_by_token[before:a]),
+            "final_post": shown_text(shown_by_token[b:after])}
 
 
 def regions(loaded, ref_name, final_tokens, shown_by_token, jobs):
@@ -171,23 +173,39 @@ def regions(loaded, ref_name, final_tokens, shown_by_token, jobs):
     for job in jobs:
         sets = [set(norm(c)) for c in job["candidates"]]
         contested = set().union(*sets) - set.intersection(*sets)
+        numbers = [c for c in contested if len(c) > 1 and c.isdigit()]
         taken = False
         for item in out:
-            said = " ".join(item.get(n) or "" for n in ["ref", *others])
-            if job["span"][0] <= item["t"] < job["span"][1] and contested & set(said.split()):
+            said = " ".join(item.get(n) or "" for n in ["ref", *others]).split()
+            if job["span"][0] <= item["t"] < job["span"][1] and (contested & set(said) or any(c in w for c in numbers for w in said)):
                 item["jobs"].append(job["id"])
                 taken = True
         if not taken:
             loose.append(job)
-    for job in loose:
+    groups = []
+    for job in sorted(loose, key=lambda j: j["span"]):
         s, e = job["span"]
+        if groups and s < groups[-1]["e"]:
+            groups[-1]["e"] = max(groups[-1]["e"], e)
+            groups[-1]["jobs"].append(job["id"])
+        else:
+            groups.append({"s": s, "e": e, "jobs": [job["id"]]})
+    for group in groups:
+        s, e = group["s"], group["e"]
         inside = [w for w in ref if s <= w["s"] < e]
         first = ref.index(inside[0]) if inside else 0
         last = first + len(inside)
-        out.append({"id": f"j-{job['id']}", "t": r2(s), "s": r2(s), "e": r2(e), "differ": [], "jobs": [job["id"]], "agreed": True,
+        out.append({"id": f"j-{group['jobs'][0]}", "t": r2(s), "s": r2(s), "e": r2(e), "differ": [], "jobs": group["jobs"], "agreed": True,
                     "ref": " ".join(w["n"] for w in inside), "pre": "", "post": "",
                     **around(to_final, shown_by_token, first, last)})
+    span = {job["id"]: job["span"] for job in jobs}
+    for item in out:
+        item["jobs"].sort(key=lambda i: (span[i][0], -span[i][1]))
     return sorted(out, key=lambda x: (x["t"], x["id"]))
+
+
+def heard_only(text):
+    return " ".join(text.split(" [low:")[0].split())
 
 
 def scored_jobs():
@@ -204,7 +222,8 @@ def scored_jobs():
                 if row["text"] in lookup:
                     row["logp"][model] = r2(lookup[row["text"]])
         out.append({"id": job["id"], "span": [r2(v) for v in result["span"]], "prompt": job.get("prompt", ""),
-                    "candidates": [row["text"] for row in table], "table": table, "free": result["free"]})
+                    "candidates": [row["text"] for row in table], "table": table,
+                    "free": {name: heard_only(text) for name, text in result["free"].items()}})
     return out
 
 
@@ -268,6 +287,35 @@ def last_name(name):
     return name.split()[0].lower() if name else ""
 
 
+def has_speaker_mark(turn, errors):
+    marks = turn["label_marks"] + [m for para in turn["paras"] for m in para["marks"]]
+    return any(errors[int(m["err"][1:])]["kind"] == "speaker" for m in marks)
+
+
+def time_marks(turns, ref, lines):
+    places = token_places(turns)
+    opcodes = align(places, ref)
+
+    def span(first, last):
+        a, b = bound(opcodes, first, "s"), bound(opcodes, last, "e")
+        a = min(a, len(ref) - 1)
+        return r2(ref[a]["s"]), r2(ref[max(a, b - 1)]["e"])
+
+    for t, turn in enumerate(turns):
+        own = [k for k, tok in enumerate(places) if tok["t"] == t]
+        for mark in turn["label_marks"]:
+            start = span(own[0], own[0] + 1)[0]
+            mark["s"], mark["e"] = start, r2(min(start + 6, span(own[-1], own[-1] + 1)[1]))
+        for p, para in enumerate(turn["paras"]):
+            for mark in para["marks"]:
+                if mark.get("missing"):
+                    line = next(x for x in lines if mark["said"] == f"{x['name']}: {x['spoken']}")
+                    mark["s"], mark["e"] = r2(line["start"]), r2(line["end"])
+                    continue
+                hit = [k for k in own if places[k]["p"] == p and places[k]["a"] < mark["b"] and places[k]["b"] > mark["a"]]
+                mark["s"], mark["e"] = span(hit[0], hit[-1] + 1)
+
+
 def place_errors(turns, errors, lines):
     truth = [{"n": n, "name": line["name"], "line": i} for i, line in enumerate(lines) for n in norm(line["spoken"])]
     places = token_places(turns)
@@ -311,6 +359,8 @@ def place_errors(turns, errors, lines):
                     break
         if not entry["placed"] and err["kind"] == "speaker":
             for t, turn in enumerate(turns):
+                if has_speaker_mark(turn, errors):
+                    continue
                 who = speakers.get(t)
                 if who and last_name(who) != last_name(turn["sp"]) and who in real and last_name(turn["sp"]) in platform.lower():
                     entry["placed"] |= add_mark(turns, (t, -1, 0, len(turn["sp"])), dict(mark, said=who))
@@ -331,6 +381,7 @@ def build():
     docx = DEMO / "call" / "platform-transcript.docx"
     platform = platform_paragraphs(docx)
     errors = place_errors(platform, load_json(DEMO / "key" / "platform-errors.json"), timeline["lines"])
+    time_marks(platform, loaded[ref_name], timeline["lines"])
     cast = {person["name"]: person for person in timeline["cast"].values()}
     lines = []
     for line in timeline["lines"]:
@@ -340,7 +391,7 @@ def build():
         lines.append(item)
     results = DEMO / "results.json"
     data = {
-        "meta": {"title": timeline["title"], "duration": r2(timeline["duration"]), "repo": "", "ref": ref_name,
+        "meta": {"title": timeline["title"], "duration": r2(timeline["duration"]), "repo": REPO, "ref": ref_name,
                  "speakers": [{"name": n, "role": cast.get(n, {}).get("role", ""), "line": cast.get(n, {}).get("line", "")}
                               for n in speakers["speakers"]],
                  "platform_words": len(platform_words(docx))},

@@ -30,5 +30,18 @@ def test_keys(built):
     assert words == sorted(words)
 
 
+def test_every_planted_error_has_a_time(built):
+    data = parse(built)
+    platform = data["platform"]
+    marks = [m for t in platform["turns"] for m in t["label_marks"] + [m for p in t["paras"] for m in p["marks"]]]
+    assert {m["err"] for m in marks} == {e["id"] for e in platform["errors"]}
+    assert all(0 <= m["s"] <= m["e"] <= data["meta"]["duration"] for m in marks)
+
+
+def test_free_transcriptions_are_clean(built):
+    free = [text for job in parse(built)["scores"].values() for text in job["free"].values()]
+    assert free and not any("[low:" in text for text in free)
+
+
 def test_committed_data_is_current(built):
     assert (ROOT / "lab" / "data.js").read_text(encoding="utf8") == built, "run python tools/build_lab_data.py"

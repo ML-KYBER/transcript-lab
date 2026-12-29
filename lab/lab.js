@@ -263,10 +263,11 @@ function buildBench() {
 function layoutWords(charWidth) {
   for (const pass of LAB.passes) {
     const ends = [-1e9, -1e9];
+    const give = view.pps * 0.25;
     view.lanes[pass.name] = pass.words.map((word) => {
       let x = word.s * view.pps;
-      const width = word.w.length * charWidth + 6;
-      let lane = ends[0] <= x ? 0 : ends[1] <= x ? 1 : ends[0] <= ends[1] ? 0 : 1;
+      const width = word.w.length * charWidth + 4;
+      const lane = ends[0] <= x + give ? 0 : ends[1] <= x + give || ends[1] < ends[0] ? 1 : 0;
       x = Math.max(x, ends[lane]);
       ends[lane] = x + width;
       return { x, lane, word };
@@ -282,7 +283,7 @@ function sizeBench() {
   const charWidth = (probe.offsetWidth - 2) / 20;
   probe.remove();
   view.width = width;
-  view.pps = clamp(width / 12, narrow() ? 100 : 92, 150);
+  view.pps = clamp(width / 7, narrow() ? 130 : 150, 175);
   view.seconds = width / view.pps;
   layoutWords(charWidth);
   view.from = 1;
@@ -464,7 +465,7 @@ function candidateText(text, all) {
   return text.split(/(\s+)/).map((word) => (word.trim() && !sets.every((set) => set.has(bare(word))) ? el("u", {}, word) : word));
 }
 
-function scoreBlock(id) {
+function scoreBlock(id, number, ids) {
   const job = LAB.scores[id];
   const models = [...new Set(job.table.flatMap((row) => Object.keys(row.logp)))].sort().reverse();
   const texts = job.table.map((row) => row.text);
@@ -491,9 +492,18 @@ function scoreBlock(id) {
       ),
     );
   });
+  const many = ids.length > 1;
   return el(
     "div",
-    {},
+    { class: many ? "clipset" : null },
+    many
+      ? el(
+          "div",
+          { class: "cliphead" },
+          el("h3", {}, `Scored clip ${number + 1} of ${ids.length}`),
+          el("button", { type: "button", "aria-label": `Play scored clip ${number + 1}`, onclick: () => playClip(job.span[0], job.span[1]) }, `Play ${clock(job.span[0])} to ${clock(job.span[1])}`),
+        )
+      : null,
     el("h4", {}, "Candidates scored against the audio"),
     el("p", { class: "hint" }, `Log-likelihood of each wording, given the clip from ${clock(job.span[0])} to ${clock(job.span[1])}. Nearer to zero is more likely, so the shorter bar wins.`),
     el("div", { class: "models" }, columns),
@@ -648,6 +658,10 @@ function followWord(force) {
 
 let saidCount = 0;
 
+function playMark(mark) {
+  return el("button", { type: "button", class: "at", "aria-label": `Play from ${clock(mark.s)}`, onclick: () => playClip(mark.s - 1.5, mark.e + 1.5) }, `▶ ${clock(mark.s)}`);
+}
+
 function marked(text, marks) {
   const out = [];
   let at = 0;
@@ -658,6 +672,7 @@ function marked(text, marks) {
     out.push(
       el("mark", { class: mark.missing ? "missing" : null, "data-err": mark.err, "aria-describedby": id }, mark.missing ? "missing here" : text.slice(mark.a, mark.b)),
       el("span", { class: "said", id }, `${err.what[0].toUpperCase()}${err.what.slice(1)}. ${mark.missing ? "Said" : "Truth"}: ${mark.said}`),
+      playMark(mark),
     );
     at = mark.b;
   }
@@ -681,7 +696,7 @@ function buildPlatform() {
     ),
   );
   $("p-platform").append(
-    el("p", { class: "hint" }, "The platform transcript as delivered. It was written for this demo, with the faults such transcripts have. Switch the test card on to see each planted error beside what was said."),
+    el("p", { class: "hint" }, "The platform transcript as delivered. It was written for this demo, with the faults such transcripts have. Switch the test card on to see each planted error beside what was said, with its time."),
     el(
       "div",
       { class: "scroll", tabindex: "0", role: "region", "aria-label": "Platform transcript" },
@@ -727,6 +742,9 @@ function resultTables(results) {
         ? table("Words with the right speaker", ["Transcript", "Right", "Words", "Share"], ordered(results.speakers).map(([n, v]) => [title(n), v.right, v.words, percent(v.share)]))
         : null,
     ),
+    columns.length
+      ? el("p", { class: "keyed" }, `The timeline marks ${traps.length} lines and the table below has ${results.traps.length} checks, because some checks, such as the invented sentence and the last words of the call, look at places that have no marked line.`)
+      : null,
     columns.length ? table("Trap by trap", ["Trap", ...columns.map(title)], results.traps.map((t) => [t.what, ...columns.map((n) => outcome(t.results[n]))]), "keyed") : null,
   ].filter(Boolean);
 }
