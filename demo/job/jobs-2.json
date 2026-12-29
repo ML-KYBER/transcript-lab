@@ -1,0 +1,12 @@
+[
+  {"id": "tom-and", "span": "04:00.6-04:03.4", "prompt": "The contract value is about 32 million dollars, and we expect to book it in the fourth",
+   "candidates": ["quarter. And is that, sorry, is that at group margin?", "quarter. Is that, sorry, is that at group margin?", "And is that, sorry, is that at group margin?", "Is that, sorry, is that at group margin?"]},
+  {"id": "guidance-short", "span": "02:47.8-02:51.0", "prompt": "The margin range of 14 to 15% stays where it was.",
+   "candidates": ["So the margin guidance is changed.", "So the margin guidance is unchanged."]},
+  {"id": "after-the-gap", "span": "02:50.0-02:51.1", "prompt": "The margin range of 14 to 15% stays where it was. So the margin guidance is",
+   "candidates": ["changed.", "unchanged."]},
+  {"id": "american-order", "span": "03:44.3-03:48.4", "prompt": "The rest runs into 2028 and 2029, mostly the large German projects.",
+   "candidates": ["On the American order, uh, yes, we can confirm it.", "On the American order, yes, we can confirm it.", "On the American order, ah yes, we can confirm it."]},
+  {"id": "calder-finch", "span": "04:37.1-04:40.6", "prompt": "Thank you, Tom.",
+   "candidates": ["The next question comes from Sara Whitfield at Calder Finch.", "The next question comes from Sara Whitfield at Cold DeFinch.", "The next question comes from Sara Whitfield at Cul de Finch."]}
+]

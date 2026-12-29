@@ -1,0 +1,7808 @@
+{
+ "speakers": [
+  "Ingrid Dahl",
+  "Marcus Lindqvist",
+  "Helena Brandt",
+  "Tom Okafor",
+  "Sara Whitfield"
+ ],
+ "ref": "pk2",
+ "turns": [
+  {
+   "sp": "Ingrid Dahl",
+   "s": 1.12,
+   "e": 25.36,
+   "i0": 0,
+   "i1": 62
+  },
+  {
+   "sp": "Marcus Lindqvist",
+   "s": 25.68,
+   "e": 98.4,
+   "i0": 63,
+   "i1": 219
+  },
+  {
+   "sp": "Helena Brandt",
+   "s": 98.72,
+   "e": 173.4,
+   "i0": 220,
+   "i1": 372
+  },
+  {
+   "sp": "Ingrid Dahl",
+   "s": 173.72,
+   "e": 183.08,
+   "i0": 373,
+   "i1": 394
+  },
+  {
+   "sp": "Tom Okafor",
+   "s": 183.4,
+   "e": 206.68,
+   "i0": 395,
+   "i1": 448
+  },
+  {
+   "sp": "Marcus Lindqvist",
+   "s": 207.32,
+   "e": 234.64,
+   "i0": 449,
+   "i1": 504
+  },
+  {
+   "sp": "Helena Brandt",
+   "s": 234.96,
+   "e": 240.8,
+   "i0": 505,
+   "i1": 523
+  },
+  {
+   "sp": "Tom Okafor",
+   "s": 241.04,
+   "e": 243.6,
+   "i0": 524,
+   "i1": 531
+  },
+  {
+   "sp": "Helena Brandt",
+   "s": 243.92,
+   "e": 251.36,
+   "i0": 532,
+   "i1": 554
+  },
+  {
+   "sp": "Tom Okafor",
+   "s": 251.68,
+   "e": 261.28,
+   "i0": 555,
+   "i1": 576
+  },
+  {
+   "sp": "Helena Brandt",
+   "s": 261.6,
+   "e": 272.56,
+   "i0": 577,
+   "i1": 603
+  },
+  {
+   "sp": "Ingrid Dahl",
+   "s": 272.88,
+   "e": 282.8,
+   "i0": 604,
+   "i1": 623
+  },
+  {
+   "sp": "Sara Whitfield",
+   "s": 282.8,
+   "e": 293.68,
+   "i0": 624,
+   "i1": 656
+  },
+  {
+   "sp": "Helena Brandt",
+   "s": 293.68,
+   "e": 315.68,
+   "i0": 657,
+   "i1": 712
+  },
+  {
+   "sp": "Sara Whitfield",
+   "s": 316.0,
+   "e": 325.04,
+   "i0": 713,
+   "i1": 739
+  },
+  {
+   "sp": "Marcus Lindqvist",
+   "s": 325.36,
+   "e": 347.8,
+   "i0": 740,
+   "i1": 795
+  },
+  {
+   "sp": "Sara Whitfield",
+   "s": 347.8,
+   "e": 350.6,
+   "i0": 796,
+   "i1": 800
+  },
+  {
+   "sp": "Ingrid Dahl",
+   "s": 350.92,
+   "e": 367.88,
+   "i0": 801,
+   "i1": 851
+  }
+ ],
+ "words": [
+  {
+   "w": "Good",
+   "s": 1.12,
+   "e": 1.44,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 12.5,
+   "f0": 219
+  },
+  {
+   "w": "morning,",
+   "s": 1.44,
+   "e": 2.0,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 14.1,
+   "f0": 186
+  },
+  {
+   "w": "everyone,",
+   "s": 2.0,
+   "e": 2.64,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 8.8,
+   "f0": 178
+  },
+  {
+   "w": "and",
+   "s": 2.64,
+   "e": 2.8,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 16.5,
+   "f0": 184
+  },
+  {
+   "w": "welcome",
+   "s": 2.8,
+   "e": 3.2,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 11.0,
+   "f0": 194
+  },
+  {
+   "w": "to",
+   "s": 3.2,
+   "e": 3.36,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 2.8,
+   "f0": 156
+  },
+  {
+   "w": "Lumavik's",
+   "s": 3.36,
+   "e": 4.24,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 16.2,
+   "f0": 193
+  },
+  {
+   "w": "presentation",
+   "s": 4.24,
+   "e": 4.88,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 11.9,
+   "f0": 195
+  },
+  {
+   "w": "of",
+   "s": 4.88,
+   "e": 5.04,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 10.9,
+   "f0": 181
+  },
+  {
+   "w": "the",
+   "s": 5.04,
+   "e": 5.2,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 12.9,
+   "f0": 188
+  },
+  {
+   "w": "third",
+   "s": 5.2,
+   "e": 5.6,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 15.5,
+   "f0": 195
+  },
+  {
+   "w": "quarter",
+   "s": 5.6,
+   "e": 5.92,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 10.4,
+   "f0": 171
+  },
+  {
+   "w": "of",
+   "s": 5.92,
+   "e": 6.08,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 10.5,
+   "f0": 158
+  },
+  {
+   "w": "2026.",
+   "s": 6.08,
+   "e": 7.52,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 11.8,
+   "f0": 168
+  },
+  {
+   "w": "My",
+   "s": 7.52,
+   "e": 7.76,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 11.6,
+   "f0": 210
+  },
+  {
+   "w": "name",
+   "s": 7.76,
+   "e": 8.0,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 20.7,
+   "f0": 211
+  },
+  {
+   "w": "is",
+   "s": 8.0,
+   "e": 8.16,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 17.1,
+   "f0": 182
+  },
+  {
+   "w": "Ingrid",
+   "s": 8.16,
+   "e": 8.64,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 16.1,
+   "f0": 179
+  },
+  {
+   "w": "Dahl,",
+   "s": 8.64,
+   "e": 9.2,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 11.4,
+   "f0": 156
+  },
+  {
+   "w": "and",
+   "s": 9.2,
+   "e": 9.28,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 15.5,
+   "f0": 192
+  },
+  {
+   "w": "I'm",
+   "s": 9.28,
+   "e": 9.52,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 10.0,
+   "f0": 193
+  },
+  {
+   "w": "head",
+   "s": 9.52,
+   "e": 9.68,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 9.4,
+   "f0": 208
+  },
+  {
+   "w": "of",
+   "s": 9.68,
+   "e": 9.84,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 14.9,
+   "f0": 180
+  },
+  {
+   "w": "investor",
+   "s": 9.84,
+   "e": 10.32,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 11.1,
+   "f0": 172
+  },
+  {
+   "w": "relations.",
+   "s": 10.32,
+   "e": 11.28,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 16.3,
+   "f0": 168
+  },
+  {
+   "w": "With",
+   "s": 11.28,
+   "e": 11.6,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 12.7,
+   "f0": 216
+  },
+  {
+   "w": "me",
+   "s": 11.6,
+   "e": 11.76,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 11.5,
+   "f0": 225
+  },
+  {
+   "w": "today",
+   "s": 11.76,
+   "e": 12.0,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 13.1,
+   "f0": 207
+  },
+  {
+   "w": "are",
+   "s": 12.0,
+   "e": 12.16,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 13.3,
+   "f0": 172
+  },
+  {
+   "w": "our",
+   "s": 12.16,
+   "e": 12.4,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 9.1,
+   "f0": 171
+  },
+  {
+   "w": "CEO,",
+   "s": 12.4,
+   "e": 13.12,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 16.7,
+   "f0": 192
+  },
+  {
+   "w": "Marcus",
+   "s": 13.12,
+   "e": 13.44,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 4.1,
+   "f0": 190
+  },
+  {
+   "w": "Lindfist,",
+   "s": 13.52,
+   "e": 14.32,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 13.7,
+   "f0": 207
+  },
+  {
+   "w": "and",
+   "s": 14.32,
+   "e": 14.48,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 13.3,
+   "f0": 183
+  },
+  {
+   "w": "our",
+   "s": 14.48,
+   "e": 14.56,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 6.0,
+   "f0": 176
+  },
+  {
+   "w": "CFO,",
+   "s": 14.56,
+   "e": 15.12,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 13.0,
+   "f0": 182
+  },
+  {
+   "w": "Helena",
+   "s": 15.12,
+   "e": 15.6,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 13.7,
+   "f0": 166
+  },
+  {
+   "w": "Brandt.",
+   "s": 15.6,
+   "e": 16.4,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 13.1,
+   "f0": 164
+  },
+  {
+   "w": "Marcus",
+   "s": 16.4,
+   "e": 16.96,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 9.7,
+   "f0": 214
+  },
+  {
+   "w": "will",
+   "s": 16.96,
+   "e": 17.2,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 8.0,
+   "f0": 193
+  },
+  {
+   "w": "start",
+   "s": 17.2,
+   "e": 17.36,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 10.6,
+   "f0": 196
+  },
+  {
+   "w": "with",
+   "s": 17.36,
+   "e": 17.52,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 7.7,
+   "f0": 177
+  },
+  {
+   "w": "the",
+   "s": 17.52,
+   "e": 17.6,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 12.0,
+   "f0": 174
+  },
+  {
+   "w": "highlights,",
+   "s": 17.6,
+   "e": 18.4,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 13.3,
+   "f0": 173
+  },
+  {
+   "w": "Helena",
+   "s": 18.4,
+   "e": 19.04,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 14.2,
+   "f0": 216
+  },
+  {
+   "w": "will",
+   "s": 19.04,
+   "e": 19.2,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 16.7,
+   "f0": 188
+  },
+  {
+   "w": "go",
+   "s": 19.2,
+   "e": 19.28,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 13.4,
+   "f0": 183
+  },
+  {
+   "w": "through",
+   "s": 19.28,
+   "e": 19.44,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 10.9,
+   "f0": 185
+  },
+  {
+   "w": "the",
+   "s": 19.44,
+   "e": 19.6,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 15.9,
+   "f0": 179
+  },
+  {
+   "w": "numbers,",
+   "s": 19.6,
+   "e": 20.4,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 13.4,
+   "f0": 157
+  },
+  {
+   "w": "and",
+   "s": 20.4,
+   "e": 20.64,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 13.0,
+   "f0": 201
+  },
+  {
+   "w": "after",
+   "s": 20.64,
+   "e": 20.8,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 3.2,
+   "f0": 205
+  },
+  {
+   "w": "that,",
+   "s": 20.8,
+   "e": 21.12,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 15.8,
+   "f0": 202
+  },
+  {
+   "w": "we'll",
+   "s": 21.12,
+   "e": 21.36,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 20.4,
+   "f0": 179
+  },
+  {
+   "w": "open",
+   "s": 21.36,
+   "e": 21.6,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 12.2,
+   "f0": 182
+  },
+  {
+   "w": "the",
+   "s": 21.6,
+   "e": 21.68,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 8.3,
+   "f0": 173
+  },
+  {
+   "w": "line",
+   "s": 21.68,
+   "e": 22.0,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 15.1,
+   "f0": 171
+  },
+  {
+   "w": "for",
+   "s": 22.0,
+   "e": 22.16,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 9.3,
+   "f0": 166
+  },
+  {
+   "w": "QA.",
+   "s": 22.16,
+   "e": 23.12,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 11.3,
+   "f0": 167
+  },
+  {
+   "w": "Marcus,",
+   "s": 23.12,
+   "e": 23.84,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 12.2,
+   "f0": 212
+  },
+  {
+   "w": "please",
+   "s": 23.84,
+   "e": 24.16,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 18.9,
+   "f0": 189
+  },
+  {
+   "w": "go",
+   "s": 24.16,
+   "e": 24.4,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 13.5,
+   "f0": 167
+  },
+  {
+   "w": "ahead.",
+   "s": 24.4,
+   "e": 25.36,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 16.3,
+   "f0": 158
+  },
+  {
+   "w": "Thank",
+   "s": 25.68,
+   "e": 26.08,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 6.2,
+   "f0": 186
+  },
+  {
+   "w": "you,",
+   "s": 26.08,
+   "e": 26.4,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 14.6,
+   "f0": 161
+  },
+  {
+   "w": "Ingrid,",
+   "s": 26.4,
+   "e": 27.28,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 14.4,
+   "f0": 143
+  },
+  {
+   "w": "and",
+   "s": 27.28,
+   "e": 27.52,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 18.1,
+   "f0": 145
+  },
+  {
+   "w": "good",
+   "s": 27.52,
+   "e": 27.76,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 19.4,
+   "f0": 148
+  },
+  {
+   "w": "morning.",
+   "s": 27.76,
+   "e": 28.56,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 17.1,
+   "f0": 100
+  },
+  {
+   "w": "Uh,",
+   "s": 28.56,
+   "e": 29.04,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 7.4,
+   "f0": 174
+  },
+  {
+   "w": "the",
+   "s": 29.04,
+   "e": 29.2,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 18.3,
+   "f0": 134
+  },
+  {
+   "w": "third",
+   "s": 29.2,
+   "e": 29.52,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 11.8,
+   "f0": 167
+  },
+  {
+   "w": "quarter",
+   "s": 29.52,
+   "e": 30.08,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 19.1,
+   "f0": 124
+  },
+  {
+   "w": "was",
+   "s": 30.08,
+   "e": 30.32,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 13.5,
+   "f0": 154
+  },
+  {
+   "w": "a",
+   "s": 30.32,
+   "e": 30.56,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 12.4,
+   "f0": 148
+  },
+  {
+   "w": "strong",
+   "s": 30.56,
+   "e": 30.96,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 10.7,
+   "f0": 175
+  },
+  {
+   "w": "one",
+   "s": 30.96,
+   "e": 31.12,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 19.9,
+   "f0": 132
+  },
+  {
+   "w": "for",
+   "s": 31.12,
+   "e": 31.36,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 28.3,
+   "f0": 132
+  },
+  {
+   "w": "Lumavik.",
+   "s": 31.36,
+   "e": 32.48,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 20.4,
+   "f0": 137
+  },
+  {
+   "w": "Revenue",
+   "s": 32.48,
+   "e": 32.96,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 9.6,
+   "f0": 185
+  },
+  {
+   "w": "grew",
+   "s": 32.96,
+   "e": 33.28,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 15.7,
+   "f0": 140
+  },
+  {
+   "w": "14%",
+   "s": 33.28,
+   "e": 34.0,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 21.5,
+   "f0": 154
+  },
+  {
+   "w": "to",
+   "s": 34.24,
+   "e": 34.4,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 16.1,
+   "f0": 132
+  },
+  {
+   "w": "412",
+   "s": 34.4,
+   "e": 35.6,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 17.1,
+   "f0": 157
+  },
+  {
+   "w": "million",
+   "s": 35.6,
+   "e": 36.08,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 23.4,
+   "f0": 133
+  },
+  {
+   "w": "Euros,",
+   "s": 36.08,
+   "e": 37.04,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 15.5,
+   "f0": 95
+  },
+  {
+   "w": "and",
+   "s": 37.04,
+   "e": 37.2,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 22.3,
+   "f0": 137
+  },
+  {
+   "w": "we",
+   "s": 37.2,
+   "e": 37.52,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 23.3,
+   "f0": 151
+  },
+  {
+   "w": "saw",
+   "s": 38.0,
+   "e": 38.24,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 12.9,
+   "f0": 169
+  },
+  {
+   "w": "growth",
+   "s": 38.24,
+   "e": 38.72,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 12.5,
+   "f0": 148
+  },
+  {
+   "w": "in",
+   "s": 38.72,
+   "e": 38.96,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 24.0,
+   "f0": 146
+  },
+  {
+   "w": "both",
+   "s": 38.96,
+   "e": 39.44,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 17.0,
+   "f0": 135
+  },
+  {
+   "w": "systems",
+   "s": 39.44,
+   "e": 40.0,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 17.5,
+   "f0": 144
+  },
+  {
+   "w": "and",
+   "s": 40.0,
+   "e": 40.32,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 18.2,
+   "f0": 137
+  },
+  {
+   "w": "service.",
+   "s": 40.32,
+   "e": 41.2,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 16.3,
+   "f0": 94
+  },
+  {
+   "w": "Demand",
+   "s": 41.2,
+   "e": 41.68,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 10.3,
+   "f0": 174
+  },
+  {
+   "w": "for",
+   "s": 41.68,
+   "e": 41.92,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 18.2,
+   "f0": 138
+  },
+  {
+   "w": "large",
+   "s": 41.92,
+   "e": 42.32,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 15.7,
+   "f0": 141
+  },
+  {
+   "w": "heat",
+   "s": 42.32,
+   "e": 42.64,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 20.3,
+   "f0": 172
+  },
+  {
+   "w": "pumps",
+   "s": 42.64,
+   "e": 42.96,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 16.3,
+   "f0": 129
+  },
+  {
+   "w": "in",
+   "s": 42.96,
+   "e": 43.12,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 24.4,
+   "f0": 128
+  },
+  {
+   "w": "district",
+   "s": 43.12,
+   "e": 43.6,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 12.0,
+   "f0": 137
+  },
+  {
+   "w": "heating",
+   "s": 43.6,
+   "e": 44.16,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 23.0,
+   "f0": 133
+  },
+  {
+   "w": "remains",
+   "s": 44.16,
+   "e": 44.96,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 17.9,
+   "f0": 150
+  },
+  {
+   "w": "high,",
+   "s": 44.96,
+   "e": 45.6,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 16.2,
+   "f0": 80
+  },
+  {
+   "w": "especially",
+   "s": 45.6,
+   "e": 46.16,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 7.6,
+   "f0": 165
+  },
+  {
+   "w": "in",
+   "s": 46.16,
+   "e": 46.48,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 24.9,
+   "f0": 141
+  },
+  {
+   "w": "Germany",
+   "s": 46.48,
+   "e": 47.04,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 20.4,
+   "f0": 143
+  },
+  {
+   "w": "and",
+   "s": 47.04,
+   "e": 47.28,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 28.0,
+   "f0": 137
+  },
+  {
+   "w": "Poland.",
+   "s": 47.28,
+   "e": 48.16,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 19.1,
+   "f0": 109
+  },
+  {
+   "w": "Order",
+   "s": 48.16,
+   "e": 48.64,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 11.2,
+   "f0": 181
+  },
+  {
+   "w": "intake",
+   "s": 48.64,
+   "e": 49.12,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 18.6,
+   "f0": 133
+  },
+  {
+   "w": "was",
+   "s": 49.12,
+   "e": 49.44,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 16.5,
+   "f0": 139
+  },
+  {
+   "w": "468",
+   "s": 49.44,
+   "e": 51.2,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 14.1,
+   "f0": 184
+  },
+  {
+   "w": "million",
+   "s": 51.2,
+   "e": 51.68,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 24.1,
+   "f0": 139
+  },
+  {
+   "w": "Euros,",
+   "s": 51.68,
+   "e": 52.64,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 17.4,
+   "f0": 117
+  },
+  {
+   "w": "which",
+   "s": 52.64,
+   "e": 52.8,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 15.8,
+   "f0": 146
+  },
+  {
+   "w": "gives",
+   "s": 52.8,
+   "e": 53.04,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 12.4,
+   "f0": 170
+  },
+  {
+   "w": "a",
+   "s": 53.04,
+   "e": 53.12,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 15.1,
+   "f0": 140
+  },
+  {
+   "w": "book",
+   "s": 53.12,
+   "e": 53.36,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 12.7,
+   "f0": 144
+  },
+  {
+   "w": "to",
+   "s": 53.44,
+   "e": 53.52,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 15.2,
+   "f0": 170
+  },
+  {
+   "w": "bill",
+   "s": 53.68,
+   "e": 54.0,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 13.4,
+   "f0": 131
+  },
+  {
+   "w": "of",
+   "s": 54.0,
+   "e": 54.16,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 15.7,
+   "f0": 133
+  },
+  {
+   "w": "1.14,",
+   "s": 54.16,
+   "e": 55.84,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 22.0,
+   "f0": 149
+  },
+  {
+   "w": "and",
+   "s": 55.84,
+   "e": 56.0,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 14.6,
+   "f0": 139
+  },
+  {
+   "w": "the",
+   "s": 56.0,
+   "e": 56.08,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 21.9,
+   "f0": 139
+  },
+  {
+   "w": "order",
+   "s": 56.08,
+   "e": 56.48,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 18.0,
+   "f0": 174
+  },
+  {
+   "w": "backlog",
+   "s": 56.48,
+   "e": 57.2,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 13.7,
+   "f0": 135
+  },
+  {
+   "w": "passed",
+   "s": 57.2,
+   "e": 57.6,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 13.5,
+   "f0": 134
+  },
+  {
+   "w": "1.24",
+   "s": 57.6,
+   "e": 58.88,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 20.3,
+   "f0": 153
+  },
+  {
+   "w": "billion",
+   "s": 58.88,
+   "e": 59.36,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 23.8,
+   "f0": 133
+  },
+  {
+   "w": "Euros",
+   "s": 59.36,
+   "e": 60.0,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 17.7,
+   "f0": 109
+  },
+  {
+   "w": "for",
+   "s": 60.0,
+   "e": 60.32,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 16.0,
+   "f0": 126
+  },
+  {
+   "w": "the",
+   "s": 60.32,
+   "e": 60.64,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 16.9,
+   "f0": 117
+  },
+  {
+   "w": "first",
+   "s": 60.64,
+   "e": 60.88,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 16.4,
+   "f0": 122
+  },
+  {
+   "w": "time.",
+   "s": 60.88,
+   "e": 61.52,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 8.8,
+   "f0": 80
+  },
+  {
+   "w": "In",
+   "s": 61.52,
+   "e": 61.76,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 21.3,
+   "f0": 169
+  },
+  {
+   "w": "July,",
+   "s": 61.76,
+   "e": 62.48,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 15.5,
+   "f0": 154
+  },
+  {
+   "w": "we",
+   "s": 62.48,
+   "e": 62.72,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 20.5,
+   "f0": 153
+  },
+  {
+   "w": "closed",
+   "s": 62.72,
+   "e": 63.12,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 14.8,
+   "f0": 173
+  },
+  {
+   "w": "the",
+   "s": 63.12,
+   "e": 63.28,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 19.6,
+   "f0": 143
+  },
+  {
+   "w": "acquisition",
+   "s": 63.28,
+   "e": 63.84,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 12.6,
+   "f0": 139
+  },
+  {
+   "w": "of",
+   "s": 63.84,
+   "e": 64.0,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 21.5,
+   "f0": 134
+  },
+  {
+   "w": "Kestrana,",
+   "s": 64.0,
+   "e": 65.2,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 7.8,
+   "f0": 158
+  },
+  {
+   "w": "the",
+   "s": 65.2,
+   "e": 65.36,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 14.1,
+   "f0": 137
+  },
+  {
+   "w": "controls",
+   "s": 65.36,
+   "e": 66.0,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 17.3,
+   "f0": 169
+  },
+  {
+   "w": "software",
+   "s": 66.0,
+   "e": 66.48,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 10.3,
+   "f0": 140
+  },
+  {
+   "w": "company",
+   "s": 66.48,
+   "e": 67.04,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 22.6,
+   "f0": 132
+  },
+  {
+   "w": "in",
+   "s": 67.04,
+   "e": 67.28,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 28.0,
+   "f0": 137
+  },
+  {
+   "w": "Gdansk.",
+   "s": 67.28,
+   "e": 68.4,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 19.3,
+   "f0": 130
+  },
+  {
+   "w": "The",
+   "s": 68.4,
+   "e": 68.56,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 23.7,
+   "f0": 161
+  },
+  {
+   "w": "integration",
+   "s": 68.56,
+   "e": 69.44,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 12.4,
+   "f0": 173
+  },
+  {
+   "w": "is",
+   "s": 69.44,
+   "e": 69.68,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 13.5,
+   "f0": 140
+  },
+  {
+   "w": "on",
+   "s": 69.68,
+   "e": 70.0,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 21.7,
+   "f0": 144
+  },
+  {
+   "w": "plan,",
+   "s": 70.0,
+   "e": 70.8,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 18.2,
+   "f0": 99
+  },
+  {
+   "w": "and",
+   "s": 70.8,
+   "e": 70.96,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 18.9,
+   "f0": 144
+  },
+  {
+   "w": "the",
+   "s": 70.96,
+   "e": 71.12,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 13.7,
+   "f0": 135
+  },
+  {
+   "w": "first",
+   "s": 71.12,
+   "e": 71.36,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 10.2,
+   "f0": 181
+  },
+  {
+   "w": "Lumavik",
+   "s": 71.36,
+   "e": 72.16,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 18.6,
+   "f0": 158
+  },
+  {
+   "w": "units",
+   "s": 72.16,
+   "e": 72.48,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 11.4,
+   "f0": 119
+  },
+  {
+   "w": "with",
+   "s": 72.48,
+   "e": 72.72,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 19.5,
+   "f0": 137
+  },
+  {
+   "w": "Kestrana",
+   "s": 72.72,
+   "e": 73.6,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 7.6,
+   "f0": 151
+  },
+  {
+   "w": "controls",
+   "s": 73.6,
+   "e": 74.16,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 14.8,
+   "f0": 123
+  },
+  {
+   "w": "will",
+   "s": 74.32,
+   "e": 74.56,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 16.3,
+   "f0": 140
+  },
+  {
+   "w": "ship",
+   "s": 74.56,
+   "e": 74.96,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 6.7,
+   "f0": 171
+  },
+  {
+   "w": "in",
+   "s": 74.96,
+   "e": 75.2,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 27.2,
+   "f0": 137
+  },
+  {
+   "w": "Q127.",
+   "s": 75.2,
+   "e": 77.28,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 17.7,
+   "f0": 149
+  },
+  {
+   "w": "Um,",
+   "s": 77.28,
+   "e": 77.92,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 13.7,
+   "f0": 175
+  },
+  {
+   "w": "we",
+   "s": 77.92,
+   "e": 78.08,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 13.5,
+   "f0": 151
+  },
+  {
+   "w": "have",
+   "s": 78.08,
+   "e": 78.24,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 19.1,
+   "f0": 173
+  },
+  {
+   "w": "also",
+   "s": 78.24,
+   "e": 78.48,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 15.2,
+   "f0": 169
+  },
+  {
+   "w": "decided",
+   "s": 78.48,
+   "e": 79.04,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 14.9,
+   "f0": 146
+  },
+  {
+   "w": "to",
+   "s": 79.04,
+   "e": 79.2,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 15.5,
+   "f0": 128
+  },
+  {
+   "w": "expand",
+   "s": 79.2,
+   "e": 79.68,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 9.6,
+   "f0": 147
+  },
+  {
+   "w": "the",
+   "s": 79.68,
+   "e": 79.92,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 15.7,
+   "f0": 129
+  },
+  {
+   "w": "plant",
+   "s": 79.92,
+   "e": 80.32,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 18.7,
+   "f0": 119
+  },
+  {
+   "w": "in",
+   "s": 80.32,
+   "e": 80.56,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 23.9,
+   "f0": 150
+  },
+  {
+   "w": "Olborg.",
+   "s": 80.56,
+   "e": 81.52,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 20.3,
+   "f0": 137
+  },
+  {
+   "w": "The",
+   "s": 81.52,
+   "e": 81.76,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 23.4,
+   "f0": 154
+  },
+  {
+   "w": "new",
+   "s": 81.76,
+   "e": 82.0,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 13.6,
+   "f0": 185
+  },
+  {
+   "w": "line",
+   "s": 82.0,
+   "e": 82.4,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 19.0,
+   "f0": 143
+  },
+  {
+   "w": "adds",
+   "s": 82.4,
+   "e": 82.72,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 8.0,
+   "f0": 147
+  },
+  {
+   "w": "capacity",
+   "s": 82.72,
+   "e": 83.52,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 11.2,
+   "f0": 153
+  },
+  {
+   "w": "for",
+   "s": 83.52,
+   "e": 83.76,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 6.6,
+   "f0": 151
+  },
+  {
+   "w": "about",
+   "s": 83.76,
+   "e": 84.08,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 11.8,
+   "f0": 137
+  },
+  {
+   "w": "40",
+   "s": 84.08,
+   "e": 84.64,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 18.2,
+   "f0": 180
+  },
+  {
+   "w": "large",
+   "s": 84.64,
+   "e": 85.04,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 16.0,
+   "f0": 141
+  },
+  {
+   "w": "units",
+   "s": 85.04,
+   "e": 85.44,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 19.1,
+   "f0": 132
+  },
+  {
+   "w": "a",
+   "s": 85.44,
+   "e": 85.76,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 22.0,
+   "f0": 128
+  },
+  {
+   "w": "year",
+   "s": 85.76,
+   "e": 85.92,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 18.4,
+   "f0": 78
+  },
+  {
+   "w": "and",
+   "s": 86.16,
+   "e": 86.4,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 20.2,
+   "f0": 145
+  },
+  {
+   "w": "will",
+   "s": 86.4,
+   "e": 86.56,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 20.2,
+   "f0": 148
+  },
+  {
+   "w": "be",
+   "s": 86.56,
+   "e": 86.72,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 19.5,
+   "f0": 149
+  },
+  {
+   "w": "ready",
+   "s": 86.72,
+   "e": 87.12,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 18.1,
+   "f0": 146
+  },
+  {
+   "w": "by",
+   "s": 87.12,
+   "e": 87.44,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 14.8,
+   "f0": 135
+  },
+  {
+   "w": "the",
+   "s": 87.44,
+   "e": 87.52,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 18.7,
+   "f0": 128
+  },
+  {
+   "w": "summer",
+   "s": 87.52,
+   "e": 88.0,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 13.6,
+   "f0": 136
+  },
+  {
+   "w": "of",
+   "s": 88.0,
+   "e": 88.24,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 10.0,
+   "f0": 129
+  },
+  {
+   "w": "2027.",
+   "s": 88.24,
+   "e": 89.76,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 15.2,
+   "f0": 135
+  },
+  {
+   "w": "On",
+   "s": 89.76,
+   "e": 90.08,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 12.8,
+   "f0": 162
+  },
+  {
+   "w": "that",
+   "s": 90.08,
+   "e": 90.32,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Marcus Lindqvist",
+   "margin": 2.1,
+   "f0": 196
+  },
+  {
+   "w": "basis,",
+   "s": 90.32,
+   "e": 91.04,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 15.3,
+   "f0": 150
+  },
+  {
+   "w": "we",
+   "s": 91.04,
+   "e": 91.2,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 18.1,
+   "f0": 157
+  },
+  {
+   "w": "are",
+   "s": 91.2,
+   "e": 91.36,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 10.6,
+   "f0": 148
+  },
+  {
+   "w": "raising",
+   "s": 91.36,
+   "e": 91.84,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 16.4,
+   "f0": 165
+  },
+  {
+   "w": "our",
+   "s": 91.84,
+   "e": 92.0,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 13.3,
+   "f0": 134
+  },
+  {
+   "w": "revenue",
+   "s": 92.0,
+   "e": 92.56,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 19.0,
+   "f0": 146
+  },
+  {
+   "w": "guidance",
+   "s": 92.56,
+   "e": 93.12,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 19.7,
+   "f0": 129
+  },
+  {
+   "w": "for",
+   "s": 93.12,
+   "e": 93.36,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 12.2,
+   "f0": 139
+  },
+  {
+   "w": "the",
+   "s": 93.36,
+   "e": 93.6,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 11.6,
+   "f0": 117
+  },
+  {
+   "w": "full",
+   "s": 93.6,
+   "e": 94.0,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 24.5,
+   "f0": 152
+  },
+  {
+   "w": "year,",
+   "s": 94.0,
+   "e": 94.56,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 19.3,
+   "f0": 83
+  },
+  {
+   "w": "and",
+   "s": 94.56,
+   "e": 94.72,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 17.5,
+   "f0": 139
+  },
+  {
+   "w": "Helena",
+   "s": 94.72,
+   "e": 95.44,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 16.6,
+   "f0": 145
+  },
+  {
+   "w": "will",
+   "s": 95.44,
+   "e": 95.68,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 17.4,
+   "f0": 132
+  },
+  {
+   "w": "come",
+   "s": 95.68,
+   "e": 95.84,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 21.2,
+   "f0": 131
+  },
+  {
+   "w": "back",
+   "s": 95.84,
+   "e": 96.08,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 14.5,
+   "f0": 119
+  },
+  {
+   "w": "to",
+   "s": 96.08,
+   "e": 96.32,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 16.4,
+   "f0": 120
+  },
+  {
+   "w": "that.",
+   "s": 96.32,
+   "e": 96.88,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 18.8,
+   "f0": 84
+  },
+  {
+   "w": "Helena.",
+   "s": 96.88,
+   "e": 98.4,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 9.3,
+   "f0": 182
+  },
+  {
+   "w": "Thank",
+   "s": 98.72,
+   "e": 99.04,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 15.7,
+   "f0": 254
+  },
+  {
+   "w": "you,",
+   "s": 99.04,
+   "e": 99.2,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 12.9,
+   "f0": 232
+  },
+  {
+   "w": "Marcus.",
+   "s": 99.2,
+   "e": 100.16,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 16.2,
+   "f0": 188
+  },
+  {
+   "w": "Let",
+   "s": 100.16,
+   "e": 100.32,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 9.0,
+   "f0": 244
+  },
+  {
+   "w": "me",
+   "s": 100.32,
+   "e": 100.56,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 16.6,
+   "f0": 246
+  },
+  {
+   "w": "start",
+   "s": 100.56,
+   "e": 100.72,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 16.8,
+   "f0": 210
+  },
+  {
+   "w": "with",
+   "s": 100.72,
+   "e": 100.96,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 8.4,
+   "f0": 177
+  },
+  {
+   "w": "revenue.",
+   "s": 100.96,
+   "e": 101.92,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 14.0,
+   "f0": 192
+  },
+  {
+   "w": "Systems",
+   "s": 101.92,
+   "e": 102.48,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 12.6,
+   "f0": 253
+  },
+  {
+   "w": "revenue",
+   "s": 102.48,
+   "e": 102.96,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 18.1,
+   "f0": 209
+  },
+  {
+   "w": "was",
+   "s": 102.96,
+   "e": 103.2,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 8.0,
+   "f0": 186
+  },
+  {
+   "w": "287",
+   "s": 103.2,
+   "e": 104.56,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 15.9,
+   "f0": 250
+  },
+  {
+   "w": "million",
+   "s": 104.8,
+   "e": 105.2,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 18.1,
+   "f0": 189
+  },
+  {
+   "w": "euros,",
+   "s": 105.2,
+   "e": 106.08,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 19.5,
+   "f0": 207
+  },
+  {
+   "w": "up",
+   "s": 106.08,
+   "e": 106.32,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 10.1,
+   "f0": null
+  },
+  {
+   "w": "from",
+   "s": 106.32,
+   "e": 106.56,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 17.3,
+   "f0": 215
+  },
+  {
+   "w": "246",
+   "s": 106.56,
+   "e": 107.92,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 14.9,
+   "f0": 232
+  },
+  {
+   "w": "million",
+   "s": 108.16,
+   "e": 108.64,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 11.5,
+   "f0": 173
+  },
+  {
+   "w": "last",
+   "s": 108.64,
+   "e": 108.88,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 3.9,
+   "f0": null
+  },
+  {
+   "w": "year,",
+   "s": 108.88,
+   "e": 109.52,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 8.4,
+   "f0": null
+  },
+  {
+   "w": "and",
+   "s": 109.52,
+   "e": 109.68,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 13.2,
+   "f0": 224
+  },
+  {
+   "w": "service",
+   "s": 109.68,
+   "e": 110.08,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 22.1,
+   "f0": 291
+  },
+  {
+   "w": "revenue",
+   "s": 110.08,
+   "e": 110.56,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 17.3,
+   "f0": 203
+  },
+  {
+   "w": "was",
+   "s": 110.56,
+   "e": 110.72,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 8.0,
+   "f0": 199
+  },
+  {
+   "w": "125",
+   "s": 110.72,
+   "e": 112.16,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 22.4,
+   "f0": 232
+  },
+  {
+   "w": "million,",
+   "s": 112.16,
+   "e": 112.88,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 16.6,
+   "f0": 208
+  },
+  {
+   "w": "up",
+   "s": 112.88,
+   "e": 113.12,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 8.7,
+   "f0": null
+  },
+  {
+   "w": "from",
+   "s": 113.12,
+   "e": 113.36,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 13.1,
+   "f0": 202
+  },
+  {
+   "w": "115",
+   "s": 113.36,
+   "e": 114.56,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 19.2,
+   "f0": 210
+  },
+  {
+   "w": "million.",
+   "s": 114.56,
+   "e": 115.36,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 13.5,
+   "f0": 183
+  },
+  {
+   "w": "So,",
+   "s": 115.36,
+   "e": 115.6,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 11.8,
+   "f0": 237
+  },
+  {
+   "w": "total",
+   "s": 115.6,
+   "e": 115.92,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 10.8,
+   "f0": 250
+  },
+  {
+   "w": "revenue",
+   "s": 115.92,
+   "e": 116.4,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 16.8,
+   "f0": 196
+  },
+  {
+   "w": "was",
+   "s": 116.4,
+   "e": 116.64,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 6.8,
+   "f0": 179
+  },
+  {
+   "w": "412",
+   "s": 116.64,
+   "e": 118.0,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 15.6,
+   "f0": 227
+  },
+  {
+   "w": "million",
+   "s": 118.0,
+   "e": 118.4,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 19.2,
+   "f0": 198
+  },
+  {
+   "w": "euros,",
+   "s": 118.4,
+   "e": 119.28,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 21.2,
+   "f0": 208
+  },
+  {
+   "w": "compared",
+   "s": 119.28,
+   "e": 119.6,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 12.1,
+   "f0": 251
+  },
+  {
+   "w": "with",
+   "s": 119.6,
+   "e": 119.68,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 17.1,
+   "f0": 296
+  },
+  {
+   "w": "361",
+   "s": 119.96,
+   "e": 121.4,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 20.0,
+   "f0": 235
+  },
+  {
+   "w": "million",
+   "s": 121.4,
+   "e": 121.96,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 18.7,
+   "f0": 199
+  },
+  {
+   "w": "in",
+   "s": 121.96,
+   "e": 122.12,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 8.4,
+   "f0": 202
+  },
+  {
+   "w": "the",
+   "s": 122.12,
+   "e": 122.2,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 3.0,
+   "f0": 196
+  },
+  {
+   "w": "third",
+   "s": 122.2,
+   "e": 122.52,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 13.3,
+   "f0": 230
+  },
+  {
+   "w": "quarter",
+   "s": 122.52,
+   "e": 122.92,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 9.3,
+   "f0": 163
+  },
+  {
+   "w": "of",
+   "s": 122.92,
+   "e": 123.08,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 17.1,
+   "f0": null
+  },
+  {
+   "w": "2025.",
+   "s": 123.08,
+   "e": 124.36,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 14.5,
+   "f0": 192
+  },
+  {
+   "w": "EBITDA",
+   "s": 124.36,
+   "e": 125.08,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 11.0,
+   "f0": 247
+  },
+  {
+   "w": "came",
+   "s": 125.32,
+   "e": 125.48,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 16.6,
+   "f0": 194
+  },
+  {
+   "w": "in",
+   "s": 125.48,
+   "e": 125.64,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 14.3,
+   "f0": 185
+  },
+  {
+   "w": "at",
+   "s": 125.64,
+   "e": 125.8,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 6.0,
+   "f0": 179
+  },
+  {
+   "w": "61.8",
+   "s": 125.8,
+   "e": 127.0,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 16.2,
+   "f0": 236
+  },
+  {
+   "w": "million",
+   "s": 127.0,
+   "e": 127.48,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 16.7,
+   "f0": 193
+  },
+  {
+   "w": "Euros,",
+   "s": 127.48,
+   "e": 128.36,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 20.1,
+   "f0": 225
+  },
+  {
+   "w": "a",
+   "s": 128.36,
+   "e": 128.52,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 10.6,
+   "f0": 224
+  },
+  {
+   "w": "margin",
+   "s": 128.52,
+   "e": 128.92,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 15.2,
+   "f0": 241
+  },
+  {
+   "w": "of",
+   "s": 128.92,
+   "e": 129.08,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 8.5,
+   "f0": 201
+  },
+  {
+   "w": "14,",
+   "s": 129.08,
+   "e": 130.04,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 14.8,
+   "f0": 236
+  },
+  {
+   "w": "sorry,",
+   "s": 130.04,
+   "e": 130.76,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 18.5,
+   "f0": 188
+  },
+  {
+   "w": "15%,",
+   "s": 130.76,
+   "e": 132.04,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 17.6,
+   "f0": 228
+  },
+  {
+   "w": "which",
+   "s": 132.04,
+   "e": 132.2,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 5.4,
+   "f0": 244
+  },
+  {
+   "w": "is",
+   "s": 132.2,
+   "e": 132.36,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 9.7,
+   "f0": 289
+  },
+  {
+   "w": "180",
+   "s": 132.36,
+   "e": 133.48,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 22.3,
+   "f0": 257
+  },
+  {
+   "w": "basis",
+   "s": 133.48,
+   "e": 133.96,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 14.1,
+   "f0": 195
+  },
+  {
+   "w": "points",
+   "s": 133.96,
+   "e": 134.36,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 13.6,
+   "f0": 162
+  },
+  {
+   "w": "above",
+   "s": 134.36,
+   "e": 134.76,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 9.7,
+   "f0": 174
+  },
+  {
+   "w": "last",
+   "s": 134.76,
+   "e": 135.08,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 8.0,
+   "f0": 181
+  },
+  {
+   "w": "year.",
+   "s": 135.08,
+   "e": 135.72,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 19.5,
+   "f0": null
+  },
+  {
+   "w": "The",
+   "s": 135.72,
+   "e": 135.88,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 15.6,
+   "f0": 237
+  },
+  {
+   "w": "improvement",
+   "s": 135.88,
+   "e": 136.52,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 13.3,
+   "f0": 239
+  },
+  {
+   "w": "comes",
+   "s": 136.52,
+   "e": 136.76,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 13.5,
+   "f0": 190
+  },
+  {
+   "w": "from",
+   "s": 136.76,
+   "e": 137.0,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 13.4,
+   "f0": 187
+  },
+  {
+   "w": "better",
+   "s": 137.0,
+   "e": 137.32,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 11.7,
+   "f0": 184
+  },
+  {
+   "w": "pricing",
+   "s": 137.32,
+   "e": 137.88,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 19.3,
+   "f0": 195
+  },
+  {
+   "w": "in",
+   "s": 137.88,
+   "e": 138.12,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 10.5,
+   "f0": 193
+  },
+  {
+   "w": "systems",
+   "s": 138.12,
+   "e": 138.52,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 10.4,
+   "f0": 225
+  },
+  {
+   "w": "and",
+   "s": 138.84,
+   "e": 139.0,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 12.2,
+   "f0": 239
+  },
+  {
+   "w": "from",
+   "s": 139.0,
+   "e": 139.16,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 14.9,
+   "f0": 257
+  },
+  {
+   "w": "a",
+   "s": 139.16,
+   "e": 139.32,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 13.1,
+   "f0": 235
+  },
+  {
+   "w": "higher",
+   "s": 139.32,
+   "e": 139.64,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 18.6,
+   "f0": 239
+  },
+  {
+   "w": "share",
+   "s": 139.64,
+   "e": 139.96,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 10.3,
+   "f0": 190
+  },
+  {
+   "w": "of",
+   "s": 139.96,
+   "e": 140.12,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 7.0,
+   "f0": 169
+  },
+  {
+   "w": "service",
+   "s": 140.12,
+   "e": 140.6,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 12.2,
+   "f0": 203
+  },
+  {
+   "w": "contracts.",
+   "s": 140.6,
+   "e": 141.48,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 15.4,
+   "f0": 184
+  },
+  {
+   "w": "Free",
+   "s": 141.48,
+   "e": 141.8,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 14.9,
+   "f0": 257
+  },
+  {
+   "w": "cash",
+   "s": 141.8,
+   "e": 142.12,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 10.6,
+   "f0": 233
+  },
+  {
+   "w": "flow",
+   "s": 142.12,
+   "e": 142.28,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 11.1,
+   "f0": 179
+  },
+  {
+   "w": "was",
+   "s": 142.44,
+   "e": 142.6,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 7.7,
+   "f0": 184
+  },
+  {
+   "w": "38",
+   "s": 142.6,
+   "e": 143.24,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 19.0,
+   "f0": 227
+  },
+  {
+   "w": "million",
+   "s": 143.24,
+   "e": 143.72,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 17.8,
+   "f0": 199
+  },
+  {
+   "w": "Euros,",
+   "s": 143.72,
+   "e": 144.6,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 19.9,
+   "f0": 220
+  },
+  {
+   "w": "and",
+   "s": 144.6,
+   "e": 144.76,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 17.6,
+   "f0": 223
+  },
+  {
+   "w": "net",
+   "s": 144.76,
+   "e": 145.08,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 14.1,
+   "f0": 232
+  },
+  {
+   "w": "debt",
+   "s": 145.08,
+   "e": 145.4,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 10.1,
+   "f0": 218
+  },
+  {
+   "w": "ended",
+   "s": 145.4,
+   "e": 145.72,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 15.0,
+   "f0": 204
+  },
+  {
+   "w": "at",
+   "s": 145.72,
+   "e": 145.88,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 8.1,
+   "f0": 181
+  },
+  {
+   "w": "1.3",
+   "s": 145.88,
+   "e": 146.84,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 23.1,
+   "f0": 220
+  },
+  {
+   "w": "times",
+   "s": 146.84,
+   "e": 147.24,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 16.4,
+   "f0": 187
+  },
+  {
+   "w": "EBITDA,",
+   "s": 147.24,
+   "e": 148.44,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 16.7,
+   "f0": 192
+  },
+  {
+   "w": "which",
+   "s": 148.44,
+   "e": 148.6,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 3.4,
+   "f0": 215
+  },
+  {
+   "w": "includes",
+   "s": 148.6,
+   "e": 149.08,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 11.2,
+   "f0": 241
+  },
+  {
+   "w": "the",
+   "s": 149.08,
+   "e": 149.16,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Helena Brandt",
+   "margin": 0.5,
+   "f0": 196
+  },
+  {
+   "w": "payment",
+   "s": 149.16,
+   "e": 149.56,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 18.5,
+   "f0": 199
+  },
+  {
+   "w": "for",
+   "s": 149.56,
+   "e": 149.72,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 5.8,
+   "f0": 171
+  },
+  {
+   "w": "Kestrana.",
+   "s": 149.72,
+   "e": 150.68,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 11.1,
+   "f0": 173
+  },
+  {
+   "w": "Turning",
+   "s": 150.68,
+   "e": 151.0,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 16.5,
+   "f0": 250
+  },
+  {
+   "w": "to",
+   "s": 151.0,
+   "e": 151.08,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 12.0,
+   "f0": 219
+  },
+  {
+   "w": "the",
+   "s": 151.08,
+   "e": 151.24,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 14.8,
+   "f0": 194
+  },
+  {
+   "w": "outlook,",
+   "s": 151.24,
+   "e": 152.12,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 13.8,
+   "f0": 208
+  },
+  {
+   "w": "we",
+   "s": 152.12,
+   "e": 152.28,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 11.6,
+   "f0": 221
+  },
+  {
+   "w": "now",
+   "s": 152.28,
+   "e": 152.52,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 12.6,
+   "f0": 251
+  },
+  {
+   "w": "expect",
+   "s": 152.52,
+   "e": 152.92,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 14.3,
+   "f0": 215
+  },
+  {
+   "w": "revenue",
+   "s": 152.92,
+   "e": 153.4,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 15.6,
+   "f0": 190
+  },
+  {
+   "w": "for",
+   "s": 153.4,
+   "e": 153.56,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 3.5,
+   "f0": 176
+  },
+  {
+   "w": "the",
+   "s": 153.56,
+   "e": 153.72,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 8.5,
+   "f0": 180
+  },
+  {
+   "w": "full",
+   "s": 153.72,
+   "e": 154.04,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 14.1,
+   "f0": 216
+  },
+  {
+   "w": "year",
+   "s": 154.04,
+   "e": 154.28,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 16.9,
+   "f0": 174
+  },
+  {
+   "w": "of",
+   "s": 154.28,
+   "e": 154.44,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 6.4,
+   "f0": 171
+  },
+  {
+   "w": "1.58",
+   "s": 154.44,
+   "e": 155.72,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 19.3,
+   "f0": 214
+  },
+  {
+   "w": "to",
+   "s": 156.04,
+   "e": 156.36,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 13.0,
+   "f0": 250
+  },
+  {
+   "w": "1.62",
+   "s": 156.36,
+   "e": 157.72,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 22.4,
+   "f0": 269
+  },
+  {
+   "w": "billion",
+   "s": 157.72,
+   "e": 158.12,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 17.1,
+   "f0": 197
+  },
+  {
+   "w": "Euros,",
+   "s": 158.12,
+   "e": 159.08,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 18.3,
+   "f0": 205
+  },
+  {
+   "w": "up",
+   "s": 159.08,
+   "e": 159.32,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 7.9,
+   "f0": null
+  },
+  {
+   "w": "from",
+   "s": 159.32,
+   "e": 159.56,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 13.8,
+   "f0": 208
+  },
+  {
+   "w": "1.55",
+   "s": 159.56,
+   "e": 160.84,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 23.8,
+   "f0": 227
+  },
+  {
+   "w": "to",
+   "s": 161.32,
+   "e": 161.56,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 10.6,
+   "f0": 254
+  },
+  {
+   "w": "1.60",
+   "s": 161.56,
+   "e": 162.76,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 20.3,
+   "f0": 266
+  },
+  {
+   "w": "billion.",
+   "s": 163.0,
+   "e": 163.8,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 11.7,
+   "f0": 175
+  },
+  {
+   "w": "The",
+   "s": 163.8,
+   "e": 163.96,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 7.4,
+   "f0": 225
+  },
+  {
+   "w": "margin",
+   "s": 163.96,
+   "e": 164.52,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 17.9,
+   "f0": 225
+  },
+  {
+   "w": "range",
+   "s": 164.52,
+   "e": 164.84,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 20.3,
+   "f0": 185
+  },
+  {
+   "w": "of",
+   "s": 164.84,
+   "e": 165.0,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 6.1,
+   "f0": 180
+  },
+  {
+   "w": "14",
+   "s": 165.0,
+   "e": 165.4,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 15.2,
+   "f0": 215
+  },
+  {
+   "w": "to",
+   "s": 165.48,
+   "e": 165.64,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 10.1,
+   "f0": 188
+  },
+  {
+   "w": "15%",
+   "s": 165.64,
+   "e": 166.28,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 16.3,
+   "f0": 196
+  },
+  {
+   "w": "stays",
+   "s": 166.52,
+   "e": 166.84,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 17.8,
+   "f0": 183
+  },
+  {
+   "w": "where",
+   "s": 166.84,
+   "e": 167.08,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 13.5,
+   "f0": 176
+  },
+  {
+   "w": "it",
+   "s": 167.08,
+   "e": 167.32,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 16.3,
+   "f0": 204
+  },
+  {
+   "w": "was.",
+   "s": 167.32,
+   "e": 167.88,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 0.0,
+   "f0": null
+  },
+  {
+   "w": "So",
+   "s": 167.88,
+   "e": 167.96,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 11.8,
+   "f0": null
+  },
+  {
+   "w": "the",
+   "s": 168.04,
+   "e": 168.12,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 8.1,
+   "f0": 251
+  },
+  {
+   "w": "margin",
+   "s": 168.12,
+   "e": 168.6,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 18.3,
+   "f0": 235
+  },
+  {
+   "w": "guidance",
+   "s": 168.6,
+   "e": 169.24,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 18.8,
+   "f0": 201
+  },
+  {
+   "w": "is",
+   "s": 169.24,
+   "e": 169.56,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 0.0,
+   "f0": null
+  },
+  {
+   "w": "changed.",
+   "s": 170.2,
+   "e": 171.16,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 18.3,
+   "f0": 208
+  },
+  {
+   "w": "And",
+   "s": 171.16,
+   "e": 171.32,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 16.8,
+   "f0": 239
+  },
+  {
+   "w": "with",
+   "s": 171.32,
+   "e": 171.56,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 9.2,
+   "f0": 239
+  },
+  {
+   "w": "that,",
+   "s": 171.56,
+   "e": 171.96,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 9.2,
+   "f0": 234
+  },
+  {
+   "w": "back",
+   "s": 171.96,
+   "e": 172.12,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 11.9,
+   "f0": 199
+  },
+  {
+   "w": "to",
+   "s": 172.12,
+   "e": 172.28,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 14.0,
+   "f0": 200
+  },
+  {
+   "w": "you,",
+   "s": 172.28,
+   "e": 172.52,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 12.5,
+   "f0": 185
+  },
+  {
+   "w": "Ingrid.",
+   "s": 172.52,
+   "e": 173.4,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 15.6,
+   "f0": 201
+  },
+  {
+   "w": "Thank",
+   "s": 173.72,
+   "e": 173.96,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 14.1,
+   "f0": 213
+  },
+  {
+   "w": "you,",
+   "s": 173.96,
+   "e": 174.2,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 11.3,
+   "f0": 207
+  },
+  {
+   "w": "Helena.",
+   "s": 174.2,
+   "e": 175.24,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 15.5,
+   "f0": 175
+  },
+  {
+   "w": "We'll",
+   "s": 175.24,
+   "e": 175.56,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 14.2,
+   "f0": 207
+  },
+  {
+   "w": "now",
+   "s": 175.56,
+   "e": 175.88,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 10.1,
+   "f0": 188
+  },
+  {
+   "w": "take",
+   "s": 175.88,
+   "e": 176.2,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 14.0,
+   "f0": 198
+  },
+  {
+   "w": "questions.",
+   "s": 176.2,
+   "e": 177.16,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 11.4,
+   "f0": 154
+  },
+  {
+   "w": "The",
+   "s": 177.16,
+   "e": 177.4,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 12.3,
+   "f0": 199
+  },
+  {
+   "w": "first",
+   "s": 177.4,
+   "e": 177.72,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 13.3,
+   "f0": 221
+  },
+  {
+   "w": "question",
+   "s": 177.72,
+   "e": 178.04,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 12.4,
+   "f0": 203
+  },
+  {
+   "w": "comes",
+   "s": 178.04,
+   "e": 178.28,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 14.4,
+   "f0": 187
+  },
+  {
+   "w": "from",
+   "s": 178.28,
+   "e": 178.44,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 6.1,
+   "f0": 185
+  },
+  {
+   "w": "Tom",
+   "s": 178.44,
+   "e": 178.76,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 8.3,
+   "f0": 187
+  },
+  {
+   "w": "Okefer",
+   "s": 178.76,
+   "e": 179.32,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 11.3,
+   "f0": 172
+  },
+  {
+   "w": "at",
+   "s": 179.4,
+   "e": 179.48,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 7.6,
+   "f0": 189
+  },
+  {
+   "w": "Harbor",
+   "s": 179.48,
+   "e": 179.88,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 9.9,
+   "f0": 180
+  },
+  {
+   "w": "Street",
+   "s": 179.88,
+   "e": 180.2,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 14.1,
+   "f0": 166
+  },
+  {
+   "w": "Research.",
+   "s": 180.2,
+   "e": 180.92,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 12.8,
+   "f0": 162
+  },
+  {
+   "w": "Tom,",
+   "s": 180.92,
+   "e": 181.4,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 11.5,
+   "f0": 203
+  },
+  {
+   "w": "please",
+   "s": 181.4,
+   "e": 181.72,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 18.4,
+   "f0": 194
+  },
+  {
+   "w": "go",
+   "s": 181.72,
+   "e": 181.96,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 14.4,
+   "f0": 168
+  },
+  {
+   "w": "ahead.",
+   "s": 181.96,
+   "e": 183.08,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 17.2,
+   "f0": 157
+  },
+  {
+   "w": "Yes,",
+   "s": 183.4,
+   "e": 183.8,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 4.2,
+   "f0": null
+  },
+  {
+   "w": "hi,",
+   "s": 183.8,
+   "e": 184.28,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 2.7,
+   "f0": null
+  },
+  {
+   "w": "good",
+   "s": 184.28,
+   "e": 184.44,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 5.4,
+   "f0": null
+  },
+  {
+   "w": "morning.",
+   "s": 184.44,
+   "e": 185.08,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 1.7,
+   "f0": null
+  },
+  {
+   "w": "And",
+   "s": 185.08,
+   "e": 185.24,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 4.3,
+   "f0": null
+  },
+  {
+   "w": "thanks",
+   "s": 185.24,
+   "e": 185.64,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 4.4,
+   "f0": 166
+  },
+  {
+   "w": "for",
+   "s": 185.64,
+   "e": 185.8,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 5.9,
+   "f0": null
+  },
+  {
+   "w": "taking",
+   "s": 185.8,
+   "e": 186.2,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 5.3,
+   "f0": null
+  },
+  {
+   "w": "my",
+   "s": 186.2,
+   "e": 186.44,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 2.2,
+   "f0": null
+  },
+  {
+   "w": "questions.",
+   "s": 186.44,
+   "e": 187.32,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 6.0,
+   "f0": null
+  },
+  {
+   "w": "I",
+   "s": 187.48,
+   "e": 187.64,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 4.0,
+   "f0": null
+  },
+  {
+   "w": "have",
+   "s": 187.64,
+   "e": 187.88,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 2.2,
+   "f0": null
+  },
+  {
+   "w": "two",
+   "s": 187.88,
+   "e": 188.12,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 3.7,
+   "f0": 297
+  },
+  {
+   "w": "questions,",
+   "s": 188.12,
+   "e": 188.68,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 4.4,
+   "f0": null
+  },
+  {
+   "w": "please.",
+   "s": 188.68,
+   "e": 189.72,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 8.5,
+   "f0": null
+  },
+  {
+   "w": "First,",
+   "s": 189.72,
+   "e": 190.12,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 6.8,
+   "f0": 136
+  },
+  {
+   "w": "on",
+   "s": 190.12,
+   "e": 190.28,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 3.4,
+   "f0": null
+  },
+  {
+   "w": "the",
+   "s": 190.28,
+   "e": 190.44,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 8.7,
+   "f0": null
+  },
+  {
+   "w": "backlog,",
+   "s": 190.44,
+   "e": 191.56,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 4.9,
+   "f0": null
+  },
+  {
+   "w": "you",
+   "s": 191.56,
+   "e": 191.72,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 4.9,
+   "f0": null
+  },
+  {
+   "w": "mentioned",
+   "s": 191.72,
+   "e": 192.12,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 5.1,
+   "f0": null
+  },
+  {
+   "w": "1.24",
+   "s": 192.12,
+   "e": 193.24,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 4.1,
+   "f0": null
+  },
+  {
+   "w": "billion.",
+   "s": 193.24,
+   "e": 194.12,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 7.6,
+   "f0": null
+  },
+  {
+   "w": "How",
+   "s": 194.12,
+   "e": 194.44,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 3.0,
+   "f0": null
+  },
+  {
+   "w": "much",
+   "s": 194.44,
+   "e": 194.6,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 4.0,
+   "f0": null
+  },
+  {
+   "w": "of",
+   "s": 194.6,
+   "e": 194.76,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 6.1,
+   "f0": null
+  },
+  {
+   "w": "that",
+   "s": 194.76,
+   "e": 195.0,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 6.6,
+   "f0": null
+  },
+  {
+   "w": "is",
+   "s": 195.0,
+   "e": 195.24,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 6.1,
+   "f0": null
+  },
+  {
+   "w": "for",
+   "s": 195.24,
+   "e": 195.48,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 7.2,
+   "f0": null
+  },
+  {
+   "w": "delivery",
+   "s": 195.48,
+   "e": 196.2,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 6.1,
+   "f0": null
+  },
+  {
+   "w": "in",
+   "s": 196.2,
+   "e": 196.44,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 2.9,
+   "f0": null
+  },
+  {
+   "w": "2027?",
+   "s": 196.44,
+   "e": 198.04,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 3.6,
+   "f0": null
+  },
+  {
+   "w": "And",
+   "s": 198.04,
+   "e": 198.2,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 4.4,
+   "f0": null
+  },
+  {
+   "w": "second,",
+   "s": 198.2,
+   "e": 198.84,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 2.7,
+   "f0": null
+  },
+  {
+   "w": "there",
+   "s": 198.84,
+   "e": 199.0,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 1.8,
+   "f0": 129
+  },
+  {
+   "w": "was",
+   "s": 199.0,
+   "e": 199.16,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 3.7,
+   "f0": 135
+  },
+  {
+   "w": "a",
+   "s": 199.16,
+   "e": 199.24,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 5.0,
+   "f0": 132
+  },
+  {
+   "w": "report",
+   "s": 199.24,
+   "e": 199.64,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 3.6,
+   "f0": 126
+  },
+  {
+   "w": "about",
+   "s": 199.64,
+   "e": 199.88,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 3.2,
+   "f0": 108
+  },
+  {
+   "w": "a",
+   "s": 199.88,
+   "e": 200.04,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 4.7,
+   "f0": 103
+  },
+  {
+   "w": "large",
+   "s": 200.04,
+   "e": 200.44,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 5.8,
+   "f0": 129
+  },
+  {
+   "w": "order",
+   "s": 200.44,
+   "e": 200.92,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 3.8,
+   "f0": 132
+  },
+  {
+   "w": "in",
+   "s": 200.92,
+   "e": 201.08,
+   "raw_sp": "Sara Whitfield",
+   "sp": "Tom Okafor",
+   "margin": 2.2,
+   "f0": 97
+  },
+  {
+   "w": "the",
+   "s": 201.08,
+   "e": 201.16,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 0.0,
+   "f0": 99
+  },
+  {
+   "w": "United",
+   "s": 201.16,
+   "e": 201.72,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 4.5,
+   "f0": 101
+  },
+  {
+   "w": "States",
+   "s": 201.72,
+   "e": 202.12,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 4.7,
+   "f0": null
+  },
+  {
+   "w": "worth",
+   "s": 202.44,
+   "e": 202.92,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 1.3,
+   "f0": null
+  },
+  {
+   "w": "USD",
+   "s": 202.92,
+   "e": 203.8,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 5.9,
+   "f0": null
+  },
+  {
+   "w": "30",
+   "s": 203.8,
+   "e": 204.2,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 5.8,
+   "f0": null
+  },
+  {
+   "w": "million.",
+   "s": 204.2,
+   "e": 205.0,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 2.3,
+   "f0": null
+  },
+  {
+   "w": "Can",
+   "s": 205.0,
+   "e": 205.24,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 3.1,
+   "f0": 126
+  },
+  {
+   "w": "you",
+   "s": 205.24,
+   "e": 205.4,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 5.0,
+   "f0": 149
+  },
+  {
+   "w": "confirm",
+   "s": 205.4,
+   "e": 206.12,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 4.3,
+   "f0": 138
+  },
+  {
+   "w": "that?",
+   "s": 206.12,
+   "e": 206.68,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 0.0,
+   "f0": null
+  },
+  {
+   "w": "Thanks,",
+   "s": 207.32,
+   "e": 207.88,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 9.4,
+   "f0": 189
+  },
+  {
+   "w": "Tom.",
+   "s": 207.88,
+   "e": 208.6,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 20.1,
+   "f0": 142
+  },
+  {
+   "w": "On",
+   "s": 208.92,
+   "e": 209.16,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 8.3,
+   "f0": 169
+  },
+  {
+   "w": "the",
+   "s": 209.16,
+   "e": 209.32,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 10.5,
+   "f0": 179
+  },
+  {
+   "w": "backlog,",
+   "s": 209.32,
+   "e": 210.12,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 11.2,
+   "f0": 148
+  },
+  {
+   "w": "a",
+   "s": 210.12,
+   "e": 210.28,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 15.8,
+   "f0": 134
+  },
+  {
+   "w": "bit",
+   "s": 210.28,
+   "e": 210.44,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 3.3,
+   "f0": 199
+  },
+  {
+   "w": "more",
+   "s": 210.44,
+   "e": 210.68,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 15.1,
+   "f0": 171
+  },
+  {
+   "w": "than",
+   "s": 210.68,
+   "e": 210.84,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 16.7,
+   "f0": 139
+  },
+  {
+   "w": "half",
+   "s": 210.84,
+   "e": 211.32,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 15.3,
+   "f0": 133
+  },
+  {
+   "w": "is",
+   "s": 211.32,
+   "e": 211.56,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 14.5,
+   "f0": 140
+  },
+  {
+   "w": "for",
+   "s": 211.56,
+   "e": 211.72,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 18.3,
+   "f0": 150
+  },
+  {
+   "w": "delivery",
+   "s": 211.72,
+   "e": 212.36,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 18.8,
+   "f0": 139
+  },
+  {
+   "w": "next",
+   "s": 212.36,
+   "e": 212.6,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 14.7,
+   "f0": 154
+  },
+  {
+   "w": "year,",
+   "s": 212.6,
+   "e": 213.24,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 23.0,
+   "f0": 98
+  },
+  {
+   "w": "so",
+   "s": 213.24,
+   "e": 213.4,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 12.5,
+   "f0": 152
+  },
+  {
+   "w": "around",
+   "s": 213.48,
+   "e": 213.8,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 16.7,
+   "f0": 137
+  },
+  {
+   "w": "650",
+   "s": 213.8,
+   "e": 215.24,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 10.6,
+   "f0": 181
+  },
+  {
+   "w": "million",
+   "s": 215.24,
+   "e": 215.72,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 25.7,
+   "f0": 129
+  },
+  {
+   "w": "Euros.",
+   "s": 215.72,
+   "e": 216.76,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 16.2,
+   "f0": 99
+  },
+  {
+   "w": "Okay.",
+   "s": 216.76,
+   "e": 217.16,
+   "raw_sp": "Tom Okafor",
+   "sp": "Marcus Lindqvist",
+   "margin": 0.4,
+   "f0": null
+  },
+  {
+   "w": "The",
+   "s": 217.48,
+   "e": 217.72,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 14.3,
+   "f0": 157
+  },
+  {
+   "w": "rest",
+   "s": 217.72,
+   "e": 218.12,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 3.7,
+   "f0": 191
+  },
+  {
+   "w": "runs",
+   "s": 218.12,
+   "e": 218.6,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 18.4,
+   "f0": 146
+  },
+  {
+   "w": "into",
+   "s": 218.6,
+   "e": 218.84,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 23.1,
+   "f0": 136
+  },
+  {
+   "w": "2028",
+   "s": 218.84,
+   "e": 219.96,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 14.8,
+   "f0": 163
+  },
+  {
+   "w": "and",
+   "s": 219.96,
+   "e": 220.28,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 27.1,
+   "f0": 143
+  },
+  {
+   "w": "2029,",
+   "s": 220.28,
+   "e": 221.72,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 14.2,
+   "f0": 163
+  },
+  {
+   "w": "mostly",
+   "s": 221.72,
+   "e": 222.2,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 17.8,
+   "f0": 161
+  },
+  {
+   "w": "the",
+   "s": 222.2,
+   "e": 222.36,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 14.1,
+   "f0": 144
+  },
+  {
+   "w": "large",
+   "s": 222.36,
+   "e": 222.92,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 16.0,
+   "f0": 140
+  },
+  {
+   "w": "German",
+   "s": 222.92,
+   "e": 223.4,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 21.6,
+   "f0": 128
+  },
+  {
+   "w": "projects.",
+   "s": 223.4,
+   "e": 224.28,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 11.8,
+   "f0": 106
+  },
+  {
+   "w": "On",
+   "s": 224.28,
+   "e": 224.44,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 0.0,
+   "f0": null
+  },
+  {
+   "w": "the",
+   "s": 224.44,
+   "e": 224.52,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 15.1,
+   "f0": 166
+  },
+  {
+   "w": "American",
+   "s": 224.52,
+   "e": 224.84,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 13.0,
+   "f0": 186
+  },
+  {
+   "w": "order,",
+   "s": 225.28,
+   "e": 225.92,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 21.1,
+   "f0": 138
+  },
+  {
+   "w": "uh,",
+   "s": 225.92,
+   "e": 226.4,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 12.3,
+   "f0": 146
+  },
+  {
+   "w": "yes,",
+   "s": 226.4,
+   "e": 226.96,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 11.4,
+   "f0": 134
+  },
+  {
+   "w": "we",
+   "s": 226.96,
+   "e": 227.12,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 19.9,
+   "f0": 156
+  },
+  {
+   "w": "can",
+   "s": 227.12,
+   "e": 227.36,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 18.5,
+   "f0": 155
+  },
+  {
+   "w": "confirm",
+   "s": 227.36,
+   "e": 227.92,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 19.5,
+   "f0": 137
+  },
+  {
+   "w": "it.",
+   "s": 227.92,
+   "e": 228.56,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 13.0,
+   "f0": 76
+  },
+  {
+   "w": "It",
+   "s": 228.56,
+   "e": 228.72,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 10.8,
+   "f0": 178
+  },
+  {
+   "w": "is",
+   "s": 228.72,
+   "e": 228.88,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 9.0,
+   "f0": 190
+  },
+  {
+   "w": "a",
+   "s": 228.88,
+   "e": 229.04,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 12.9,
+   "f0": 169
+  },
+  {
+   "w": "district",
+   "s": 229.04,
+   "e": 229.6,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 10.4,
+   "f0": 166
+  },
+  {
+   "w": "energy",
+   "s": 229.6,
+   "e": 230.24,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 13.6,
+   "f0": 150
+  },
+  {
+   "w": "project",
+   "s": 230.24,
+   "e": 230.72,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 11.4,
+   "f0": 122
+  },
+  {
+   "w": "in",
+   "s": 230.72,
+   "e": 230.96,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 18.0,
+   "f0": 157
+  },
+  {
+   "w": "Minnesota.",
+   "s": 230.96,
+   "e": 232.24,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 20.6,
+   "f0": 150
+  },
+  {
+   "w": "Helena,",
+   "s": 232.24,
+   "e": 233.04,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 11.9,
+   "f0": 172
+  },
+  {
+   "w": "will",
+   "s": 233.04,
+   "e": 233.36,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 18.1,
+   "f0": 150
+  },
+  {
+   "w": "you",
+   "s": 233.36,
+   "e": 233.68,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 11.9,
+   "f0": 149
+  },
+  {
+   "w": "take",
+   "s": 233.68,
+   "e": 234.0,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 17.3,
+   "f0": 100
+  },
+  {
+   "w": "that?",
+   "s": 234.0,
+   "e": 234.64,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 9.6,
+   "f0": null
+  },
+  {
+   "w": "Sure.",
+   "s": 234.96,
+   "e": 235.76,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 11.3,
+   "f0": 206
+  },
+  {
+   "w": "The",
+   "s": 235.76,
+   "e": 235.92,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 7.5,
+   "f0": 213
+  },
+  {
+   "w": "contract",
+   "s": 235.92,
+   "e": 236.48,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 16.0,
+   "f0": 236
+  },
+  {
+   "w": "value",
+   "s": 236.48,
+   "e": 236.88,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 13.5,
+   "f0": 186
+  },
+  {
+   "w": "is",
+   "s": 236.88,
+   "e": 237.12,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 6.6,
+   "f0": 198
+  },
+  {
+   "w": "about",
+   "s": 237.12,
+   "e": 237.36,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 15.8,
+   "f0": 176
+  },
+  {
+   "w": "32",
+   "s": 237.36,
+   "e": 238.0,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 16.1,
+   "f0": 230
+  },
+  {
+   "w": "million",
+   "s": 238.0,
+   "e": 238.48,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 17.0,
+   "f0": 190
+  },
+  {
+   "w": "dollars,",
+   "s": 238.48,
+   "e": 239.28,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 11.8,
+   "f0": 193
+  },
+  {
+   "w": "and",
+   "s": 239.28,
+   "e": 239.44,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 12.6,
+   "f0": 224
+  },
+  {
+   "w": "we",
+   "s": 239.44,
+   "e": 239.6,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 12.4,
+   "f0": 278
+  },
+  {
+   "w": "expect",
+   "s": 239.6,
+   "e": 239.84,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 12.4,
+   "f0": 243
+  },
+  {
+   "w": "to",
+   "s": 239.84,
+   "e": 240.0,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 9.3,
+   "f0": 239
+  },
+  {
+   "w": "book",
+   "s": 240.0,
+   "e": 240.16,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 10.6,
+   "f0": 206
+  },
+  {
+   "w": "it",
+   "s": 240.16,
+   "e": 240.32,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 9.6,
+   "f0": 211
+  },
+  {
+   "w": "in",
+   "s": 240.32,
+   "e": 240.4,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 8.5,
+   "f0": 167
+  },
+  {
+   "w": "the",
+   "s": 240.4,
+   "e": 240.48,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 8.8,
+   "f0": 173
+  },
+  {
+   "w": "fourth",
+   "s": 240.48,
+   "e": 240.64,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 8.9,
+   "f0": 173
+  },
+  {
+   "w": "year.",
+   "s": 240.64,
+   "e": 240.8,
+   "raw_sp": "Tom Okafor",
+   "sp": "Helena Brandt",
+   "margin": 1.2,
+   "f0": 182
+  },
+  {
+   "w": "Is",
+   "s": 241.04,
+   "e": 241.12,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 5.2,
+   "f0": null
+  },
+  {
+   "w": "that",
+   "s": 241.12,
+   "e": 241.28,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 1.8,
+   "f0": null
+  },
+  {
+   "w": "sorry?",
+   "s": 241.36,
+   "e": 241.92,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 3.7,
+   "f0": null
+  },
+  {
+   "w": "Is",
+   "s": 241.92,
+   "e": 242.08,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 8.4,
+   "f0": null
+  },
+  {
+   "w": "that",
+   "s": 242.08,
+   "e": 242.24,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 4.8,
+   "f0": null
+  },
+  {
+   "w": "at",
+   "s": 242.24,
+   "e": 242.4,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 0.6,
+   "f0": null
+  },
+  {
+   "w": "group",
+   "s": 242.4,
+   "e": 242.8,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 3.2,
+   "f0": null
+  },
+  {
+   "w": "margin?",
+   "s": 242.8,
+   "e": 243.6,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 4.1,
+   "f0": null
+  },
+  {
+   "w": "Slightly",
+   "s": 243.92,
+   "e": 244.48,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 17.9,
+   "f0": 247
+  },
+  {
+   "w": "below",
+   "s": 244.48,
+   "e": 244.88,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 10.6,
+   "f0": 193
+  },
+  {
+   "w": "in",
+   "s": 244.88,
+   "e": 245.04,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 9.7,
+   "f0": 170
+  },
+  {
+   "w": "the",
+   "s": 245.04,
+   "e": 245.2,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 10.6,
+   "f0": 193
+  },
+  {
+   "w": "first",
+   "s": 245.2,
+   "e": 245.44,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 8.7,
+   "f0": 186
+  },
+  {
+   "w": "year",
+   "s": 245.44,
+   "e": 245.6,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 13.7,
+   "f0": null
+  },
+  {
+   "w": "because",
+   "s": 245.92,
+   "e": 246.16,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 14.6,
+   "f0": 241
+  },
+  {
+   "w": "of",
+   "s": 246.16,
+   "e": 246.24,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 7.4,
+   "f0": 264
+  },
+  {
+   "w": "the",
+   "s": 246.24,
+   "e": 246.48,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 10.4,
+   "f0": 214
+  },
+  {
+   "w": "startup",
+   "s": 246.48,
+   "e": 246.96,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 14.6,
+   "f0": 221
+  },
+  {
+   "w": "costs,",
+   "s": 246.96,
+   "e": 247.76,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 14.5,
+   "f0": 194
+  },
+  {
+   "w": "but",
+   "s": 247.76,
+   "e": 247.92,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 12.8,
+   "f0": 263
+  },
+  {
+   "w": "in",
+   "s": 247.92,
+   "e": 248.16,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 15.7,
+   "f0": 259
+  },
+  {
+   "w": "line",
+   "s": 248.16,
+   "e": 248.4,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 21.8,
+   "f0": 230
+  },
+  {
+   "w": "with",
+   "s": 248.4,
+   "e": 248.56,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 16.8,
+   "f0": 207
+  },
+  {
+   "w": "the",
+   "s": 248.56,
+   "e": 248.64,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 3.2,
+   "f0": 197
+  },
+  {
+   "w": "group",
+   "s": 248.64,
+   "e": 249.12,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 8.2,
+   "f0": 211
+  },
+  {
+   "w": "over",
+   "s": 249.12,
+   "e": 249.28,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 6.0,
+   "f0": 195
+  },
+  {
+   "w": "the",
+   "s": 249.36,
+   "e": 249.52,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 14.3,
+   "f0": 189
+  },
+  {
+   "w": "life",
+   "s": 249.52,
+   "e": 249.76,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 20.5,
+   "f0": 195
+  },
+  {
+   "w": "of",
+   "s": 249.76,
+   "e": 249.92,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 8.6,
+   "f0": 172
+  },
+  {
+   "w": "the",
+   "s": 249.92,
+   "e": 250.24,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 18.8,
+   "f0": 198
+  },
+  {
+   "w": "contract.",
+   "s": 250.24,
+   "e": 251.36,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 12.3,
+   "f0": 201
+  },
+  {
+   "w": "Understood.",
+   "s": 251.68,
+   "e": 253.04,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 5.0,
+   "f0": null
+  },
+  {
+   "w": "And",
+   "s": 253.04,
+   "e": 253.28,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 5.5,
+   "f0": null
+  },
+  {
+   "w": "one",
+   "s": 253.28,
+   "e": 253.52,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 7.0,
+   "f0": 144
+  },
+  {
+   "w": "more,",
+   "s": 253.52,
+   "e": 253.92,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 2.8,
+   "f0": 155
+  },
+  {
+   "w": "if",
+   "s": 253.92,
+   "e": 254.08,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 5.1,
+   "f0": null
+  },
+  {
+   "w": "I",
+   "s": 254.08,
+   "e": 254.32,
+   "raw_sp": "Sara Whitfield",
+   "sp": "Tom Okafor",
+   "margin": 0.3,
+   "f0": null
+  },
+  {
+   "w": "may:",
+   "s": 254.32,
+   "e": 254.96,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 0.0,
+   "f0": null
+  },
+  {
+   "w": "the",
+   "s": 254.96,
+   "e": 255.2,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 1.9,
+   "f0": null
+  },
+  {
+   "w": "expansion",
+   "s": 255.2,
+   "e": 255.76,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 1.4,
+   "f0": null
+  },
+  {
+   "w": "in",
+   "s": 255.76,
+   "e": 256.0,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 2.8,
+   "f0": null
+  },
+  {
+   "w": "Albor.",
+   "s": 256.0,
+   "e": 257.04,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 2.2,
+   "f0": null
+  },
+  {
+   "w": "What",
+   "s": 257.04,
+   "e": 257.2,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 4.0,
+   "f0": 345
+  },
+  {
+   "w": "is",
+   "s": 257.2,
+   "e": 257.36,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 3.8,
+   "f0": 341
+  },
+  {
+   "w": "the",
+   "s": 257.36,
+   "e": 257.6,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 4.9,
+   "f0": null
+  },
+  {
+   "w": "investment,",
+   "s": 257.6,
+   "e": 258.32,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 5.3,
+   "f0": null
+  },
+  {
+   "w": "and",
+   "s": 258.32,
+   "e": 258.48,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 3.5,
+   "f0": null
+  },
+  {
+   "w": "is",
+   "s": 258.48,
+   "e": 258.64,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 8.7,
+   "f0": 195
+  },
+  {
+   "w": "it",
+   "s": 258.64,
+   "e": 258.88,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 7.4,
+   "f0": 194
+  },
+  {
+   "w": "inside",
+   "s": 258.88,
+   "e": 259.28,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 4.3,
+   "f0": null
+  },
+  {
+   "w": "the",
+   "s": 259.28,
+   "e": 259.44,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 2.3,
+   "f0": null
+  },
+  {
+   "w": "CapEx",
+   "s": 259.44,
+   "e": 260.16,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 4.1,
+   "f0": null
+  },
+  {
+   "w": "guidance?",
+   "s": 260.24,
+   "e": 261.28,
+   "raw_sp": "Tom Okafor",
+   "sp": "Tom Okafor",
+   "margin": 4.0,
+   "f0": null
+  },
+  {
+   "w": "The",
+   "s": 261.6,
+   "e": 261.84,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 14.6,
+   "f0": 234
+  },
+  {
+   "w": "investment",
+   "s": 261.84,
+   "e": 262.4,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 14.7,
+   "f0": 236
+  },
+  {
+   "w": "is",
+   "s": 262.4,
+   "e": 262.72,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 12.7,
+   "f0": 198
+  },
+  {
+   "w": "45",
+   "s": 262.72,
+   "e": 263.28,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 21.0,
+   "f0": 241
+  },
+  {
+   "w": "million",
+   "s": 263.44,
+   "e": 263.92,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 18.1,
+   "f0": 211
+  },
+  {
+   "w": "Euros",
+   "s": 263.92,
+   "e": 264.48,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 15.3,
+   "f0": 172
+  },
+  {
+   "w": "over",
+   "s": 264.48,
+   "e": 264.72,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 5.4,
+   "f0": 171
+  },
+  {
+   "w": "two",
+   "s": 264.72,
+   "e": 265.04,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 11.7,
+   "f0": 186
+  },
+  {
+   "w": "years,",
+   "s": 265.04,
+   "e": 265.68,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 8.7,
+   "f0": null
+  },
+  {
+   "w": "about",
+   "s": 265.68,
+   "e": 265.84,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 9.5,
+   "f0": 233
+  },
+  {
+   "w": "15",
+   "s": 266.0,
+   "e": 266.48,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 18.8,
+   "f0": 274
+  },
+  {
+   "w": "million",
+   "s": 266.48,
+   "e": 266.88,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 16.1,
+   "f0": 216
+  },
+  {
+   "w": "of",
+   "s": 266.88,
+   "e": 266.96,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 6.5,
+   "f0": 162
+  },
+  {
+   "w": "it",
+   "s": 266.96,
+   "e": 267.2,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 9.2,
+   "f0": 162
+  },
+  {
+   "w": "this",
+   "s": 267.2,
+   "e": 267.44,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 14.0,
+   "f0": 167
+  },
+  {
+   "w": "year.",
+   "s": 267.44,
+   "e": 268.08,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 16.4,
+   "f0": 161
+  },
+  {
+   "w": "And",
+   "s": 268.08,
+   "e": 268.32,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 16.4,
+   "f0": 225
+  },
+  {
+   "w": "yes,",
+   "s": 268.32,
+   "e": 268.96,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 15.9,
+   "f0": 304
+  },
+  {
+   "w": "it",
+   "s": 268.96,
+   "e": 269.12,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 8.2,
+   "f0": 243
+  },
+  {
+   "w": "is",
+   "s": 269.12,
+   "e": 269.36,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 12.4,
+   "f0": 251
+  },
+  {
+   "w": "inside",
+   "s": 269.36,
+   "e": 269.84,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 20.2,
+   "f0": 244
+  },
+  {
+   "w": "the",
+   "s": 269.84,
+   "e": 270.0,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 8.9,
+   "f0": 190
+  },
+  {
+   "w": "guidance",
+   "s": 270.0,
+   "e": 270.48,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 16.4,
+   "f0": 185
+  },
+  {
+   "w": "of",
+   "s": 270.48,
+   "e": 270.72,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 9.4,
+   "f0": 170
+  },
+  {
+   "w": "4%",
+   "s": 270.72,
+   "e": 271.36,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 13.0,
+   "f0": 208
+  },
+  {
+   "w": "of",
+   "s": 271.36,
+   "e": 271.52,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 7.2,
+   "f0": 170
+  },
+  {
+   "w": "revenue.",
+   "s": 271.52,
+   "e": 272.56,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 15.6,
+   "f0": 183
+  },
+  {
+   "w": "Perfect.",
+   "s": 272.88,
+   "e": 274.16,
+   "raw_sp": "Tom Okafor",
+   "sp": "Ingrid Dahl",
+   "margin": 2.2,
+   "f0": null
+  },
+  {
+   "w": "Thank",
+   "s": 274.16,
+   "e": 274.8,
+   "raw_sp": "Tom Okafor",
+   "sp": "Ingrid Dahl",
+   "margin": 3.3,
+   "f0": null
+  },
+  {
+   "w": "you.",
+   "s": 274.8,
+   "e": 275.44,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 0.0,
+   "f0": null
+  },
+  {
+   "w": "Thank",
+   "s": 275.76,
+   "e": 276.0,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 15.9,
+   "f0": 208
+  },
+  {
+   "w": "you,",
+   "s": 276.0,
+   "e": 276.24,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 13.3,
+   "f0": 197
+  },
+  {
+   "w": "Tom.",
+   "s": 276.24,
+   "e": 277.12,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 13.6,
+   "f0": 165
+  },
+  {
+   "w": "The",
+   "s": 277.12,
+   "e": 277.36,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 20.9,
+   "f0": 211
+  },
+  {
+   "w": "next",
+   "s": 277.36,
+   "e": 277.68,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 7.5,
+   "f0": 229
+  },
+  {
+   "w": "question",
+   "s": 277.68,
+   "e": 278.0,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 12.4,
+   "f0": 177
+  },
+  {
+   "w": "comes",
+   "s": 278.0,
+   "e": 278.24,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 12.5,
+   "f0": 186
+  },
+  {
+   "w": "from",
+   "s": 278.24,
+   "e": 278.4,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 5.0,
+   "f0": 184
+  },
+  {
+   "w": "Sarah",
+   "s": 278.4,
+   "e": 278.88,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 9.8,
+   "f0": 184
+  },
+  {
+   "w": "Whitfield",
+   "s": 278.88,
+   "e": 279.44,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 15.6,
+   "f0": 166
+  },
+  {
+   "w": "at",
+   "s": 279.44,
+   "e": 279.52,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 22.1,
+   "f0": 160
+  },
+  {
+   "w": "Cold",
+   "s": 279.52,
+   "e": 279.68,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 9.6,
+   "f0": 187
+  },
+  {
+   "w": "DeFinch.",
+   "s": 279.84,
+   "e": 280.56,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 14.1,
+   "f0": 167
+  },
+  {
+   "w": "Sara,",
+   "s": 280.56,
+   "e": 281.2,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 10.2,
+   "f0": 210
+  },
+  {
+   "w": "please",
+   "s": 281.2,
+   "e": 281.52,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 19.9,
+   "f0": 183
+  },
+  {
+   "w": "go",
+   "s": 281.52,
+   "e": 281.76,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 11.7,
+   "f0": 168
+  },
+  {
+   "w": "ahead.",
+   "s": 281.76,
+   "e": 282.8,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 16.0,
+   "f0": 156
+  },
+  {
+   "w": "Good",
+   "s": 282.8,
+   "e": 283.12,
+   "raw_sp": "Sara Whitfield",
+   "sp": "Sara Whitfield",
+   "margin": 3.2,
+   "f0": 273
+  },
+  {
+   "w": "morning.",
+   "s": 283.12,
+   "e": 284.0,
+   "raw_sp": "Sara Whitfield",
+   "sp": "Sara Whitfield",
+   "margin": 1.7,
+   "f0": 193
+  },
+  {
+   "w": "Thank",
+   "s": 284.0,
+   "e": 284.4,
+   "raw_sp": "Sara Whitfield",
+   "sp": "Sara Whitfield",
+   "margin": 7.4,
+   "f0": 258
+  },
+  {
+   "w": "you.",
+   "s": 284.4,
+   "e": 284.88,
+   "raw_sp": "Sara Whitfield",
+   "sp": "Sara Whitfield",
+   "margin": 0.9,
+   "f0": 159
+  },
+  {
+   "w": "Um,",
+   "s": 284.88,
+   "e": 285.44,
+   "raw_sp": "Sara Whitfield",
+   "sp": "Sara Whitfield",
+   "margin": 7.3,
+   "f0": 271
+  },
+  {
+   "w": "I",
+   "s": 285.44,
+   "e": 285.6,
+   "raw_sp": "Sara Whitfield",
+   "sp": "Sara Whitfield",
+   "margin": 4.4,
+   "f0": 196
+  },
+  {
+   "w": "have",
+   "s": 285.6,
+   "e": 285.68,
+   "raw_sp": "Sara Whitfield",
+   "sp": "Sara Whitfield",
+   "margin": 2.3,
+   "f0": 203
+  },
+  {
+   "w": "a",
+   "s": 285.68,
+   "e": 285.84,
+   "raw_sp": "Sara Whitfield",
+   "sp": "Sara Whitfield",
+   "margin": 0.0,
+   "f0": 190
+  },
+  {
+   "w": "question",
+   "s": 285.84,
+   "e": 286.08,
+   "raw_sp": "Sara Whitfield",
+   "sp": "Sara Whitfield",
+   "margin": 2.4,
+   "f0": 192
+  },
+  {
+   "w": "on",
+   "s": 286.08,
+   "e": 286.32,
+   "raw_sp": "Sara Whitfield",
+   "sp": "Sara Whitfield",
+   "margin": 3.8,
+   "f0": 181
+  },
+  {
+   "w": "Kestrana.",
+   "s": 286.32,
+   "e": 287.36,
+   "raw_sp": "Sara Whitfield",
+   "sp": "Sara Whitfield",
+   "margin": 2.1,
+   "f0": 205
+  },
+  {
+   "w": "What",
+   "s": 287.36,
+   "e": 287.52,
+   "raw_sp": "Sara Whitfield",
+   "sp": "Sara Whitfield",
+   "margin": 4.3,
+   "f0": 304
+  },
+  {
+   "w": "did",
+   "s": 287.52,
+   "e": 287.6,
+   "raw_sp": "Sara Whitfield",
+   "sp": "Sara Whitfield",
+   "margin": 6.3,
+   "f0": 304
+  },
+  {
+   "w": "it",
+   "s": 287.6,
+   "e": 287.76,
+   "raw_sp": "Sara Whitfield",
+   "sp": "Sara Whitfield",
+   "margin": 4.7,
+   "f0": 317
+  },
+  {
+   "w": "contribute",
+   "s": 287.76,
+   "e": 288.24,
+   "raw_sp": "Tom Okafor",
+   "sp": "Sara Whitfield",
+   "margin": 0.5,
+   "f0": 221
+  },
+  {
+   "w": "to",
+   "s": 288.24,
+   "e": 288.32,
+   "raw_sp": "Tom Okafor",
+   "sp": "Sara Whitfield",
+   "margin": 1.4,
+   "f0": 173
+  },
+  {
+   "w": "revenue",
+   "s": 288.32,
+   "e": 288.8,
+   "raw_sp": "Sara Whitfield",
+   "sp": "Sara Whitfield",
+   "margin": 2.8,
+   "f0": 175
+  },
+  {
+   "w": "in",
+   "s": 288.8,
+   "e": 288.96,
+   "raw_sp": "Sara Whitfield",
+   "sp": "Sara Whitfield",
+   "margin": 3.1,
+   "f0": 156
+  },
+  {
+   "w": "the",
+   "s": 288.96,
+   "e": 289.04,
+   "raw_sp": "Sara Whitfield",
+   "sp": "Sara Whitfield",
+   "margin": 0.0,
+   "f0": 147
+  },
+  {
+   "w": "quarter?",
+   "s": 289.04,
+   "e": 289.76,
+   "raw_sp": "Sara Whitfield",
+   "sp": "Sara Whitfield",
+   "margin": 1.2,
+   "f0": 204
+  },
+  {
+   "w": "And",
+   "s": 289.76,
+   "e": 289.92,
+   "raw_sp": "Sara Whitfield",
+   "sp": "Sara Whitfield",
+   "margin": 5.9,
+   "f0": 196
+  },
+  {
+   "w": "what",
+   "s": 289.92,
+   "e": 290.16,
+   "raw_sp": "Sara Whitfield",
+   "sp": "Sara Whitfield",
+   "margin": 1.5,
+   "f0": 242
+  },
+  {
+   "w": "should",
+   "s": 290.16,
+   "e": 290.32,
+   "raw_sp": "Sara Whitfield",
+   "sp": "Sara Whitfield",
+   "margin": 5.7,
+   "f0": 278
+  },
+  {
+   "w": "we",
+   "s": 290.32,
+   "e": 290.48,
+   "raw_sp": "Sara Whitfield",
+   "sp": "Sara Whitfield",
+   "margin": 9.5,
+   "f0": 235
+  },
+  {
+   "w": "expect",
+   "s": 290.48,
+   "e": 290.8,
+   "raw_sp": "Sara Whitfield",
+   "sp": "Sara Whitfield",
+   "margin": 4.6,
+   "f0": 205
+  },
+  {
+   "w": "for",
+   "s": 290.8,
+   "e": 290.96,
+   "raw_sp": "Sara Whitfield",
+   "sp": "Sara Whitfield",
+   "margin": 0.0,
+   "f0": 180
+  },
+  {
+   "w": "the",
+   "s": 290.96,
+   "e": 291.12,
+   "raw_sp": "Sara Whitfield",
+   "sp": "Sara Whitfield",
+   "margin": 0.3,
+   "f0": 171
+  },
+  {
+   "w": "margin",
+   "s": 291.12,
+   "e": 291.68,
+   "raw_sp": "Sara Whitfield",
+   "sp": "Sara Whitfield",
+   "margin": 1.9,
+   "f0": 156
+  },
+  {
+   "w": "once",
+   "s": 291.68,
+   "e": 292.0,
+   "raw_sp": "Sara Whitfield",
+   "sp": "Sara Whitfield",
+   "margin": 3.1,
+   "f0": 228
+  },
+  {
+   "w": "the",
+   "s": 292.0,
+   "e": 292.16,
+   "raw_sp": "Sara Whitfield",
+   "sp": "Sara Whitfield",
+   "margin": 2.4,
+   "f0": 213
+  },
+  {
+   "w": "integration",
+   "s": 292.16,
+   "e": 292.8,
+   "raw_sp": "Sara Whitfield",
+   "sp": "Sara Whitfield",
+   "margin": 2.6,
+   "f0": 214
+  },
+  {
+   "w": "is",
+   "s": 292.8,
+   "e": 293.04,
+   "raw_sp": "Sara Whitfield",
+   "sp": "Sara Whitfield",
+   "margin": 3.2,
+   "f0": 144
+  },
+  {
+   "w": "done?",
+   "s": 293.04,
+   "e": 293.68,
+   "raw_sp": "Sara Whitfield",
+   "sp": "Sara Whitfield",
+   "margin": 5.4,
+   "f0": null
+  },
+  {
+   "w": "Kestrana",
+   "s": 293.68,
+   "e": 294.64,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 13.0,
+   "f0": 253
+  },
+  {
+   "w": "contributed",
+   "s": 294.64,
+   "e": 295.12,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 10.5,
+   "f0": 195
+  },
+  {
+   "w": "9",
+   "s": 295.12,
+   "e": 295.36,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 13.1,
+   "f0": 178
+  },
+  {
+   "w": "million",
+   "s": 295.52,
+   "e": 295.92,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 21.1,
+   "f0": 208
+  },
+  {
+   "w": "Euros",
+   "s": 295.92,
+   "e": 296.4,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 15.7,
+   "f0": 193
+  },
+  {
+   "w": "in",
+   "s": 296.4,
+   "e": 296.56,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 6.9,
+   "f0": 166
+  },
+  {
+   "w": "the",
+   "s": 296.56,
+   "e": 296.64,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 0.0,
+   "f0": 170
+  },
+  {
+   "w": "quarter,",
+   "s": 296.64,
+   "e": 297.36,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 9.0,
+   "f0": 187
+  },
+  {
+   "w": "so",
+   "s": 297.36,
+   "e": 297.52,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 10.8,
+   "f0": 274
+  },
+  {
+   "w": "organic",
+   "s": 297.6,
+   "e": 298.16,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 16.8,
+   "f0": 250
+  },
+  {
+   "w": "growth",
+   "s": 298.16,
+   "e": 298.56,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 14.9,
+   "f0": 211
+  },
+  {
+   "w": "was",
+   "s": 298.56,
+   "e": 298.8,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 8.5,
+   "f0": 195
+  },
+  {
+   "w": "a",
+   "s": 298.8,
+   "e": 298.88,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 9.4,
+   "f0": 197
+  },
+  {
+   "w": "little",
+   "s": 298.88,
+   "e": 299.12,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 9.4,
+   "f0": 208
+  },
+  {
+   "w": "under",
+   "s": 299.12,
+   "e": 299.36,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 9.9,
+   "f0": 179
+  },
+  {
+   "w": "12%.",
+   "s": 299.36,
+   "e": 300.56,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 13.9,
+   "f0": 189
+  },
+  {
+   "w": "On",
+   "s": 300.56,
+   "e": 300.8,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 21.5,
+   "f0": 233
+  },
+  {
+   "w": "margin,",
+   "s": 300.8,
+   "e": 301.6,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 17.4,
+   "f0": 229
+  },
+  {
+   "w": "software",
+   "s": 301.6,
+   "e": 302.24,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 16.6,
+   "f0": 243
+  },
+  {
+   "w": "has",
+   "s": 302.24,
+   "e": 302.4,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 9.5,
+   "f0": 189
+  },
+  {
+   "w": "a",
+   "s": 302.4,
+   "e": 302.48,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 7.6,
+   "f0": 181
+  },
+  {
+   "w": "higher",
+   "s": 302.48,
+   "e": 302.8,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 19.1,
+   "f0": 203
+  },
+  {
+   "w": "margin",
+   "s": 302.8,
+   "e": 303.2,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 12.3,
+   "f0": 190
+  },
+  {
+   "w": "than",
+   "s": 303.2,
+   "e": 303.36,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 9.2,
+   "f0": 172
+  },
+  {
+   "w": "our",
+   "s": 303.36,
+   "e": 303.6,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 8.8,
+   "f0": 166
+  },
+  {
+   "w": "hardware.",
+   "s": 303.6,
+   "e": 304.32,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 12.0,
+   "f0": 210
+  },
+  {
+   "w": "Right.",
+   "s": 304.32,
+   "e": 304.96,
+   "raw_sp": "Sara Whitfield",
+   "sp": "Helena Brandt",
+   "margin": 3.4,
+   "f0": 259
+  },
+  {
+   "w": "So",
+   "s": 304.96,
+   "e": 305.12,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 10.1,
+   "f0": 253
+  },
+  {
+   "w": "over",
+   "s": 305.2,
+   "e": 305.44,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 11.4,
+   "f0": 241
+  },
+  {
+   "w": "time,",
+   "s": 305.44,
+   "e": 305.68,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 16.4,
+   "f0": 214
+  },
+  {
+   "w": "it",
+   "s": 305.68,
+   "e": 305.84,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 10.3,
+   "f0": 170
+  },
+  {
+   "w": "helps.",
+   "s": 305.84,
+   "e": 306.48,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 12.3,
+   "f0": 184
+  },
+  {
+   "w": "But",
+   "s": 306.48,
+   "e": 306.64,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 5.3,
+   "f0": 225
+  },
+  {
+   "w": "in",
+   "s": 306.64,
+   "e": 306.8,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 11.8,
+   "f0": 220
+  },
+  {
+   "w": "2026,",
+   "s": 306.8,
+   "e": 307.76,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 19.0,
+   "f0": 270
+  },
+  {
+   "w": "the",
+   "s": 307.76,
+   "e": 307.92,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 18.6,
+   "f0": 196
+  },
+  {
+   "w": "integration",
+   "s": 307.92,
+   "e": 308.56,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 14.1,
+   "f0": 211
+  },
+  {
+   "w": "costs",
+   "s": 308.56,
+   "e": 309.04,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 13.6,
+   "f0": 174
+  },
+  {
+   "w": "take",
+   "s": 309.04,
+   "e": 309.28,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 17.0,
+   "f0": 197
+  },
+  {
+   "w": "that",
+   "s": 309.28,
+   "e": 309.6,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 8.6,
+   "f0": 172
+  },
+  {
+   "w": "away.",
+   "s": 309.6,
+   "e": 310.32,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 13.5,
+   "f0": 193
+  },
+  {
+   "w": "We",
+   "s": 310.32,
+   "e": 310.48,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 12.0,
+   "f0": 230
+  },
+  {
+   "w": "don't",
+   "s": 310.48,
+   "e": 310.72,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 14.0,
+   "f0": 260
+  },
+  {
+   "w": "expect",
+   "s": 310.72,
+   "e": 311.04,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 15.0,
+   "f0": 203
+  },
+  {
+   "w": "a",
+   "s": 311.04,
+   "e": 311.2,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 11.6,
+   "f0": 189
+  },
+  {
+   "w": "net",
+   "s": 311.2,
+   "e": 311.52,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 13.5,
+   "f0": 192
+  },
+  {
+   "w": "effect",
+   "s": 311.52,
+   "e": 311.84,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 11.4,
+   "f0": 165
+  },
+  {
+   "w": "on",
+   "s": 311.84,
+   "e": 312.0,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 15.6,
+   "f0": 187
+  },
+  {
+   "w": "the",
+   "s": 312.0,
+   "e": 312.16,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 10.1,
+   "f0": 185
+  },
+  {
+   "w": "margin",
+   "s": 312.16,
+   "e": 312.8,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 13.9,
+   "f0": 197
+  },
+  {
+   "w": "before",
+   "s": 312.96,
+   "e": 313.28,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 10.9,
+   "f0": 221
+  },
+  {
+   "w": "the",
+   "s": 313.28,
+   "e": 313.44,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 9.8,
+   "f0": 228
+  },
+  {
+   "w": "second",
+   "s": 313.44,
+   "e": 313.76,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 16.8,
+   "f0": 249
+  },
+  {
+   "w": "half",
+   "s": 313.76,
+   "e": 314.0,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 4.0,
+   "f0": 194
+  },
+  {
+   "w": "of",
+   "s": 314.0,
+   "e": 314.16,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 5.8,
+   "f0": 172
+  },
+  {
+   "w": "2027.",
+   "s": 314.16,
+   "e": 315.68,
+   "raw_sp": "Helena Brandt",
+   "sp": "Helena Brandt",
+   "margin": 14.9,
+   "f0": 196
+  },
+  {
+   "w": "That's",
+   "s": 316.0,
+   "e": 316.4,
+   "raw_sp": "Sara Whitfield",
+   "sp": "Sara Whitfield",
+   "margin": 7.7,
+   "f0": 269
+  },
+  {
+   "w": "clear.",
+   "s": 316.4,
+   "e": 317.2,
+   "raw_sp": "Sara Whitfield",
+   "sp": "Sara Whitfield",
+   "margin": 5.5,
+   "f0": 155
+  },
+  {
+   "w": "And",
+   "s": 317.2,
+   "e": 317.36,
+   "raw_sp": "Sara Whitfield",
+   "sp": "Sara Whitfield",
+   "margin": 5.6,
+   "f0": 224
+  },
+  {
+   "w": "a",
+   "s": 317.36,
+   "e": 317.52,
+   "raw_sp": "Sara Whitfield",
+   "sp": "Sara Whitfield",
+   "margin": 7.8,
+   "f0": 248
+  },
+  {
+   "w": "follow-up",
+   "s": 317.52,
+   "e": 318.0,
+   "raw_sp": "Sara Whitfield",
+   "sp": "Sara Whitfield",
+   "margin": 5.6,
+   "f0": 266
+  },
+  {
+   "w": "on",
+   "s": 318.0,
+   "e": 318.16,
+   "raw_sp": "Sara Whitfield",
+   "sp": "Sara Whitfield",
+   "margin": 2.6,
+   "f0": 160
+  },
+  {
+   "w": "Poland,",
+   "s": 318.16,
+   "e": 318.72,
+   "raw_sp": "Sara Whitfield",
+   "sp": "Sara Whitfield",
+   "margin": 2.1,
+   "f0": 157
+  },
+  {
+   "w": "if",
+   "s": 318.72,
+   "e": 318.88,
+   "raw_sp": "Sara Whitfield",
+   "sp": "Sara Whitfield",
+   "margin": 1.6,
+   "f0": 208
+  },
+  {
+   "w": "I",
+   "s": 318.88,
+   "e": 319.04,
+   "raw_sp": "Sara Whitfield",
+   "sp": "Sara Whitfield",
+   "margin": 3.1,
+   "f0": 181
+  },
+  {
+   "w": "may.",
+   "s": 319.04,
+   "e": 319.6,
+   "raw_sp": "Sara Whitfield",
+   "sp": "Sara Whitfield",
+   "margin": 2.1,
+   "f0": 161
+  },
+  {
+   "w": "You",
+   "s": 319.6,
+   "e": 319.68,
+   "raw_sp": "Sara Whitfield",
+   "sp": "Sara Whitfield",
+   "margin": 5.3,
+   "f0": 235
+  },
+  {
+   "w": "said",
+   "s": 319.68,
+   "e": 319.92,
+   "raw_sp": "Sara Whitfield",
+   "sp": "Sara Whitfield",
+   "margin": 6.8,
+   "f0": 299
+  },
+  {
+   "w": "demand",
+   "s": 319.92,
+   "e": 320.4,
+   "raw_sp": "Sara Whitfield",
+   "sp": "Sara Whitfield",
+   "margin": 3.4,
+   "f0": 186
+  },
+  {
+   "w": "is",
+   "s": 320.4,
+   "e": 320.64,
+   "raw_sp": "Sara Whitfield",
+   "sp": "Sara Whitfield",
+   "margin": 1.9,
+   "f0": 190
+  },
+  {
+   "w": "high",
+   "s": 320.64,
+   "e": 320.88,
+   "raw_sp": "Sara Whitfield",
+   "sp": "Sara Whitfield",
+   "margin": 2.9,
+   "f0": 212
+  },
+  {
+   "w": "there.",
+   "s": 320.88,
+   "e": 321.44,
+   "raw_sp": "Sara Whitfield",
+   "sp": "Sara Whitfield",
+   "margin": 1.9,
+   "f0": null
+  },
+  {
+   "w": "Is",
+   "s": 321.44,
+   "e": 321.68,
+   "raw_sp": "Sara Whitfield",
+   "sp": "Sara Whitfield",
+   "margin": 6.9,
+   "f0": 241
+  },
+  {
+   "w": "there",
+   "s": 321.68,
+   "e": 321.84,
+   "raw_sp": "Helena Brandt",
+   "sp": "Sara Whitfield",
+   "margin": 2.2,
+   "f0": 301
+  },
+  {
+   "w": "any",
+   "s": 321.84,
+   "e": 322.0,
+   "raw_sp": "Sara Whitfield",
+   "sp": "Sara Whitfield",
+   "margin": 6.9,
+   "f0": 247
+  },
+  {
+   "w": "risk",
+   "s": 322.0,
+   "e": 322.4,
+   "raw_sp": "Sara Whitfield",
+   "sp": "Sara Whitfield",
+   "margin": 2.4,
+   "f0": 185
+  },
+  {
+   "w": "from",
+   "s": 322.4,
+   "e": 322.56,
+   "raw_sp": "Tom Okafor",
+   "sp": "Sara Whitfield",
+   "margin": 2.2,
+   "f0": 188
+  },
+  {
+   "w": "the",
+   "s": 322.56,
+   "e": 322.72,
+   "raw_sp": "Tom Okafor",
+   "sp": "Sara Whitfield",
+   "margin": 1.4,
+   "f0": 173
+  },
+  {
+   "w": "subsidy",
+   "s": 322.72,
+   "e": 323.2,
+   "raw_sp": "Tom Okafor",
+   "sp": "Sara Whitfield",
+   "margin": 0.2,
+   "f0": 218
+  },
+  {
+   "w": "changes",
+   "s": 323.2,
+   "e": 323.68,
+   "raw_sp": "Sara Whitfield",
+   "sp": "Sara Whitfield",
+   "margin": 1.7,
+   "f0": 157
+  },
+  {
+   "w": "that",
+   "s": 323.68,
+   "e": 323.92,
+   "raw_sp": "Sara Whitfield",
+   "sp": "Sara Whitfield",
+   "margin": 1.6,
+   "f0": 211
+  },
+  {
+   "w": "were",
+   "s": 323.92,
+   "e": 324.08,
+   "raw_sp": "Sara Whitfield",
+   "sp": "Sara Whitfield",
+   "margin": 2.7,
+   "f0": 204
+  },
+  {
+   "w": "discussed?",
+   "s": 324.08,
+   "e": 325.04,
+   "raw_sp": "Sara Whitfield",
+   "sp": "Sara Whitfield",
+   "margin": 0.8,
+   "f0": null
+  },
+  {
+   "w": "We",
+   "s": 325.36,
+   "e": 325.6,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 10.9,
+   "f0": 173
+  },
+  {
+   "w": "follow",
+   "s": 325.6,
+   "e": 326.08,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 10.0,
+   "f0": 161
+  },
+  {
+   "w": "that",
+   "s": 326.08,
+   "e": 326.4,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 10.8,
+   "f0": 146
+  },
+  {
+   "w": "closely.",
+   "s": 326.4,
+   "e": 327.52,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 13.9,
+   "f0": 148
+  },
+  {
+   "w": "The",
+   "s": 327.52,
+   "e": 327.68,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 18.7,
+   "f0": 159
+  },
+  {
+   "w": "scheme",
+   "s": 327.68,
+   "e": 328.08,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 11.7,
+   "f0": 183
+  },
+  {
+   "w": "for",
+   "s": 328.08,
+   "e": 328.24,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 20.6,
+   "f0": 139
+  },
+  {
+   "w": "district",
+   "s": 328.24,
+   "e": 328.72,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 12.6,
+   "f0": 135
+  },
+  {
+   "w": "heating",
+   "s": 328.72,
+   "e": 329.2,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 21.7,
+   "f0": 142
+  },
+  {
+   "w": "was",
+   "s": 329.2,
+   "e": 329.44,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 0.0,
+   "f0": 127
+  },
+  {
+   "w": "confirmed",
+   "s": 329.44,
+   "e": 329.76,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 20.7,
+   "f0": 148
+  },
+  {
+   "w": "in",
+   "s": 330.36,
+   "e": 330.6,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 21.2,
+   "f0": 134
+  },
+  {
+   "w": "September,",
+   "s": 330.6,
+   "e": 331.64,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 12.3,
+   "f0": 150
+  },
+  {
+   "w": "and",
+   "s": 331.64,
+   "e": 331.8,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 14.1,
+   "f0": 137
+  },
+  {
+   "w": "it",
+   "s": 331.8,
+   "e": 332.04,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 15.4,
+   "f0": 141
+  },
+  {
+   "w": "runs",
+   "s": 332.04,
+   "e": 332.6,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 19.3,
+   "f0": 154
+  },
+  {
+   "w": "until",
+   "s": 332.6,
+   "e": 333.08,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 21.7,
+   "f0": 155
+  },
+  {
+   "w": "the",
+   "s": 333.08,
+   "e": 333.24,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 15.0,
+   "f0": 158
+  },
+  {
+   "w": "end",
+   "s": 333.24,
+   "e": 333.4,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 17.7,
+   "f0": 160
+  },
+  {
+   "w": "of",
+   "s": 333.4,
+   "e": 333.56,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 14.3,
+   "f0": 127
+  },
+  {
+   "w": "2029,",
+   "s": 333.56,
+   "e": 334.92,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 15.7,
+   "f0": 144
+  },
+  {
+   "w": "so",
+   "s": 334.92,
+   "e": 335.08,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 13.1,
+   "f0": 152
+  },
+  {
+   "w": "we",
+   "s": 335.08,
+   "e": 335.24,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 16.8,
+   "f0": 146
+  },
+  {
+   "w": "do",
+   "s": 335.24,
+   "e": 335.4,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 19.1,
+   "f0": 161
+  },
+  {
+   "w": "not",
+   "s": 335.4,
+   "e": 335.56,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 9.5,
+   "f0": 172
+  },
+  {
+   "w": "see",
+   "s": 335.56,
+   "e": 335.8,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 17.6,
+   "f0": 174
+  },
+  {
+   "w": "a",
+   "s": 335.8,
+   "e": 335.96,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 16.6,
+   "f0": 134
+  },
+  {
+   "w": "risk",
+   "s": 335.96,
+   "e": 336.28,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 13.9,
+   "f0": 152
+  },
+  {
+   "w": "for",
+   "s": 336.28,
+   "e": 336.52,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 11.8,
+   "f0": 141
+  },
+  {
+   "w": "the",
+   "s": 336.52,
+   "e": 336.68,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 15.4,
+   "f0": 118
+  },
+  {
+   "w": "projects",
+   "s": 336.68,
+   "e": 337.24,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 10.5,
+   "f0": 131
+  },
+  {
+   "w": "in",
+   "s": 337.24,
+   "e": 337.48,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 19.1,
+   "f0": 132
+  },
+  {
+   "w": "our",
+   "s": 337.48,
+   "e": 337.64,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 17.0,
+   "f0": 118
+  },
+  {
+   "w": "backlog.",
+   "s": 337.64,
+   "e": 338.6,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 15.6,
+   "f0": 114
+  },
+  {
+   "w": "For",
+   "s": 338.6,
+   "e": 338.84,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 16.9,
+   "f0": 162
+  },
+  {
+   "w": "new",
+   "s": 338.84,
+   "e": 339.08,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 15.4,
+   "f0": 188
+  },
+  {
+   "w": "orders,",
+   "s": 339.08,
+   "e": 339.8,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 21.8,
+   "f0": 137
+  },
+  {
+   "w": "the",
+   "s": 339.8,
+   "e": 339.96,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 13.8,
+   "f0": 141
+  },
+  {
+   "w": "customers",
+   "s": 339.96,
+   "e": 340.6,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 10.8,
+   "f0": 171
+  },
+  {
+   "w": "tell",
+   "s": 340.6,
+   "e": 340.76,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 6.0,
+   "f0": 169
+  },
+  {
+   "w": "us",
+   "s": 340.76,
+   "e": 341.0,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 16.5,
+   "f0": 135
+  },
+  {
+   "w": "they",
+   "s": 341.0,
+   "e": 341.16,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 16.8,
+   "f0": 134
+  },
+  {
+   "w": "will",
+   "s": 341.16,
+   "e": 341.4,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 15.4,
+   "f0": 129
+  },
+  {
+   "w": "go",
+   "s": 341.4,
+   "e": 341.64,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 8.7,
+   "f0": 141
+  },
+  {
+   "w": "ahead,",
+   "s": 341.64,
+   "e": 342.36,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 9.8,
+   "f0": 108
+  },
+  {
+   "w": "with",
+   "s": 342.84,
+   "e": 343.08,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 14.2,
+   "f0": 138
+  },
+  {
+   "w": "or",
+   "s": 343.08,
+   "e": 343.32,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 23.4,
+   "f0": 147
+  },
+  {
+   "w": "without",
+   "s": 343.32,
+   "e": 343.64,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 16.7,
+   "f0": 130
+  },
+  {
+   "w": "the",
+   "s": 343.64,
+   "e": 343.72,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 6.0,
+   "f0": 132
+  },
+  {
+   "w": "top-up.",
+   "s": 343.72,
+   "e": 344.84,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 17.3,
+   "f0": 128
+  },
+  {
+   "w": "So,",
+   "s": 344.84,
+   "e": 345.16,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 11.9,
+   "f0": 185
+  },
+  {
+   "w": "no,",
+   "s": 345.16,
+   "e": 345.64,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 12.6,
+   "f0": 139
+  },
+  {
+   "w": "we",
+   "s": 345.64,
+   "e": 345.8,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 16.4,
+   "f0": 149
+  },
+  {
+   "w": "are",
+   "s": 345.8,
+   "e": 345.88,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 26.4,
+   "f0": 152
+  },
+  {
+   "w": "not",
+   "s": 345.88,
+   "e": 346.12,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 14.7,
+   "f0": 169
+  },
+  {
+   "w": "concerned.",
+   "s": 346.12,
+   "e": 347.8,
+   "raw_sp": "Marcus Lindqvist",
+   "sp": "Marcus Lindqvist",
+   "margin": 18.7,
+   "f0": 131
+  },
+  {
+   "w": "Great.",
+   "s": 347.8,
+   "e": 348.52,
+   "raw_sp": "Sara Whitfield",
+   "sp": "Sara Whitfield",
+   "margin": 4.2,
+   "f0": 254
+  },
+  {
+   "w": "Thank",
+   "s": 348.84,
+   "e": 349.32,
+   "raw_sp": "Sara Whitfield",
+   "sp": "Sara Whitfield",
+   "margin": 4.7,
+   "f0": 282
+  },
+  {
+   "w": "you",
+   "s": 349.32,
+   "e": 349.64,
+   "raw_sp": "Sara Whitfield",
+   "sp": "Sara Whitfield",
+   "margin": 0.9,
+   "f0": 194
+  },
+  {
+   "w": "very",
+   "s": 349.64,
+   "e": 349.96,
+   "raw_sp": "Sara Whitfield",
+   "sp": "Sara Whitfield",
+   "margin": 0.9,
+   "f0": 161
+  },
+  {
+   "w": "much.",
+   "s": 349.96,
+   "e": 350.6,
+   "raw_sp": "Sara Whitfield",
+   "sp": "Sara Whitfield",
+   "margin": 0.0,
+   "f0": null
+  },
+  {
+   "w": "Thank",
+   "s": 350.92,
+   "e": 351.24,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 15.8,
+   "f0": 213
+  },
+  {
+   "w": "you,",
+   "s": 351.24,
+   "e": 351.48,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 13.9,
+   "f0": 185
+  },
+  {
+   "w": "Sara.",
+   "s": 351.48,
+   "e": 352.6,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 11.8,
+   "f0": 172
+  },
+  {
+   "w": "There",
+   "s": 352.6,
+   "e": 352.76,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 14.7,
+   "f0": 210
+  },
+  {
+   "w": "are",
+   "s": 352.76,
+   "e": 353.0,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 11.1,
+   "f0": 208
+  },
+  {
+   "w": "no",
+   "s": 353.0,
+   "e": 353.24,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 18.3,
+   "f0": 211
+  },
+  {
+   "w": "more",
+   "s": 353.24,
+   "e": 353.48,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 10.9,
+   "f0": 178
+  },
+  {
+   "w": "questions",
+   "s": 353.48,
+   "e": 353.8,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 11.4,
+   "f0": 172
+  },
+  {
+   "w": "on",
+   "s": 353.8,
+   "e": 353.96,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 9.6,
+   "f0": 171
+  },
+  {
+   "w": "the",
+   "s": 353.96,
+   "e": 354.12,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 15.3,
+   "f0": 177
+  },
+  {
+   "w": "line,",
+   "s": 354.12,
+   "e": 354.6,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 16.7,
+   "f0": 154
+  },
+  {
+   "w": "so",
+   "s": 354.6,
+   "e": 354.76,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 13.8,
+   "f0": 197
+  },
+  {
+   "w": "that",
+   "s": 354.76,
+   "e": 354.92,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 18.1,
+   "f0": 197
+  },
+  {
+   "w": "concludes",
+   "s": 354.92,
+   "e": 355.4,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 14.1,
+   "f0": 187
+  },
+  {
+   "w": "today's",
+   "s": 355.4,
+   "e": 355.88,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 13.3,
+   "f0": 164
+  },
+  {
+   "w": "call.",
+   "s": 355.88,
+   "e": 356.36,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 10.3,
+   "f0": 148
+  },
+  {
+   "w": "The",
+   "s": 356.36,
+   "e": 356.6,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 13.8,
+   "f0": 198
+  },
+  {
+   "w": "presentation",
+   "s": 356.6,
+   "e": 357.24,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 12.8,
+   "f0": 210
+  },
+  {
+   "w": "and",
+   "s": 357.24,
+   "e": 357.4,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 22.4,
+   "f0": 170
+  },
+  {
+   "w": "the",
+   "s": 357.4,
+   "e": 357.56,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 9.7,
+   "f0": 176
+  },
+  {
+   "w": "report",
+   "s": 357.56,
+   "e": 357.96,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 15.9,
+   "f0": 178
+  },
+  {
+   "w": "are",
+   "s": 357.96,
+   "e": 358.12,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 13.4,
+   "f0": 177
+  },
+  {
+   "w": "available",
+   "s": 358.12,
+   "e": 358.68,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 14.3,
+   "f0": 176
+  },
+  {
+   "w": "on",
+   "s": 358.68,
+   "e": 358.76,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 5.8,
+   "f0": 161
+  },
+  {
+   "w": "our",
+   "s": 358.76,
+   "e": 358.92,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 9.9,
+   "f0": 161
+  },
+  {
+   "w": "website,",
+   "s": 358.92,
+   "e": 359.88,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 11.9,
+   "f0": 166
+  },
+  {
+   "w": "and",
+   "s": 359.88,
+   "e": 360.04,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 15.3,
+   "f0": 198
+  },
+  {
+   "w": "the",
+   "s": 360.04,
+   "e": 360.2,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 21.5,
+   "f0": 206
+  },
+  {
+   "w": "next",
+   "s": 360.2,
+   "e": 360.44,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 9.0,
+   "f0": 241
+  },
+  {
+   "w": "report",
+   "s": 360.44,
+   "e": 360.84,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 12.5,
+   "f0": 215
+  },
+  {
+   "w": "for",
+   "s": 360.92,
+   "e": 361.08,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 15.6,
+   "f0": 183
+  },
+  {
+   "w": "the",
+   "s": 361.08,
+   "e": 361.24,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 11.0,
+   "f0": 183
+  },
+  {
+   "w": "fourth",
+   "s": 361.24,
+   "e": 361.56,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 12.7,
+   "f0": 198
+  },
+  {
+   "w": "quarter",
+   "s": 361.56,
+   "e": 362.04,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 14.0,
+   "f0": 153
+  },
+  {
+   "w": "is",
+   "s": 362.2,
+   "e": 362.36,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 17.4,
+   "f0": 208
+  },
+  {
+   "w": "due",
+   "s": 362.36,
+   "e": 362.76,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 13.6,
+   "f0": 200
+  },
+  {
+   "w": "on",
+   "s": 362.76,
+   "e": 362.92,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 15.0,
+   "f0": 181
+  },
+  {
+   "w": "the",
+   "s": 362.92,
+   "e": 363.0,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 12.8,
+   "f0": 176
+  },
+  {
+   "w": "9th",
+   "s": 363.0,
+   "e": 363.32,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 16.5,
+   "f0": 190
+  },
+  {
+   "w": "of",
+   "s": 363.32,
+   "e": 363.4,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 8.5,
+   "f0": 175
+  },
+  {
+   "w": "February",
+   "s": 363.48,
+   "e": 363.88,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 12.6,
+   "f0": 165
+  },
+  {
+   "w": "2027.",
+   "s": 363.96,
+   "e": 365.32,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 10.1,
+   "f0": 164
+  },
+  {
+   "w": "Thank",
+   "s": 365.32,
+   "e": 365.64,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 14.1,
+   "f0": 219
+  },
+  {
+   "w": "you",
+   "s": 365.64,
+   "e": 365.8,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 11.9,
+   "f0": 214
+  },
+  {
+   "w": "for",
+   "s": 365.8,
+   "e": 365.96,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 9.1,
+   "f0": 199
+  },
+  {
+   "w": "joining",
+   "s": 365.96,
+   "e": 366.36,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 11.4,
+   "f0": 196
+  },
+  {
+   "w": "and",
+   "s": 366.44,
+   "e": 366.6,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 14.8,
+   "f0": 178
+  },
+  {
+   "w": "have",
+   "s": 366.6,
+   "e": 366.84,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 9.7,
+   "f0": 176
+  },
+  {
+   "w": "a",
+   "s": 366.84,
+   "e": 367.08,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 13.1,
+   "f0": 180
+  },
+  {
+   "w": "good",
+   "s": 367.08,
+   "e": 367.32,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 13.8,
+   "f0": 157
+  },
+  {
+   "w": "day.",
+   "s": 367.32,
+   "e": 367.88,
+   "raw_sp": "Ingrid Dahl",
+   "sp": "Ingrid Dahl",
+   "margin": 8.8,
+   "f0": 149
+  }
+ ]
+}
