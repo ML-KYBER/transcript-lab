@@ -13,7 +13,7 @@ from transcript_lab.passes import SR, align, load_all, names, norm, platform_wor
 
 ROOT = Path(__file__).resolve().parent.parent
 DEMO = ROOT / "demo"
-WORK = DEMO / "work"
+WORK = DEMO / "job" / "work"
 PEAK_HOP = SR // 20
 SILENT_SAMPLES = SR * 60 // 1000
 PITCH_STEP = 2
@@ -89,7 +89,7 @@ def pass_words(loaded, ref_name):
 
 
 def final_turns(loaded):
-    turns = read_final(DEMO / "final.txt")
+    turns = read_final(DEMO / "job" / "final.txt")
     tokens, owner, shown, out = [], [], [], []
     for turn in turns:
         paras = []
@@ -191,10 +191,10 @@ def regions(loaded, ref_name, final_tokens, shown_by_token, jobs):
 
 
 def scored_jobs():
-    scored = load_json(WORK / "scores_jobs.json")
     out = []
-    for job in load_json(WORK / "jobs.json"):
-        result = scored.get(job["id"])
+    listed = [(job, path.stem) for path in sorted(DEMO.glob("job/jobs*.json")) for job in load_json(path)]
+    for job, stem in listed:
+        result = load_json(WORK / f"scores_{stem}.json").get(job["id"])
         if not result:
             continue
         table = [{"text": c, "logp": {}} for c in job["candidates"]]
