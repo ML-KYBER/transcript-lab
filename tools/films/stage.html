@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Film stage</title>
+<style>
+:root { --paper: #fbfaf6; --ink: #1b1d1f; --muted: #5d6368; --rule: #d9d6cd; --term: #17191b; --termink: #e9e7e1; --termmuted: #a2a7ac; --key: #46342a; --keyline: #ff8270; --accent: #b4321f; --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { width: 100vw; height: 100vh; overflow: hidden; background: var(--paper); color: var(--ink); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+#stage { display: flex; flex-direction: column; height: 100%; padding: 16px 16px 0; }
+.term { flex: 1; min-height: 0; background: var(--term); color: var(--termink); border-radius: 10px; padding: 16px 14px; font: var(--size) / 1.55 var(--mono); overflow: hidden; }
+.line { white-space: pre; min-height: 1.55em; padding: 0 4px; border-left: 3px solid transparent; }
+.line.cut { color: var(--termmuted); }
+.line.cmd { color: #fff; font-weight: 600; }
+.line.key { background: var(--key); border-left-color: var(--keyline); }
+.cursor { display: inline-block; width: 0.6em; height: 1.1em; vertical-align: text-bottom; background: var(--termink); }
+.caption { min-height: var(--band); display: flex; align-items: center; justify-content: center; text-align: center; text-wrap: balance; font-size: var(--big); font-weight: 600; line-height: 1.25; padding: 8px 4px; }
+.doc { flex: 1; min-height: 0; overflow: hidden; align-self: center; width: min(100%, 620px); background: #fff; color: #1b1d1f; border: 1px solid var(--rule); border-bottom: 0; padding: 34px 46px 0; font: 13px / 1.55 Georgia, "Times New Roman", serif; }
+.doc h1 { font-size: 22px; margin-bottom: 14px; }
+.doc h2 { font-size: 13px; margin: 14px 0 4px; font-family: system-ui, sans-serif; }
+.doc p { margin-bottom: 7px; }
+.card { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center; text-wrap: balance; }
+.card h1 { font-size: 56px; font-weight: 600; letter-spacing: -0.01em; }
+.card p { font-size: 26px; color: var(--muted); max-width: 30ch; line-height: 1.35; }
+.fade { opacity: var(--o); }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script>
+"use strict";
+const stage = document.getElementById("stage");
+const make = (tag, cls, text) => {
+  const node = document.createElement(tag);
+  if (cls) node.className = cls;
+  if (text !== undefined) node.textContent = text;
+  return node;
+};
+window.show = (s) => {
+  document.documentElement.style.cssText = `--size:${s.size || 14}px;--big:${s.big || 22}px;--band:${s.band || 76}px;--o:${s.opacity ?? 1}`;
+  const caption = s.caption ? make("div", "caption", s.caption) : null;
+  let body;
+  if (s.kind === "term") {
+    body = make("div", "term fade");
+    const typing = s.typed < s.command.join("").length;
+    let left = s.typed;
+    s.command.forEach((part, i) => {
+      if (left <= 0 && i) return;
+      const line = make("div", "line cmd", part.slice(0, Math.max(0, left)));
+      left -= part.length;
+      if ((left < 0 || (i === s.command.length - 1 && !s.shown)) && typing) line.append(make("span", "cursor"));
+      else if (left === 0 && typing) line.append(make("span", "cursor"));
+      body.append(line);
+    });
+    s.lines.slice(0, s.shown).forEach((l) => body.append(make("div", `line${l.cut ? " cut" : ""}${l.key && s.picked ? " key" : ""}`, l.text)));
+  } else if (s.kind === "doc") {
+    body = make("div", "doc fade");
+    body.append(make("h1", "", s.title));
+    for (const part of s.parts) body.append(make(part.head ? "h2" : "p", "", part.text));
+  } else {
+    body = make("div", "card fade");
+    body.append(make("h1", "", s.title), ...s.text.map((t) => make("p", "", t)));
+  }
+  stage.replaceChildren(...[body, caption].filter(Boolean));
+  return Math.max(body.scrollHeight - body.clientHeight, ...[...body.querySelectorAll(".line")].map((l) => l.scrollWidth - l.clientWidth));
+};
+</script>
+</body>
+</html>
