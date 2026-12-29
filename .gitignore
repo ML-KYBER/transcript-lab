@@ -1,0 +1,10 @@
+._*
+.DS_Store
+__pycache__/
+*.egg-info/
+.venv/
+.ruff_cache/
+.pytest_cache/
+dist/
+build/
+demo/make/.cache/
