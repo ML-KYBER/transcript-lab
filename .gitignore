@@ -8,3 +8,10 @@ __pycache__/
 dist/
 build/
 demo/make/.cache/
+/work*/
+/final.txt
+/*.mp3
+/*.m4a
+/*.wav
+/*.mp4
+/*.docx

@@ -20,6 +20,6 @@
 | Restart | A word or phrase begun again: "and we, we saw". |
 | Seed stretch | A stretch you know belongs to one speaker, used to train that speaker's voice model. |
 | Self-correction | A slip the speaker fixes: "14, sorry, 15%". |
-| Test card | The demo call used as a test: a recording with faults planted on purpose, so each step can be tried against the answer key. |
+| Test card | On the demo page: the switch that shows the answer key, and the tab that lists every planted fault and which text got it right. |
 | Turn | Everything one speaker says before another takes over. |
 | Work folder | The folder that holds the files of one job. See [data formats](data.md). |

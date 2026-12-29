@@ -31,7 +31,13 @@ The platform's transcript was written by hand to have the faults such transcript
 
 The operator was a language model, not a person. It had the recording, the platform's transcript, the fact sheet and the manual: [the steps](steps.md), [the house style](house-style.md) and [the gotchas](gotchas.md), with every example that came from the demo call replaced. It did not have the script, the answer key or the source code.
 
-Its files stand as it left them, with three exceptions. One sentence that described the maker's computer is out of the log. `regions.json` and `final.docx` were built again with the same commands after two small faults in the tool were fixed. The transcript itself was not touched after the scoring.
+Its files stand as it left them, with three exceptions:
+
+- One sentence that described the maker's computer is out of the log.
+- `regions.json` and `final.docx` were built again with the same commands, after a fault in `tlab compare` and one in the title of the Word file were fixed.
+- `speakers-first-run.json` was made again with the command in the log, because the second run had overwritten it.
+
+The transcript itself was not touched after the scoring.
 
 ## The job
 
@@ -49,16 +55,16 @@ short stretches where another voice dominates inside a turn (check these):
 
 A caller says "Okay." in the middle of an answer. The voice models cannot tell which caller. The operator gave it to Tom Okafor, because the answer is to his question, and said so in the note.
 
-**Where the passes disagree.** 27 places. Four of them:
+**Where the passes disagree.** 27 places. `tlab compare` prints the 14 where at least two passes differ from the first. Four of them:
 
 ```
+00:29.0 [wv3+wtu] ...ingrid and good morning [the] third quarter was a...  -> wv3: our the | wtu: our
 00:31.4 [pk3+wtu] ...a strong one for [lumavik] revenue grew 14 percent...  -> pk3/wtu/pl: lumovic
 00:37.2 [pk3+wv3+wtu] ...412 million euros and [we] saw growth in both...  -> pk3/wv3/wtu: we we
-03:58.5 [wv3+wtu] ...is about 32 million [dollars] and we expect to...  -> wv3/wtu/pl: (nothing)
 04:00.6 [wv3+wtu] ...it in the fourth [year] is that sorry is...  -> wv3/wtu: quarter and | pl: quarter
 ```
 
-**A dispute the audio settles.** Helena Brandt says "fourth quarter" or "fourth year" while Tom Okafor starts to speak. The operator scored a clip that ends before his voice. Whisper large-v3 answered:
+**A dispute the audio settles.** Helena Brandt says "fourth quarter" or "fourth year" while Tom Okafor starts to speak. The operator scored a clip that ends as he starts. Whisper large-v3 answered:
 
 ```
 == fourth-only 239.2-241.0 s
@@ -67,6 +73,8 @@ A caller says "Okay." in the middle of an answer. The voice models cannot tell w
             :   -10.55  and we expect to book it in the fourth year.
 ```
 
+Left to transcribe that clip by themselves, all four models stop at "the fourth", so the score rests partly on what the model expects to come next. The longer clip, with both voices, gives the same order, and there both Whisper models write "quarter" unprompted.
+
 <picture>
   <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="images/dispute-dark.png">
   <source media="(max-width: 700px)" srcset="images/dispute-light.png">
@@ -74,7 +82,7 @@ A caller says "Okay." in the middle of an answer. The voice models cannot tell w
   <img src="images/dispute-wide-light.png" alt="Log-likelihoods for two clips and two Whisper models. Fourth quarter is much closer to zero than fourth year every time." width="1000">
 </picture>
 
-**A dispute the audio cannot settle.** All four passes hear "so the margin guidance is changed", and every score agrees. The sentence before it says that the range "stays where it was". `tlab acoustics` shows why the models are wrong: the level reads 0 for 0.74 seconds, and then the word starts at full level.
+**A dispute the audio cannot settle.** All four passes hear "so the margin guidance is changed", and every score agrees. The first half of the same sentence says that the range "stays where it was". `tlab acoustics` shows why the models are wrong: the level reads 0 for 0.74 seconds, and then the word starts at full level.
 
 <picture>
   <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="images/gate-dark.png">
@@ -115,21 +123,21 @@ Against the clean transcript in the answer key, 851 words:
 
 The passes write fillers and restarts, which the clean transcript leaves out, so part of their errors here are not mishearings. Against the 858 words as spoken they make 14, 17, 22 and 19.
 
-Words under the right speaker: 64.3% in the platform's transcript, 99.0% from the voice models alone, 100.0% in the finished one.
+Words under the right speaker: 64.3% in the platform's transcript, 98.0% in the first run of the voice models, 100.0% in the finished one. That first run learnt the voices from 163 of the call's 368 seconds. Of the 494 words outside those stretches, 98.8% are right.
 
 Fifteen checks on the planted faults:
 
 | Check | Platform | Parakeet v2 | Parakeet v3 | Whisper large-v3 | Whisper turbo | Finished |
 |---|---|---|---|---|---|---|
 | The syllable the noise gate cut: "unchanged" | no | no | no | no | no | yes |
-| Nine names spelled as the company spells them | 0 of 9 | 3 of 9 | 2 of 9 | 8 of 9 | 6 of 9 | 9 of 9 |
+| Nine names spelled as the company spells them, at every mention | 0 of 9 | 3 of 9 | 2 of 9 | 6 of 9 | 4 of 9 | 9 of 9 |
 | A restart dropped: "and we saw growth" | yes | yes | no | no | no | yes |
 | A self-correction kept: "a margin of 15%" | no | no | no | no | no | yes |
 | A filler that sounds like a word: "The third quarter", not "Our" | yes | yes | yes | no | no | yes |
 | Notation: Q1 '27 | no | no | no | no | no | yes |
 | Notation: USD 30 million | yes | yes | no | yes | no | yes |
 | Notation: $32 million | yes | no | no | yes | yes | yes |
-| Two figures: 1.24 billion, a little under 12% | no | yes | yes | no | yes | yes |
+| Two figures: 1.24 billion, a little under 12% | no | yes | yes | yes | yes | yes |
 | A small word that carries the meaning: "do not see a risk" | no | yes | yes | yes | yes | yes |
 | No sentence that nobody said | no | yes | yes | yes | yes | yes |
 | No words after the call has ended | yes | yes | yes | yes | no | yes |

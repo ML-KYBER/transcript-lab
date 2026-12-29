@@ -77,9 +77,10 @@ The step first lets all four models transcribe the clip freely. Then it asks bot
   <img src="films/score.webp" alt="A terminal runs tlab score on one dispute and shows that fourth quarter fits the audio better than fourth year." width="800">
 </picture>
 
-Two things to know before you trust a score:
+Three things to know before you trust a score:
 
 - It can only judge what the recording holds. If a sound is missing, the wording without it wins, right or wrong. Look at the clip with `tlab acoustics` first. Where there is a gap inside a word, the score does not count.
+- It also holds what the model expects to come next. If no free transcription of the clip writes the word in doubt, score a longer clip as well.
 - Where two people talk at once, score the place twice: one clip that ends before the second voice, and one that starts at it.
 
 ## Look closer where it stays unclear

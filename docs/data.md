@@ -113,7 +113,7 @@ A second paragraph of the same turn.
 Thank you, Ingrid.
 ```
 
-A line that starts with `# ` opens a turn and names the speaker. A blank line ends a paragraph. Lines without a blank line between them join into one paragraph. Anything before the first `# ` line is ignored.
+A line that starts with `# ` opens a turn and names the speaker. A blank line ends a paragraph. Lines without a blank line between them join into one paragraph. Text before the first `# ` line stops the command, and so does a `#` without a space after it.
 
 ## The Word file
 

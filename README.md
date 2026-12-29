@@ -9,13 +9,13 @@
   <img src="docs/films/bench-light.webp" alt="Four rows of words, one per pass, move past a playhead above the waveform of the demo call. At a hatched gap in the sound all four passes show the word changed." width="1000">
 </picture>
 
-The demo call at 02:49. A noise gate cut the first syllable of "unchanged", and all four passes hear "changed". No model can bring that syllable back. The tool shows you that it is missing.
+The demo call at 02:49. A noise gate cut the first syllable of "unchanged", and all four passes hear "changed". No model can bring that syllable back. `tlab acoustics` shows the gap once you look there.
 
 ## Why four passes
 
 One recogniser gives you a text without saying where it is wrong. Four give you a list of places to check.
 
-On the [demo call](docs/demo.md) the first pass is wrong in 11 places. In 9 of them another pass differs, so the comparison takes you there. The other two are the kind that no comparison can show: a name that all four spell the same wrong way, and the syllable in the picture above. The [manual](docs/steps.md) has a step for both.
+On the [demo call](docs/demo.md) the first pass is wrong in 11 places. In 8 of them another pass differs, so the comparison takes you there. The other three are the kind that no comparison can show: two names that all four spell the same wrong way, and the syllable in the picture above. Those you find with the company's own material and by reading what the sentence says. The [gotchas](docs/gotchas.md) explain how.
 
 ## How a job goes
 
@@ -54,17 +54,17 @@ The job was done blind, with only the manual and the material a real job would h
 
 The numbers come from [`demo/score.py`](demo/score.py). Two things to keep in mind:
 
-- The platform transcript was written by hand for this demo, with planted errors. Its row says how many were planted, and nothing about any real platform.
+- The platform transcript was written by hand for this demo, with planted errors. Its row shows what was planted, and nothing about any real platform.
 - No word errors on a short, clean, synthetic call is not a promise. Real calls are harder.
 
 <picture>
   <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="docs/images/speakers-dark.png">
   <source media="(max-width: 700px)" srcset="docs/images/speakers-light.png">
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/speakers-wide-dark.png">
-  <img src="docs/images/speakers-wide-light.png" alt="Three speaker timelines of the demo call: the answer key, the voice models with three short errors, and the platform transcript, wrong for long stretches, mainly between minutes 1 and 3." width="1000">
+  <img src="docs/images/speakers-wide-light.png" alt="Three speaker timelines of the demo call: the answer key, the first run of the voice models with four short errors, and the platform transcript, wrong for long stretches, mainly between minutes 1 and 3." width="1000">
 </picture>
 
-[The demo page](docs/demo.md) walks through the job with real output, and there is [a silent film of about a minute](docs/films/walkthrough.mp4). To move through the call yourself, clone the repository and open `lab/index.html` in a browser. Nothing is loaded from elsewhere.
+[The write-up](docs/demo.md) goes through the job with real output, and there is [a silent film of about a minute](docs/films/walkthrough.mp4). To move through the call yourself, clone the repository and open `lab/index.html` in a browser. Nothing is loaded from elsewhere.
 
 ## Try it on the stored job
 
@@ -81,6 +81,7 @@ tlab compare work --platform ../call/platform-transcript.docx
 tlab words work 02:47-02:52
 tlab acoustics work 02:49.4-02:50.4
 tlab verify work final.txt
+cd ../..
 ```
 
 ## Use it on your own recording
@@ -89,10 +90,10 @@ The four passes and the scoring run on an Apple Silicon Mac. You also need ffmpe
 
 ```
 pip install -e ".[mlx]"
-tlab asr call.mp3 work --prompt "names and terms from the call"
+tlab asr call.mp3 ~/transcripts/my-call --prompt "names and terms from the call"
 ```
 
-Then follow [the job, step by step](docs/steps.md).
+The second path is the work folder of the job. Keep it outside the clone, so that nothing from a recording can end up in a commit. Then follow [the job, step by step](docs/steps.md).
 
 ## What it does not do
 
@@ -107,6 +108,7 @@ Then follow [the job, step by step](docs/steps.md).
 - [The job, step by step](docs/steps.md), with the [house style](docs/house-style.md) and the [gotchas](docs/gotchas.md)
 - [How it works](docs/how-it-works.md), the [data formats](docs/data.md) and the [decisions](docs/decisions/README.md) behind them
 - [The demo](docs/demo.md) and [how it is tested](docs/testing.md)
+- [Glossary](docs/glossary.md)
 - [Privacy](docs/privacy.md) and [limits](docs/limits.md)
 
 ## Rights

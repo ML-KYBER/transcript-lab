@@ -13,7 +13,7 @@ The demo call lasts 6.1 minutes. The four passes took 63 seconds of model time o
 
 ## Languages
 
-`--lang` goes to Whisper. Parakeet v2 is English only, so any other language gets three passes. Which languages Parakeet v3 and Whisper handle, and how well, is stated by their makers. The text normaliser is written with English in mind: its spelling map and the way it reads `%` are English, and `tlab docx --title` writes an English heading.
+`--lang` goes to Whisper. Parakeet v2 is English only, so any other language gets three passes. Which languages Parakeet v3 and Whisper handle, and how well, is stated by their makers. The text normaliser is written with English in mind. Its spelling map and the way it reads `%` are English, and it drops "er" and "um" as fillers, which are ordinary words in Danish and German: in those languages the passes can differ over them without `compare` or `verify` saying so. `tlab docx --title` writes an English heading.
 
 ## Speakers
 

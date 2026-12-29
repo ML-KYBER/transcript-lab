@@ -14,7 +14,7 @@ It runs `ruff check .`, then `python tools/hygiene.py`, then `pytest`, and stops
 |---|---|
 | `tests/test_passes.py`, `test_compare.py`, `test_speakers.py`, `test_docx.py`, `test_cli.py` | single functions and commands on small made-up input |
 | `tests/test_golden.py` | the commands on a copy of the stored demo job, and the scoring against `demo/results.json` |
-| `tests/test_docs.py` | links and pictures in every page, every `tlab` command and option in the docs, the result tables in the demo page |
+| `tests/test_docs.py` | links and pictures in every page, every `tlab` command and option in the docs, the result tables in `docs/demo.md` |
 | `tests/test_hygiene.py` | the hygiene script itself |
 | `tests/test_lab_data.py` | the data of the demo page is what `tools/build_lab_data.py` builds |
 

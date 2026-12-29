@@ -96,6 +96,6 @@ It checks words, not speakers, punctuation or paragraphs.
 
 ## The Word file
 
-`tlab docx` (`docx.py`) reads the turns with `passes.read_final`, aligns all your words to every pass and takes each word's time from the first pass that has it. A turn starts with its first matched word and ends with its last. A turn that matches nothing stops the build. A turn where 80% of the words or fewer matched is marked for you to check the time.
+`tlab docx` (`docx.py`) reads the turns with `passes.read_final`, aligns all your words to every pass and takes each word's time from the first pass that has it. A turn starts with its first matched word and ends with its last. A turn where 80% of the words or fewer matched is marked for you to check the time. A turn that no pass wrote down, such as an interjection they all missed, borrows the time of the turn beside it and is marked too. If no turn matches at all, the build stops.
 
 The file is a template with the body replaced: the heading paragraph, then for each turn a bold label with name and time span, then the paragraphs. All other parts of the template are copied as they are.
