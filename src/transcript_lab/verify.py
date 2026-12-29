@@ -1,5 +1,6 @@
 import argparse
 import difflib
+import sys
 
 from .passes import load_all, norm, read_final, ts
 
@@ -14,7 +15,9 @@ def main(argv=None, prog=None):
     a = ap.parse_args(argv)
     P = load_all(a.work)
     fin = [n for t in read_final(a.final) for p in t["paras"] for n in norm(p)]
-    pair = a.pair.split(",") if a.pair else [next(n for n in P if n.startswith("pk")), next(n for n in P if n.startswith("w"))]
+    pair = a.pair.split(",") if a.pair else [next((n for n in P if n.startswith(x)), None) for x in ("pk", "w")]
+    if len(pair) != 2 or any(n not in P for n in pair):
+        sys.exit(f"verify needs one Parakeet and one Whisper pass, and there is only {', '.join(P)}")
     sup = [set() for _ in fin]
     tmap, dels = {}, {n: [] for n in pair}
     for name, h in P.items():

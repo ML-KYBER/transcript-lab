@@ -1,6 +1,7 @@
 import argparse
 import json
 import os
+import sys
 from collections import Counter
 
 from .passes import align, load_all, names, platform_words, ts, window
@@ -56,6 +57,8 @@ def main(argv=None, prog=None):
     a = ap.parse_args(argv)
     P = load_all(a.work)
     ref_name = a.ref or names(a.work)[0]
+    if ref_name not in P:
+        sys.exit(f"there is no pass {ref_name}, only {', '.join(P)}")
     ref = P.pop(ref_name)
     if a.platform:
         P["pl"] = platform_words(a.platform)

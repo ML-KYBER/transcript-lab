@@ -47,6 +47,8 @@ def load(path):
 
 def names(work):
     found = [os.path.basename(p)[5:-5] for p in glob.glob(os.path.join(work, "pass_*.json"))]
+    if not found:
+        sys.exit(f"no pass_*.json in {work}: run tlab asr first, or check the folder")
     return [n for n in ORDER if n in found] + sorted(n for n in found if n not in ORDER)
 
 
@@ -55,7 +57,10 @@ def load_all(work):
 
 
 def read_wav(work):
-    with wave.open(os.path.join(work, "audio16k.wav")) as w:
+    path = os.path.join(work, "audio16k.wav")
+    if not os.path.exists(path):
+        sys.exit(f"no audio16k.wav in {work}: run tlab asr first, or check the folder")
+    with wave.open(path) as w:
         return np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768.0
 
 
@@ -64,8 +69,15 @@ def require_mlx():
         sys.exit("this step runs the models with MLX and needs an Apple Silicon Mac: pip install 'transcript-lab[mlx]'")
 
 
+def document_xml(path):
+    with zipfile.ZipFile(path) as z:
+        if "word/document.xml" not in z.namelist():
+            sys.exit(f"{path} is not a Word file")
+        return z.read("word/document.xml").decode("utf8")
+
+
 def platform_words(docx_path):
-    x = zipfile.ZipFile(docx_path).read("word/document.xml").decode("utf8")
+    x = document_xml(docx_path)
     out = []
     for p in re.findall(r"<w:p[ >].*?</w:p>", x, flags=re.S):
         text = html.unescape("".join(re.findall(r"<w:t[^>]*>([^<]*)</w:t>", p))).strip()
@@ -83,15 +95,21 @@ def align(a, b):
 
 def read_final(path):
     turns = []
-    for line in open(path, encoding="utf8").read().splitlines():
+    for n, line in enumerate(open(path, encoding="utf-8-sig").read().splitlines(), 1):
         if line.startswith("# "):
             turns.append({"sp": line[2:].strip(), "paras": [], "cur": []})
+        elif line.startswith("#"):
+            sys.exit(f"{path}, line {n}: a speaker line needs a space after the #")
         elif not line.strip():
             if turns and turns[-1]["cur"]:
                 turns[-1]["paras"].append(" ".join(turns[-1]["cur"]))
                 turns[-1]["cur"] = []
         elif turns:
             turns[-1]["cur"].append(line.strip())
+        else:
+            sys.exit(f"{path}, line {n}: text before the first speaker line, which looks like: # Name")
+    if not turns:
+        sys.exit(f"{path}: no speaker line, which looks like: # Name")
     for t in turns:
         if t["cur"]:
             t["paras"].append(" ".join(t["cur"]))
@@ -109,5 +127,16 @@ def window(spec):
         for x in v.split(":"):
             t = t * 60 + float(x)
         return t
-    a, b = spec.split("-")
-    return sec(a), sec(b)
+    try:
+        a, b = (sec(v) for v in spec.split("-"))
+    except ValueError:
+        sys.exit(f"'{spec}' is not a time span: write it as mm:ss-mm:ss")
+    if b <= a:
+        sys.exit(f"'{spec}' is not a time span: the end must come after the start")
+    return a, b
+
+
+def inside(span, seconds, who=""):
+    if span[0] >= seconds or span[1] > seconds + 1:
+        sys.exit(f"{who}{ts(span[0])}-{ts(span[1])} is outside the recording, which ends at {ts(seconds)}")
+    return span[0], min(span[1], seconds)

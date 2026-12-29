@@ -1,5 +1,7 @@
 import importlib
+import json
 import sys
+import zipfile
 
 from . import __version__
 
@@ -36,7 +38,10 @@ def main(argv=None):
         print(f"tlab: unknown command '{name}'\n\n{usage()}", file=sys.stderr)
         return 2
     module = importlib.import_module(f"{__package__}.{name}")
-    return module.main(argv[1:], prog=f"tlab {name}")
+    try:
+        return module.main(argv[1:], prog=f"tlab {name}")
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError, zipfile.BadZipFile) as error:
+        sys.exit(f"tlab {name}: {error}")
 
 
 if __name__ == "__main__":
