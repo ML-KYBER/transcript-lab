@@ -20,7 +20,7 @@ MODELS = {
 def to_wav(src, work):
     dst = os.path.join(work, "audio16k.wav")
     if not shutil.which("ffmpeg"):
-        sys.exit("ffmpeg was not found on the PATH")
+        sys.exit("ffmpeg was not found. On a Mac: brew install ffmpeg")
     done = subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", src, "-ac", "1", "-ar", str(SR),
                            "-c:a", "pcm_s16le", dst])
     if done.returncode:

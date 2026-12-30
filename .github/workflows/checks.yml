@@ -21,3 +21,9 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: pip install -e ".[dev]"
       - run: bash tools/check.sh
+  install:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: brew install uv
+      - run: uvx --from . tlab demo

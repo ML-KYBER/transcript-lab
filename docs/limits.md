@@ -2,7 +2,7 @@
 
 ## What it needs
 
-- Python 3.12 or later, and ffmpeg on the PATH.
+- Python 3.12 to 3.15, which uv gets by itself, and ffmpeg for the two model steps.
 - `tlab asr` and `tlab score` run the models with MLX and need an Apple Silicon Mac.
 - Every other command runs without MLX, on a work folder that already holds the passes.
 - Just under 10 GB of disk space for the four models, and a connection to download them on first use.

@@ -66,7 +66,8 @@ def read_wav(work):
 
 def require_mlx():
     if any(importlib.util.find_spec(m) is None for m in ("mlx_whisper", "parakeet_mlx")):
-        sys.exit("this step runs the models with MLX and needs an Apple Silicon Mac: pip install 'transcript-lab[mlx]'")
+        sys.exit("this step runs the models with MLX and needs an Apple Silicon Mac. To install them:\n"
+                 "uv tool install 'transcript-lab[mlx] @ git+https://github.com/ML-KYBER/transcript-lab'")
 
 
 def document_xml(path):

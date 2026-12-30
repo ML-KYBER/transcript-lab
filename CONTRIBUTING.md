@@ -2,7 +2,7 @@
 
 ## Set up
 
-You need Python 3.12 or later, ffmpeg and [uv](https://docs.astral.sh/uv/).
+You need Python 3.12 to 3.15, ffmpeg and [uv](https://docs.astral.sh/uv/).
 
 ```
 uv venv

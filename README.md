@@ -11,6 +11,43 @@
 
 The demo call at 02:49. A noise gate cut the first syllable of "unchanged", and all four passes hear "changed". No model can bring that syllable back. `tlab acoustics` shows the gap once you look there.
 
+## Try it
+
+On a Mac with [Homebrew](https://brew.sh), paste these two lines into Terminal:
+
+```
+brew install uv
+uvx --from git+https://github.com/ML-KYBER/transcript-lab tlab demo
+```
+
+This walks through a finished job: where four transcriptions of one call disagree, what the sound shows at one of those places, and how the final text is checked. It needs no speech models and leaves nothing in your folder. [uv](https://docs.astral.sh/uv/) gets the right Python by itself. Without Homebrew, or on Windows and Linux, [install uv](https://docs.astral.sh/uv/getting-started/installation/) first and run only the second line.
+
+## Use it on your own recording
+
+You need an Apple Silicon Mac and just under 10 GB of space for the speech models, which are downloaded the first time.
+
+```
+brew install uv ffmpeg
+uv tool install "transcript-lab[mlx] @ git+https://github.com/ML-KYBER/transcript-lab"
+uv tool update-shell
+```
+
+Open a new Terminal window, so that it knows the new command, and give it a recording:
+
+```
+tlab asr call.mp3
+```
+
+If you know the names in the call, add them: `tlab asr call.mp3 --prompt "names and terms from the call"`.
+
+This makes a folder `call-transcript` next to the recording. `draft.txt` in it is the first of the four transcriptions as plain text, unchecked. Then see where the others heard something else:
+
+```
+tlab compare call-transcript
+```
+
+Correct the draft, put in who speaks and save it as `final.txt`. [The job, step by step](docs/steps.md) shows the rest, up to the Word file.
+
 ## Why four passes
 
 One recogniser gives you a text without saying where it is wrong. Four give you a list of places to check.
@@ -28,7 +65,7 @@ On the [demo call](docs/demo.md) the first pass is wrong in 11 places. In 8 of t
 
 | Command | What it does |
 |---|---|
-| `tlab asr` | transcribes the recording four times: Parakeet v2 and v3, Whisper large-v3 and turbo |
+| `tlab asr` | transcribes the recording four times, with Parakeet v2 and v3 and Whisper large-v3 and turbo, and leaves a draft |
 | `tlab text` | prints a transcript you already have, such as the webcast platform's |
 | `tlab speakers` | labels every word by voice, from stretches you mark as certain |
 | `tlab compare` | lists the places where the passes disagree |
@@ -66,34 +103,16 @@ The numbers come from [`demo/score.py`](demo/score.py). Two things to keep in mi
 
 [The write-up](docs/demo.md) goes through the job with real output, and there is [a silent film of about a minute](docs/films/walkthrough.mp4). To move through the call yourself, clone the repository and open `lab/index.html` in a browser. Nothing is loaded from elsewhere.
 
-## Try it on the stored job
-
-You need Python 3.12 or later. No models and no Apple Silicon.
+To run the commands yourself on the stored job:
 
 ```
 git clone https://github.com/ML-KYBER/transcript-lab
-cd transcript-lab
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -e .
-cd demo/job
-tlab compare work --platform ../call/platform-transcript.docx
-tlab words work 02:47-02:52
-tlab acoustics work 02:49.4-02:50.4
-tlab verify work final.txt
-cd ../..
+cd transcript-lab/demo/job
+uv run tlab compare work --platform ../call/platform-transcript.docx
+uv run tlab words work 02:47-02:52
+uv run tlab acoustics work 02:49.4-02:50.4
+uv run tlab verify work final.txt
 ```
-
-## Use it on your own recording
-
-The four passes and the scoring run on an Apple Silicon Mac. You also need ffmpeg (`brew install ffmpeg`) and just under 10 GB for the models, which are downloaded on first use.
-
-```
-pip install -e ".[mlx]"
-tlab asr call.mp3 ~/transcripts/my-call --prompt "names and terms from the call"
-```
-
-The second path is the work folder of the job. Keep it outside the clone, so that nothing from a recording can end up in a commit. Then follow [the job, step by step](docs/steps.md).
 
 ## What it does not do
 
