@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.0, 2026-12-30
+
+- **Take it off again when you are done.** `tlab uninstall` removes the speech models, the tool with its libraries and the item in Finder's menu. It asks first, and your transcripts stay. If you say so, uv and ffmpeg go too.
+- The README said that `tlab demo` leaves nothing behind. That was wrong: uv keeps what it downloaded for it, 0.7 GB, until you run `uv cache clean`.
+
 ## 1.3.0, 2026-12-30
 
 A job is now two commands: `tlab asr` and `tlab edit`.

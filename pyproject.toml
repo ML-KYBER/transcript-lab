@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "transcript-lab"
-version = "1.3.0"
+version = "1.4.0"
 description = "Transcripts that have to be right: four speech models on your own Mac write a call down, and you or your AI settle the places where they differ."
 readme = "README.md"
 requires-python = ">=3.12,<3.16"

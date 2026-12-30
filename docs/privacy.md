@@ -22,7 +22,7 @@ To know who speaks through a whole call, the tool compares voices. For that it m
 
 ## Model downloads
 
-The models are downloaded from Hugging Face on first use and cached on your machine. That is done by the model libraries, not by this code. They contact the hub again on later runs, to check the cached files.
+The models are downloaded from Hugging Face on first use and cached on your machine. That is done by the model libraries, not by this code. They contact the hub again on later runs, to check the cached files. `tlab uninstall` removes the models.
 
 All models except Parakeet and Whisper are fetched at one fixed version each, the one that was measured. For Qwen that is a safeguard as well: the library that runs it would also run Python code from the model's folder. The fixed version holds none, and a later one is never fetched.
 

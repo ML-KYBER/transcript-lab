@@ -43,6 +43,7 @@ CC BY 4.0 asks for attribution when you share the material it covers. The Parake
 | mlx-audio | running Cohere Transcribe, Edda, Qwen3-ASR and the models for the speakers | MIT | https://pypi.org/pypi/mlx-audio/json |
 | parakeet-mlx | running Parakeet | Apache-2.0 | https://pypi.org/pypi/parakeet-mlx/json |
 | mlx-whisper | running Whisper | MIT | https://pypi.org/pypi/mlx-whisper/json |
+| huggingface_hub | downloading the models and removing them | Apache-2.0 | https://pypi.org/pypi/huggingface-hub/json |
 | transformers | Qwen's tokenizer, and the text normaliser of the benchmark | Apache-2.0 | https://pypi.org/pypi/transformers/json |
 | mlx | arrays on Apple Silicon | MIT | https://pypi.org/pypi/mlx/json |
 | pypdf | reading the names in a PDF | BSD-3-Clause | https://pypi.org/pypi/pypdf/json |

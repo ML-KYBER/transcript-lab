@@ -6,7 +6,7 @@ One command runs every check, from the repository:
 bash tools/check.sh
 ```
 
-It runs `ruff check .`, then `python tools/hygiene.py`, then `pytest`, and stops at the first failure. It uses the Python on your PATH, so activate the environment first. It needs git, but no models, no ffmpeg and no network. The same command runs on every push and pull request (`.github/workflows/checks.yml`). There a clean Mac also installs the tool the way the README does, runs `tlab demo --terminal` and loads the model libraries, without downloading a model.
+It runs `ruff check .`, then `python tools/hygiene.py`, then `pytest`, and stops at the first failure. It uses the Python on your PATH, so activate the environment first. It needs git, but no models, no ffmpeg and no network. The same command runs on every push and pull request (`.github/workflows/checks.yml`). There a clean Mac also installs the tool the way the README does, runs `tlab demo --terminal`, loads the model libraries without downloading a model, and takes everything off again with `tlab uninstall`, uv and ffmpeg included.
 
 ## What the tests cover
 
@@ -15,6 +15,7 @@ It runs `ruff check .`, then `python tools/hygiene.py`, then `pytest`, and stops
 | `tests/test_passes.py`, `test_places.py`, `test_asr.py`, `test_speakers.py`, `test_voices.py`, `test_worksheet.py`, `test_material.py`, `test_compare.py`, `test_platform.py`, `test_docx.py`, `test_srt.py`, `test_page.py`, `test_cli.py` | single functions and commands on small made-up input |
 | `tests/test_edit.py` | the server of `tlab edit`: that it gives nothing to a request without its key, from another host name or from another website, and what it saves and makes |
 | `tests/test_finder.py` | the menu item: that macOS can read it, that it goes in and out without a trace, and that it leaves somebody else's alone |
+| `tests/test_uninstall.py` | that nothing goes without a yes, and that models, tools and menu items of others stay |
 | `tests/test_golden.py` | the commands on a copy of the stored demo job, and the scoring against `demo/results.json` |
 | `tests/test_docs.py` | links and pictures in every page, every `tlab` command and option in the docs, the result tables in the README, `docs/demo.md` and `docs/choosing-the-models.md`, and most numbers in the text around them |
 | `tests/test_hygiene.py` | the hygiene script itself |

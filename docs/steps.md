@@ -122,6 +122,18 @@ tlab page WORK --title "Lumavik Q3 2026"
 
 Send a short note with the file: what was fixed from the company's material, where a speaker misspoke and the slip was kept, and every place where the audio could not decide.
 
+## When you are done
+
+```
+tlab uninstall
+```
+
+You do not have to keep the tool between two calls. This takes it off your Mac again: the speech models, the tool with its libraries, and Transcribe in the menu of Finder. It shows what goes and asks first. Your recordings, work folders and transcripts stay.
+
+It also asks about uv and ffmpeg, which you installed for it. Say no if you use them for anything else. If you say yes, everything uv has downloaded goes with it. What is left then does no harm: a few empty folders, some small log files of the downloads in `~/.cache/huggingface`, and one line that uv added to `~/.zshenv`.
+
+For the next call, install it again the way [the README](../README.md#use-it-on-your-own-recording) says. The models are then downloaded again, and so they are for any other program that uses the same ones.
+
 # To look closer
 
 You need none of this for an ordinary call. It helps where a place stays unclear, and an AI that can run commands will want it.

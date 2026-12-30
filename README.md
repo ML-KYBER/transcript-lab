@@ -20,7 +20,7 @@ brew install uv
 uvx --from git+https://github.com/ML-KYBER/transcript-lab tlab demo
 ```
 
-It needs no speech models and leaves nothing behind. [uv](https://docs.astral.sh/uv/) gets the right Python by itself. Without Homebrew, or on Windows and Linux, [install uv](https://docs.astral.sh/uv/getting-started/installation/) first and run only the second line.
+It needs no speech models. [uv](https://docs.astral.sh/uv/) gets the right Python by itself, and `uv cache clean` throws away the 0.7 GB it downloaded. Without Homebrew, or on Windows and Linux, [install uv](https://docs.astral.sh/uv/getting-started/installation/) first and run only the second line.
 
 ## Use it on your own recording
 
@@ -40,6 +40,8 @@ tlab edit call-transcript
 ```
 
 The first line transcribes the call and finds the speakers. An hour of audio takes about eleven minutes on an Apple M4 Pro. The second opens a page in your browser. It takes you from one doubtful place to the next, plays it and shows what each model heard, and you click what was said. The page also names the speakers and makes the files.
+
+You do not have to keep it. `tlab uninstall` takes it all off your Mac again, the 11 GB of speech models included, and your transcripts stay. For the next recording you paste the same lines again, and it downloads the models once more.
 
 | Good to know | |
 |---|---|
@@ -81,6 +83,7 @@ No comparison finds everything. At 02:49 of the demo call a noise gate cut the f
 | `tlab verify` | checks the final text against the models |
 | `tlab docx`, `tlab srt`, `tlab page` | make the Word file, the subtitles, and a web page with the text and the sound |
 | `tlab finder` | puts Transcribe in the right-click menu of Finder |
+| `tlab uninstall` | takes it all off your Mac again, the speech models included |
 | `tlab compare`, `tlab words`, `tlab acoustics`, `tlab score`, `tlab speakers`, `tlab text` | look closer where a place stays unclear, or check a webcast platform's transcript |
 
 ## How good is it

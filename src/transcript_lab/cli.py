@@ -12,6 +12,7 @@ JOB = {
     "srt": "make subtitles",
     "page": "make a web page with the text and the sound",
     "finder": "put Transcribe in the right-click menu of Finder",
+    "uninstall": "take it all off this computer again, the speech models included",
 }
 CLOSER = {
     "demo": "try the page on a demo call, no models needed",

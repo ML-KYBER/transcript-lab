@@ -99,6 +99,10 @@ The server listens on 127.0.0.1 only, so no other computer can reach it. Its add
 
 Every change is saved at once: the text in `final.txt`, and what you have settled in `edit.json`. If `final.txt` was changed by someone else in the meantime, that version is kept as `final-before.txt`, and the marks are found again in the new text (`moved`).
 
+## Taking it off again
+
+`tlab uninstall` (`uninstall.py`) asks the library that downloaded the models which of them are in its store, and removes only the ones named in `models.py`. The item in Finder's menu goes if it is ours. A program cannot well delete itself while it runs, so `tlab` ends by turning into a short shell command that lets uv and Homebrew remove the rest. If another tool was installed with uv, uv stays, and Homebrew does not remove what another of its programs needs.
+
 ## Looking closer
 
 `tlab words` prints each pass in a time window. `tlab acoustics` (`acoustics.py`) prints level, pitch and the leading voice every 20 ms. A level of 0 is digital silence: there is nothing there to recognise.

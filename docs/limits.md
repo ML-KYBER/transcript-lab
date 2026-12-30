@@ -5,7 +5,7 @@
 - Python 3.12 to 3.15, which uv gets by itself, and ffmpeg.
 - `tlab asr`, `tlab score` and `tlab speakers` without marked stretches run models with MLX, and need an Apple Silicon Mac.
 - Every other command runs without MLX, on a work folder that already holds the passes.
-- Just under 11 GB of disk space for the four models and the speakers, or about 3 GB with `--quick`. Danish needs one more model of 3 GB in the place of another. The models are downloaded on first use.
+- Just under 11 GB of disk space for the four models and the speakers, or about 3 GB with `--quick`. Danish needs one more model of 3 GB in the place of another. The models are downloaded on first use, and `tlab uninstall` removes them.
 - About 7 GB of free memory, or 5 GB with `--quick`.
 
 ## Speed
