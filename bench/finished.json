@@ -1,0 +1,14 @@
+{
+ "minutes": 14.6,
+ "words": 1721,
+ "errors": {
+  "co2": 77,
+  "pk3": 146,
+  "wv3": 210,
+  "qw3": 64,
+  "finished": 38
+ },
+ "put_right": 49,
+ "made": 10,
+ "left_where_no_model_is_right": 19
+}

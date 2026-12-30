@@ -1,24 +1,23 @@
-import contextlib
-import io
+import difflib
 import itertools
 import json
 import runpy
-import shutil
-import tempfile
-from collections import Counter
+from collections import Counter, defaultdict
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import numpy as np
-from run import CANDIDATES, NAMED
-from text import calls, heard, proper_names, said, text_of, tokens
+from disputes import places
+from run import CANDIDATES, CROWDED, DANISH, FOUR, LONG, NAMED
+from text import calls, corrected, danish, heard, language, proper_names, said, strangers, text_of, tokens
 
-from transcript_lab import compare
-from transcript_lab.passes import ORDER, align, norm
+from transcript_lab.passes import SR, align, norm, read_wav
 
 HERE = Path(__file__).resolve().parent
+NEAR = 2
 edits = runpy.run_path(str(HERE.parent / "demo" / "score.py"))["edits"]
 SETS = {
-    "the four passes": tuple(ORDER),
+    "the four passes": FOUR,
     "version 1.1": ("pk2", "pk3", "wv3", "wtu"),
     "Parakeet Ultra for v3": ("co2", "pku", "wv3", "qw3"),
     "Parakeet v2 for v3": ("co2", "pk2", "wv3", "qw3"),
@@ -62,13 +61,73 @@ def names_right(name, table):
     return sum(w == x for w, x in pairs)
 
 
-def places(group, folder):
-    with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()):
-        for name in group:
-            shutil.copy(folder / f"pass_{name}.json", tmp)
-        compare.main([tmp, "--ref", group[0]])
-        regions = json.loads(Path(tmp, "regions.json").read_text(encoding="utf8"))["regions"]
-    return Counter(all=len(regions), listed=sum(len(r["differ"]) > 1 for r in regions))
+def four_of(folder):
+    return DANISH if language(folder) == "da" else FOUR
+
+
+def strangers_written(folder):
+    given, told = set(tokens(" ".join(strangers(folder)))), set(tokens(text_of(said(folder))))
+    return sum(w in given - told for w in tokens(text_of(heard(folder, CROWDED))))
+
+
+def counted(folder, group=None):
+    found = places(folder, group or four_of(folder))
+    return Counter(all=len(found), two=sum(len(p["differ"]) > 1 for p in found), listed=sum(p["listed"] for p in found))
+
+
+def written(folder, words):
+    return tokens(text_of(words), language(folder))
+
+
+def word_errors(folder, name):
+    ref = written(folder, said(folder))
+    call = {"said": [""] + [x for w in ref for x in (w, "")], name: cells(ref, written(folder, heard(folder, name)))}
+    return errors((name,), call)["draft"]
+
+
+def agreed(folder):
+    want = written(folder, said(folder))
+    passes = [cells(want, written(folder, heard(folder, n)))[1::2] for n in four_of(folder)]
+    same = [(right, got[0]) for right, *got in zip(want, *passes, strict=True) if len(set(got)) == 1]
+    return Counter(words=len(same), wrong=sum(a != b for a, b in same))
+
+
+def positions(ref, hyp):
+    out, at = [0], 0
+    for i, j in edits(ref, hyp):
+        if i is not None:
+            out += [at, at] if j is None else [j, j + 1]
+        at = at if j is None else j + 1
+    return out
+
+
+def word_numbers(folder, words, found):
+    alone, out, last = [(t, k) for k, w in enumerate(words) for t in written(folder, [w])], [], 0
+    for _, i1, i2, j1, j2 in difflib.SequenceMatcher(a=found, b=[t for t, _ in alone], autojunk=False).get_opcodes():
+        for d in range(i2 - i1):
+            last = alone[min(j1 + d, j2 - 1)][1] if j2 > j1 else last
+            out.append(last)
+    return [*out, len(words)]
+
+
+def shown(folder):
+    four, want, out = four_of(folder), written(folder, said(folder)), Counter()
+    words, found = heard(folder, four[0]), places(folder, four)
+    mine = written(folder, words)
+    draft, *others = (cells(want, written(folder, heard(folder, n))) for n in four)
+    numbers, lines = word_numbers(folder, words, mine), [""] + [x for w in want for x in (w, "")]
+    for k, (right, at) in enumerate(zip(lines, positions(want, mine), strict=True)):
+        n = wrong(draft[k], right)
+        if n and any(o[k] == right for o in others):
+            near = [p for p in found if p["i0"] - NEAR <= numbers[at] < max(p["i1"], p["i0"] + 1) + NEAR]
+            out.update(another_pass_is_right=n, every_place=n * bool(near), listed=n * any(p["listed"] for p in near),
+                       two_or_more=n * any(len(p["differ"]) > 1 for p in near))
+    return out
+
+
+def the_list(folders, minutes, each):
+    errors, found = (sum(each(f, folders), Counter()) for f in (shown, counted))
+    return {"errors": dict(errors), "places_an_hour": {k: round(60 * n / minutes) for k, n in found.items()}}
 
 
 def clock(folder, name):
@@ -88,12 +147,19 @@ def settled(items):
     for j in items:
         ranked = {n: j["scores"][n][:2] for n in ("wv3", "wtu", "qw3")}
         most = sorted(zip(j["heard_by"], j["candidates"], strict=True), key=lambda x: -len(x[0]))
-        rows.append({"lead": {n: a[0] - b[0] for n, (a, b) in ranked.items()}, "right": j["right"],
+        rest = list(zip(j["heard_by"][1:], j["candidates"][1:], strict=True))
+        rows.append({"lead": {n: a[0] - b[0] for n, (a, b) in ranked.items()}, "right": j["right"], "draft": j["candidates"][0],
                      **{n: a[1] for n, (a, _) in ranked.items()},
-                     "most": most[0][1] if len(most[0][0]) > len(most[1][0]) else None, "votes": len(most[0][0])})
+                     "most": most[0][1] if len(most[0][0]) > len(most[1][0]) else None, "votes": len(most[0][0]),
+                     "others": next((c for by, c in rest if len(by) > 1), None),
+                     "alone": rest[0][0][0] if len(rest) == 1 and len(rest[0][0]) == 1 else None, "theirs": rest[0][1]})
 
     def of(choice, test=lambda r: True):
         return share(r[choice] == r["right"] for r in rows if test(r))
+
+    def against(choice, test=lambda r: True):
+        left = [r for r in rows if r[choice] not in (None, r["draft"]) and test(r)]
+        return share(r[choice] == r["right"] for r in left) | {"draft_right": sum(r["draft"] == r["right"] for r in left)}
 
     def same(r, *names):
         return len({r[n] for n in names}) == 1
@@ -105,6 +171,8 @@ def settled(items):
         "one_score": {n: {"all": of(n), "leads by less than 3": of(n, lambda r, n=n: r["lead"][n] < 3),
                           "leads by 3 to 6": of(n, lambda r, n=n: 3 <= r["lead"][n] < 6),
                           "leads by 6 or more": of(n, lambda r, n=n: r["lead"][n] >= 6)} for n in ("wv3", "wtu", "qw3")},
+        "keep_the_draft": of("draft"),
+        "both_scores_for_the_draft": of("draft", lambda r: same(r, "wv3", "qw3", "draft")),
         "both_whispers_agree": of("wv3", lambda r: same(r, "wv3", "wtu")),
         "both_scores_agree": of("qw3", lambda r: same(r, "wv3", "qw3")),
         "both_scores_agree_by_3": of("qw3", lambda r: same(r, "wv3", "qw3") and clear(r)),
@@ -112,23 +180,47 @@ def settled(items):
         "most_passes_and_both_scores": of("qw3", lambda r: same(r, "wv3", "qw3", "most")),
         "most_passes_and_both_scores_by_3": of("qw3", lambda r: same(r, "wv3", "qw3", "most") and clear(r)),
         "both_scores_against_three_passes": of("qw3", lambda r: same(r, "wv3", "qw3") and r["votes"] == 3 and not same(r, "qw3", "most")),
+        "scores_differ_draft": of("draft", lambda r: not same(r, "wv3", "qw3")),
         "scores_differ_qwen": of("qw3", lambda r: not same(r, "wv3", "qw3")),
         "scores_differ_whisper": of("wv3", lambda r: not same(r, "wv3", "qw3")),
+        "against_the_draft": {
+            "two_other_passes": against("others"), "three_other_passes": against("others", lambda r: r["votes"] == 3),
+            "score_whisper": against("wv3"), "score_qwen": against("qw3"), "both_scores": against("qw3", lambda r: same(r, "wv3", "qw3")),
+            "two_other_passes_and_both_scores": against("others", lambda r: same(r, "wv3", "qw3", "others")),
+            **{f"only_{n}": against("theirs", lambda r, n=n: r["alone"] == n) for n in ("pk3", "wv3", "qw3")}},
     }
 
 
+def recordings(folders, names, each):
+    jobs, minutes = [(f, n) for f in folders for n in names], sum(len(read_wav(f)) for f in folders) / SR / 60
+    errors = Counter()
+    for (_, n), k in zip(jobs, each(word_errors, *zip(*jobs, strict=True)), strict=True):
+        errors[n] += k
+    return {"recordings": len(folders), "minutes": round(minutes, 1), "words": sum(len(written(f, said(f))) for f in folders),
+            "errors": dict(errors), "all_four_agree": dict(sum(each(agreed, folders), Counter())), "list": the_list(folders, minutes, each)}
+
+
 def main():
+    with ProcessPoolExecutor(6) as pool:
+        out = measure(pool.map)
+    (HERE / "results.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf8")
+    print(json.dumps(out, indent=1))
+
+
+def measure(each):
     folders = calls()
     table = {}
     for folder in folders:
         ref = tokens(text_of(said(folder)))
         table[folder.name] = {"words": len(ref), "said": [""] + [x for w in ref for x in (w, "")],
                               "names": set(tokens(" ".join(proper_names(folder)))),
-                              **{n: cells(ref, tokens(text_of(heard(folder, n)))) for n in (*CANDIDATES, NAMED)}}
+                              **{n: cells(ref, tokens(text_of(heard(folder, n)))) for n in (*CANDIDATES, NAMED, CROWDED)}}
     words = sum(c["words"] for c in table.values())
     listed = json.loads((HERE / "calls.json").read_text(encoding="utf8"))
     minutes = sum(c["to"] - c["from"] for c in listed if c["call"] in table) / 60
-    out = {"calls": len(folders), "minutes": round(minutes, 1), "words": words, "models": {}, "times": {}, "sets": {},
+    out = {"calls": len(folders), "minutes": round(minutes, 1), "words": words,
+           "corrected": recordings(corrected(), (*FOUR, LONG), each), "danish": recordings(danish(), DANISH, each),
+           "models": {}, "times": {}, "sets": {}, "list": the_list(folders, minutes, each),
            "in_common": {f"{a}+{b}": in_common(a, b, table) for a, b in itertools.combinations(CANDIDATES, 2)}}
     for n, repo in CANDIDATES.items():
         per = {k: errors((n,), c)["draft"] for k, c in table.items()}
@@ -138,25 +230,28 @@ def main():
         out["times"][n] = {"median": round(float(np.median(off)), 3), "within_0.3": round(float(np.mean(off <= 0.3)), 3)}
     best = sorted(CANDIDATES, key=lambda n: out["models"][n]["errors"])
     named = {g: label for label, g in SETS.items()}
-    per_call = {}
-    for group in [*SETS.values(), *(g for g in itertools.combinations(best, 4) if not any(set(g) == set(s) for s in SETS.values()))]:
+    groups = [*SETS.values(), *(g for g in itertools.combinations(best, 4) if not any(set(g) == set(s) for s in SETS.values()))]
+    jobs, found, per_call = [(f, g) for g in groups for f in folders], defaultdict(Counter), {}
+    for (_, group), n in zip(jobs, each(counted, *zip(*jobs, strict=True)), strict=True):
+        found[group] += n
+    for group in groups:
         per_call[group] = {k: errors(group, c) for k, c in table.items()}
-        row, found = sum(per_call[group].values(), Counter()), sum((places(group, f) for f in folders), Counter())
+        row = sum(per_call[group].values(), Counter())
         out["sets"]["+".join(group)] = {"label": named.get(group, ""), **{k: row[k] for k in ("draft", "shared", "unlisted")},
-                                        **{f"{k}_a_minute": round(found[k] / minutes, 1) for k in ("listed", "all")}}
+                                        **{f"{k}_a_minute": round(found[group][k] / minutes, 1) for k in ("two", "all")}}
     ours = per_call[SETS["the four passes"]]
     for label, group in SETS.items():
         diff = {k: [per_call[group][c][k] - ours[c][k] for c in table] for k in ("draft", "shared", "unlisted")}
         out["sets"]["+".join(group)]["calls_where_ours_is"] = {k: {"better": sum(d > 0 for d in v), "worse": sum(d < 0 for d in v)}
                                                                 for k, v in diff.items()} if label != "the four passes" else {}
     out["names"] = {"places": sum(w in c["names"] for c in table.values() for w in c["said"][1::2]),
-                    "right": {n: names_right(n, table) for n in (*CANDIDATES, NAMED)},
-                    "errors_in_all_words_with_the_names_given": sum(errors((NAMED,), c)["draft"] for c in table.values())}
+                    "right": {n: names_right(n, table) for n in (*CANDIDATES, NAMED, CROWDED)},
+                    "errors_in_all_words": {n: sum(errors((n,), c)["draft"] for c in table.values()) for n in ("qw3", NAMED, CROWDED)},
+                    "strangers": sum(len(strangers(f)) for f in folders), "strangers_written": sum(map(strangers_written, folders))}
     items = [j for f in folders if (f / "disputes.json").exists() for j in json.loads((f / "disputes.json").read_text(encoding="utf8"))]
     if items:
         out["disputes"] = settled(items)
-    (HERE / "results.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf8")
-    print(json.dumps(out, indent=1))
+    return out
 
 
 if __name__ == "__main__":

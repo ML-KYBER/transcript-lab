@@ -1,12 +1,14 @@
 import json
+import shutil
+import tempfile
 import time
 
 import numpy as np
-from run import CANDIDATES
+from run import CANDIDATES, FOUR
 from text import bare, calls, heard, said, text_of, tokens
 
-from transcript_lab.compare import bound, disputed
-from transcript_lab.passes import ORDER, SR, align, norm, read_wav, require_mlx
+from transcript_lab.passes import SR, read_wav, require_mlx
+from transcript_lab.places import find_places
 from transcript_lab.score import qwen_pass, whisper_pass
 
 BEFORE, AFTER, LONGEST = 7, 5, 8
@@ -16,31 +18,30 @@ def fits(want, part):
     return any(want[i:i + len(part)] == part for i in range(len(want) - len(part) + 1))
 
 
+def places(folder, group=FOUR):
+    with tempfile.TemporaryDirectory() as tmp:
+        for name in group:
+            shutil.copy(folder / f"pass_{name}.json", tmp)
+        return find_places(tmp, group[0])[2]
+
+
 def disputes(folder):
-    raw = {n: heard(folder, n) for n in ORDER}
-    lined = {n: [{"n": t, "k": k} for k, w in enumerate(raw[n]) for t in norm(w["w"])] for n in ORDER}
-    first, *others = ORDER
-    ref, words, want = lined[first], raw[first], tokens(text_of(said(folder)))
-    ops = {n: align(ref, lined[n]) for n in others}
-    out = []
-    for s, e in disputed(ops, others, len(ref)):
-        if s == len(ref):
-            continue
-        a, b = ref[max(0, s - BEFORE)]["k"], ref[min(len(ref), e + AFTER) - 1]["k"] + 1
-        x = ref[s]["k"]
-        y = ref[e - 1]["k"] + 1 if e > s else x
-        before, after, wordings, heard_by = text_of(words[a:x]), text_of(words[y:b]), {}, {}
-        for n in ORDER:
-            lo, hi = (s, e) if n == first else (bound(ops[n], s, "s"), bound(ops[n], e, "e"))
-            text = " ".join(bare(raw[n][k]["w"]) for k in sorted({t["k"] for t in lined[n][lo:hi]}))
-            wordings.setdefault(" ".join(tokens(text)), f"{before} {text} {after}".replace("  ", " ").strip())
-            heard_by.setdefault(" ".join(tokens(text)), []).append(n)
+    words, want, out = heard(folder, FOUR[0]), tokens(text_of(said(folder))), []
+    for p in places(folder):
+        a, b = max(0, p["i0"] - BEFORE), min(len(words), p["i1"] + AFTER)
+        before, after = text_of(words[a:p["i0"]]), text_of(words[p["i1"]:b])
+        wordings, heard_by = {}, {}
+        for n in (FOUR[0], *p["said"]):
+            text = p["draft"] if n == FOUR[0] else p["said"][n]
+            key = " ".join(tokens(text))
+            wordings.setdefault(key, " ".join([before, *map(bare, text.split()), after]).strip())
+            heard_by.setdefault(key, []).append(n)
         right = [k for k in wordings if fits(want, tokens(before)[-3:] + k.split() + tokens(after)[:3])]
         start, end = max(0, words[a]["s"] - 0.1), words[b - 1]["e"] + 0.15
         if len(wordings) > 1 and len(right) == 1 and max(len(k.split()) for k in wordings) <= LONGEST and end - start < 30:
-            out.append({"id": f"{folder.name}-{s}", "start": round(start, 2), "end": round(end, 2),
+            out.append({"id": f"{folder.name}-{p['i0']}-{p['i1']}", "start": round(start, 2), "end": round(end, 2),
                         "prompt": text_of(words[max(0, a - 25):a]), "candidates": list(wordings.values()),
-                        "heard_by": list(heard_by.values()), "right": wordings[right[0]], "scores": {}})
+                        "heard_by": list(heard_by.values()), "right": wordings[right[0]], "listed": p["listed"], "scores": {}})
     return out
 
 
