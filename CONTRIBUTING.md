@@ -16,7 +16,7 @@ On an Apple Silicon Mac, add the model libraries:
 uv pip install -e ".[mlx]"
 ```
 
-Most work needs no models: the stored work folder in `demo/job/work/` is enough for every command except `asr` and `score`.
+Most work needs no models: the stored work folder in `demo/job/work/` is enough for every command except `asr`, `score` and `speakers` without marked stretches.
 
 ## Run the checks
 

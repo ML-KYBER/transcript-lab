@@ -15,16 +15,23 @@ This repository contains its own code and the demo material. It does not contain
 | Whisper code, `openai/whisper` | MIT | https://api.github.com/repos/openai/whisper/license |
 | `mlx-community/Qwen3-ASR-1.7B-8bit` | Apache-2.0 | https://huggingface.co/api/models/mlx-community/Qwen3-ASR-1.7B-8bit |
 | its original, `Qwen/Qwen3-ASR-1.7B` | Apache-2.0 | https://huggingface.co/api/models/Qwen/Qwen3-ASR-1.7B |
+| `danish-foundation-models/edda-v0.2-large`, for Danish | Apache-2.0 | https://huggingface.co/api/models/danish-foundation-models/edda-v0.2-large |
+| `mlx-community/Nemotron-3-Diarization`, for the speakers | OpenMDW-1.1 | https://huggingface.co/api/models/mlx-community/Nemotron-3-Diarization |
+| its original, `nvidia/Nemotron-3-Diarization` | OpenMDW-1.1 | https://huggingface.co/api/models/nvidia/Nemotron-3-Diarization |
+| `aufklarer/SpeechBrain-ECAPA-VoxCeleb-20M-MLX`, for the speakers | Apache-2.0 | https://huggingface.co/api/models/aufklarer/SpeechBrain-ECAPA-VoxCeleb-20M-MLX |
+| its original, `speechbrain/spkrec-ecapa-voxceleb` | Apache-2.0 | https://huggingface.co/api/models/speechbrain/spkrec-ecapa-voxceleb |
 
 CC BY 4.0 asks for attribution when you share the material it covers. The Parakeet models are by NVIDIA.
 
 ## Used only by the benchmark
 
-[`bench/`](bench/README.md) compares the four models with three others and downloads stretches of real earnings calls. None of it is in this repository, and you need none of it to use the tool.
+[`bench/`](bench/README.md) compares the models with three others and downloads real earnings calls and Danish sentences read aloud. None of it is in this repository, and you need none of it to use the tool.
 
 | Part | Licence | Checked at |
 |---|---|---|
 | Earnings-22, recordings and transcripts of earnings calls, by Rev | CC BY-SA 4.0 | https://raw.githubusercontent.com/revdotcom/speech-datasets/main/earnings22/README.md |
+| Earnings-22 cleaned, six of those calls with their text corrected by hand, by Artificial Analysis | Apache-2.0 on its page. The calls and the text it corrects are Rev's | https://huggingface.co/api/datasets/ArtificialAnalysis/Earnings22-Cleaned-AA |
+| FLEURS, sentences read aloud, by Google | CC BY 4.0 | https://huggingface.co/api/datasets/google/fleurs |
 | `mlx-community/parakeet-tdt-0.6b-v2` | CC BY 4.0 | https://huggingface.co/api/models/mlx-community/parakeet-tdt-0.6b-v2 |
 | `selcukkubur/parakeet-ultra-mlx`, from `moondream/parakeet-ultra` | CC BY 4.0 | https://huggingface.co/api/models/selcukkubur/parakeet-ultra-mlx |
 | `mlx-community/whisper-large-v3-turbo` | not confirmed: its model card names no licence | https://huggingface.co/api/models/mlx-community/whisper-large-v3-turbo |
@@ -33,11 +40,12 @@ CC BY 4.0 asks for attribution when you share the material it covers. The Parake
 
 | Library | Used for | Licence | Checked at |
 |---|---|---|---|
-| mlx-audio | running Cohere Transcribe and Qwen3-ASR | MIT | https://pypi.org/pypi/mlx-audio/json |
+| mlx-audio | running Cohere Transcribe, Edda, Qwen3-ASR and the models for the speakers | MIT | https://pypi.org/pypi/mlx-audio/json |
 | parakeet-mlx | running Parakeet | Apache-2.0 | https://pypi.org/pypi/parakeet-mlx/json |
 | mlx-whisper | running Whisper | MIT | https://pypi.org/pypi/mlx-whisper/json |
 | transformers | Qwen's tokenizer, and the text normaliser of the benchmark | Apache-2.0 | https://pypi.org/pypi/transformers/json |
 | mlx | arrays on Apple Silicon | MIT | https://pypi.org/pypi/mlx/json |
+| pypdf | reading the names in a PDF | BSD-3-Clause | https://pypi.org/pypi/pypdf/json |
 | numpy | arrays | BSD-3-Clause, with parts under 0BSD, MIT or CC0-1.0 as listed by the project | https://pypi.org/pypi/numpy/json |
 | librosa | audio features and pitch | ISC | https://pypi.org/pypi/librosa/json |
 | numba | speed inside librosa | BSD-2-Clause | https://api.github.com/repos/numba/numba/license |

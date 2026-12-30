@@ -37,3 +37,11 @@ Hyphens, and words with two spellings such as "startup" and "start-up", follow t
 ## When the audio cannot decide
 
 A noise gate or a dropout can remove a syllable. The recording then holds nothing, and no amount of listening brings it back. Choose by the structure of the sentence and by the company's material, and say so in the note to the reader.
+
+Everywhere else, a word you cannot decide stays as the draft has it, and goes into the note too.
+
+## When every word counts
+
+Some transcripts have to hold every word, for research or for a dispute. Then only "uh", "um" and the like go. Repeats, restarts, slips and the "sorry" after them stay, and so does the grammar of the speaker. A word that is broken off in the middle is left out, or written with a hyphen if the reader wants to see it.
+
+This is harder than it looks, because the models put speech right without a trace. The [gotchas](gotchas.md#the-models) say how to find what they left out.

@@ -1,30 +1,30 @@
 # Transcript Lab
 
-`tlab` is a command-line tool for transcripts that have to be right, such as the one of an earnings call. It transcribes a recording with four different speech models, shows the places where they disagree and helps you settle each one against the audio. You or your AI write the final text. The tool checks it and builds the Word file. The recording never leaves your machine.
+`tlab` makes transcripts that have to be right, such as the one of an earnings call. It transcribes a recording with four different speech models, finds out who speaks and marks the places where the models disagree. You or your AI write the final text. The tool checks it and makes the Word file, the subtitles or a page to read along. The recording never leaves your machine.
 
 <picture>
-  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/films/bench-dark.png">
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/films/bench-light.png">
-  <source media="(prefers-color-scheme: dark)" srcset="docs/films/bench-dark.webp">
-  <img src="docs/films/bench-light.webp" alt="Four rows of words, one per pass, move past a playhead above the waveform of the demo call. At a hatched gap in the sound all four passes show the word changed." width="1000">
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/films/edit-dark.png">
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/films/edit-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/films/edit-dark.webp">
+  <img src="docs/films/edit-light.webp" alt="The page of tlab edit on the demo call. On the left the transcript with its speakers and the doubtful words marked, on the right one place after the other with the wordings the four models heard. A pointer clicks the right one, a word is typed at a silence, and a speaker gets a name." width="1000">
 </picture>
-
-The demo call at 02:49. A noise gate cut the first syllable of "unchanged", and all four passes hear "changed". No model can bring that syllable back. `tlab acoustics` shows the gap once you look there.
 
 ## Try it
 
-On a Mac with [Homebrew](https://brew.sh), paste these two lines into Terminal:
+[Open the demo call in your browser](https://ml-kyber.github.io/transcript-lab/lab/edit.html). It is the page you work on, with a six-minute call of an invented company.
+
+Or run it yourself. On a Mac with [Homebrew](https://brew.sh), paste these two lines into Terminal:
 
 ```
 brew install uv
 uvx --from git+https://github.com/ML-KYBER/transcript-lab tlab demo
 ```
 
-This walks through a finished job: where four transcriptions of one call disagree, what the sound shows at one of those places, and how the final text is checked. It needs no speech models and leaves nothing in your folder. [uv](https://docs.astral.sh/uv/) gets the right Python by itself. Without Homebrew, or on Windows and Linux, [install uv](https://docs.astral.sh/uv/getting-started/installation/) first and run only the second line.
+It needs no speech models and leaves nothing behind. [uv](https://docs.astral.sh/uv/) gets the right Python by itself. Without Homebrew, or on Windows and Linux, [install uv](https://docs.astral.sh/uv/getting-started/installation/) first and run only the second line.
 
 ## Use it on your own recording
 
-You need an Apple Silicon Mac with about 6.5 GB of free memory, and just under 11 GB of space for the speech models, which are downloaded the first time.
+You need an Apple Silicon Mac with about 7 GB of free memory, and just under 11 GB of space for the speech models, which are downloaded the first time.
 
 ```
 brew install uv ffmpeg
@@ -36,25 +36,34 @@ Open a new Terminal window, so that it knows the new command, and give it a reco
 
 ```
 tlab asr call.mp3
+tlab edit call-transcript
 ```
 
-If you know the names in the call, add them: `tlab asr call.mp3 --prompt "names and terms from the call"`. The comparison below then shows you where a name was misheard. An hour of audio takes about twelve minutes on an Apple M4 Pro.
+The first line transcribes the call and finds the speakers. An hour of audio takes about eleven minutes on an Apple M4 Pro. The second opens a page in your browser. It takes you from one doubtful place to the next, plays it and shows what each model heard, and you click what was said. The page also names the speakers and makes the files.
 
-This makes a folder `call-transcript` next to the recording. `draft.txt` in it is the first of the four transcriptions as plain text, unchecked. Then see where the others heard something else:
+| Good to know | |
+|---|---|
+| Slides or a report with the names in it | `tlab asr call.mp3 --material slides.pdf report.pdf` |
+| Only a quick draft | `tlab asr call.mp3 --quick` takes about two minutes for an hour of audio, and 3 GB of models |
+| Danish | `tlab asr call.mp3 --lang da` |
+| Let an AI do the work | give it the folder `call-transcript` and ask it to follow `instructions.md` |
+| Right-click a recording in Finder | run `tlab finder` once |
+| A newer version | `uv tool upgrade transcript-lab` |
 
-```
-tlab compare call-transcript
-```
+[The job, step by step](docs/steps.md) has the rest.
 
-Correct the draft, put in who speaks and save it as `final.txt`. [The job, step by step](docs/steps.md) shows the rest, up to the Word file.
+## Why four models
 
-To get a newer version later: `uv tool upgrade transcript-lab`.
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/films/bench-dark.png">
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/films/bench-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/films/bench-dark.webp">
+  <img src="docs/films/bench-light.webp" alt="Four rows of words, one per model, move past a playhead above the waveform of the demo call. At a hatched gap in the sound all four show the word changed." width="1000">
+</picture>
 
-## Why four passes
+One model gives you a text without saying where it is wrong. Four give you a list of places to check. They come from four makers, because models of one family share more of their mistakes. [Which four, and why](docs/choosing-the-models.md), was measured on real earnings calls.
 
-One recogniser gives you a text without saying where it is wrong. Four give you a list of places to check. They come from four makers, because relatives make the same mistakes. On 22 stretches of real earnings calls, this set of four [came out best of 35](docs/choosing-the-models.md).
-
-On the [demo call](docs/demo.md) the first pass is wrong in 12 places. In 11 of them another pass differs, so the comparison takes you there. The last is the kind that no comparison can show: the syllable in the picture above. A name can be like that too, when all four spell it the same wrong way. You find those by reading what the sentence says, and with the company's own material. The [gotchas](docs/gotchas.md) explain how.
+No comparison finds everything. At 02:49 of the demo call a noise gate cut the first syllable of "unchanged", and all four hear "changed". No model can bring that syllable back. The tool marks the silence, and you read what the sentence says. A name can be like that too, when all four spell it the same wrong way: you find those with the company's own material. The [gotchas](docs/gotchas.md) explain how.
 
 ## How a job goes
 
@@ -62,72 +71,44 @@ On the [demo call](docs/demo.md) the first pass is wrong in 12 places. In 11 of 
   <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="docs/images/pipeline-dark.svg">
   <source media="(max-width: 700px)" srcset="docs/images/pipeline-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/pipeline-wide-dark.svg">
-  <img src="docs/images/pipeline-wide-light.svg" alt="Flow diagram from left to right: the recording, four passes with Cohere Transcribe, Parakeet, Whisper and Qwen3-ASR, the evidence (speakers, disagreements, scores, a closer look), the operator who writes the final text, a check that sends findings back to the operator, and the Word file." width="1000">
+  <img src="docs/images/pipeline-wide-light.svg" alt="Flow diagram from left to right: the recording, four models and the speakers, a draft with every doubtful place marked, you or your AI who settle the places, a check, and the files." width="1000">
 </picture>
 
 | Command | What it does |
 |---|---|
-| `tlab asr` | transcribes the recording four times, with Cohere Transcribe 2.0, Parakeet v3, Whisper large-v3 and Qwen3-ASR 1.7B, and leaves a draft |
-| `tlab text` | prints a transcript you already have, such as the webcast platform's |
-| `tlab speakers` | labels every word by voice, from stretches you mark as certain |
-| `tlab compare` | lists the places where the passes disagree |
-| `tlab score` | measures how well each candidate wording fits the audio |
-| `tlab words` and `tlab acoustics` | show a few seconds up close |
-| `tlab verify` | checks your final text against the passes |
-| `tlab docx` | builds the Word file |
+| `tlab asr` | transcribes the recording with four models, finds the speakers, and writes a draft and a worksheet with every doubtful place |
+| `tlab edit` | opens the page where you finish the text |
+| `tlab verify` | checks the final text against the models |
+| `tlab docx`, `tlab srt`, `tlab page` | make the Word file, the subtitles, and a web page with the text and the sound |
+| `tlab finder` | puts Transcribe in the right-click menu of Finder |
+| `tlab compare`, `tlab words`, `tlab acoustics`, `tlab score`, `tlab speakers`, `tlab text` | look closer where a place stays unclear, or check a webcast platform's transcript |
 
-## The demo
+## How good is it
 
-[`demo/`](demo/) holds a whole job that you can open without running a model: a six-minute earnings call of an invented company, with synthetic voices, planted faults and an answer key.
+Two jobs were done with only the manual and the material a real job would have. The operator was a language model, not a person, and it could not listen: it read what the tool prints.
 
-The job was done blind, with only the manual and the material a real job would have. The operator was a language model, not a person. Against the 851 words of the answer key:
+| | Length | Words | Errors in the draft | Errors in the finished text |
+|---|---:|---:|---:|---:|
+| Demo call | 6 minutes | 851 | 19 | 0 |
+| Real call | 15 minutes | 1,721 | 77 | 38 |
 
-| Text | Word errors | Rate |
-|---|---:|---:|
-| Platform transcript | 70 | 8.2% |
-| Cohere Transcribe 2.0 | 19 | 2.2% |
-| Parakeet v3 | 23 | 2.7% |
-| Whisper large-v3 | 24 | 2.8% |
-| Qwen3-ASR 1.7B | 12 | 1.4% |
-| Finished transcript | 0 | 0.0% |
+- The demo call is short, clean and synthetic, and the company's fact sheet was there. No errors there is not a promise.
+- The real call is from a public set of earnings calls whose text was corrected by hand. There was no material with it, and every word had to stay, slips and repeats included. In half of what is left, none of the four models has the words of the corrected text, and that text has mistakes of its own.
 
-The numbers come from [`demo/score.py`](demo/score.py). Two things to keep in mind:
-
-- The platform transcript was written for this demo, with planted errors. Its row shows what was planted, and nothing about any real platform.
-- No word errors on a short, clean, synthetic call is not a promise. Real calls are harder.
-
-<picture>
-  <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="docs/images/speakers-dark.png">
-  <source media="(max-width: 700px)" srcset="docs/images/speakers-light.png">
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/speakers-wide-dark.png">
-  <img src="docs/images/speakers-wide-light.png" alt="Three speaker timelines of the demo call: the answer key, the first run of the voice models with three short errors, and the platform transcript, wrong for long stretches, mainly between minutes 1 and 3." width="1000">
-</picture>
-
-[The write-up](docs/demo.md) goes through the job with real output, and there is [a silent film of about a minute](docs/films/walkthrough.mp4). To move through the call yourself, clone the repository and open `lab/index.html` in a browser. Nothing is loaded from elsewhere.
-
-To run the commands yourself on the stored job:
-
-```
-git clone https://github.com/ML-KYBER/transcript-lab
-cd transcript-lab/demo/job
-uv run tlab compare work --platform ../call/platform-transcript.docx
-uv run tlab words work 02:47-02:52
-uv run tlab acoustics work 02:49.4-02:50.4
-uv run tlab verify work final.txt
-```
+The numbers come from [`demo/score.py`](demo/score.py) and [`bench/finished.py`](bench/finished.py). [The demo's write-up](docs/demo.md) goes through both jobs, and there is [a silent film of about a minute](docs/films/walkthrough.mp4). [`demo/`](demo/) holds the recording, the job and the answer key.
 
 ## What it does not do
 
-- It does not finish a transcript for you. Somebody has to read the disputes, write the text and answer for it.
-- It does not find the speakers by itself. You give each one a stretch that is certainly theirs.
+- It does not finish a transcript for you. Somebody has to settle the doubtful places, read the text and answer for it.
 - It cannot recover what the recording does not hold.
+- It cannot show a mistake that all four models make in a sentence that still makes sense.
 
 [Limits](docs/limits.md) has the rest.
 
 ## Documentation
 
 - [The job, step by step](docs/steps.md), with the [house style](docs/house-style.md) and the [gotchas](docs/gotchas.md)
-- [How it works](docs/how-it-works.md), [why these four models](docs/choosing-the-models.md), the [data formats](docs/data.md) and the [decisions](docs/decisions/README.md) behind them
+- [How it works](docs/how-it-works.md), [the models and why they were chosen](docs/choosing-the-models.md), the [data formats](docs/data.md) and the [decisions](docs/decisions/README.md) behind them
 - [The demo](docs/demo.md) and [how it is tested](docs/testing.md)
 - [Glossary](docs/glossary.md)
 - [Privacy](docs/privacy.md) and [limits](docs/limits.md)
