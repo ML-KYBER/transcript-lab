@@ -3,7 +3,7 @@ import zipfile
 import pytest
 
 from conftest import paragraph, write_docx
-from transcript_lab.passes import document_xml, inside, names, norm, platform_words, read_final, read_wav, ts, window
+from transcript_lab.passes import document_xml, in_digits, inside, names, norm, platform_words, read_final, read_wav, ts, window
 
 
 @pytest.mark.parametrize(("text", "words"), [
@@ -19,6 +19,28 @@ from transcript_lab.passes import document_xml, inside, names, norm, platform_wo
 ])
 def test_norm(text, words):
     assert norm(text) == words.split()
+
+
+@pytest.mark.parametrize(("words", "digits"), [
+    ("four hundred and twelve million", "412 million"),
+    ("a hundred, one hundred and eighty, fifteen hundred", "100, 180, 1500"),
+    ("twelve thousand five hundred", "12,500"),
+    ("a quarter of a thousand, three hundred thousand", "a quarter of 1000, 300,000"),
+    ("one point five eight to sixty-one point eight", "1.58 to 61.8"),
+    ("two thousand and twenty-five, twenty twenty-five, nineteen ninety-nine", "2025, 2025, 1999"),
+    ("the ninth, the twenty-first, the twelfth, the thirtieth", "the 9th, the 21st, the 12th, the 30th"),
+    ("two or three percent", "2 or 3%"),
+    ("ten to fifteen, forty-five, fifty", "10 to 15, 45, 50"),
+])
+def test_a_number_in_words_is_the_same_as_in_digits(words, digits):
+    assert in_digits(" ".join(norm(words))) == in_digits(" ".join(norm(digits)))
+
+
+@pytest.mark.parametrize(("one", "other"), [
+    ("one point four two", "1.24"), ("fourteen", "40"), ("fifteen", "fifty"), ("four hundred", "401"), ("twenty twenty", "2021"),
+])
+def test_two_numbers_stay_two(one, other):
+    assert in_digits(" ".join(norm(one))) != in_digits(" ".join(norm(other)))
 
 
 @pytest.mark.parametrize("encoding", ["utf-8", "utf-8-sig"])

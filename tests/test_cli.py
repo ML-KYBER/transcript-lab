@@ -68,6 +68,16 @@ def test_verify_lists_what_the_first_two_passes_heard(make_work, tmp_path, capsy
     assert "...we do [-not] see a risk..." in out
 
 
+def test_verify_reads_numbers_in_words(make_work, tmp_path, capsys):
+    final = tmp_path / "final.txt"
+    final.write_text("# Someone\nIt grew 14% to 412 million, due on the 9th.\n", encoding="utf8")
+    said = "it grew fourteen percent to four hundred and twelve million due on the ninth"
+    verify.main([str(make_work(co2=said, pk3=said, wv3="it grew 40% to 412 million due on the 9th")), str(final)])
+    out = capsys.readouterr().out
+    assert "[" not in out
+    assert out.endswith("11 words, 0 heard by no pass.\n")
+
+
 def test_demo_walks_through_the_job_and_leaves_no_files(tmp_path, monkeypatch, capsys):
     monkeypatch.chdir(tmp_path)
     main(["demo"])

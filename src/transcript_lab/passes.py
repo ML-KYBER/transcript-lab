@@ -14,6 +14,11 @@ import numpy as np
 FILLERS = {"uh", "um", "uhm", "umm", "er", "erm", "ah", "eh", "ehm", "hmm", "hm", "mm", "mhm", "øh", "øhm", "æh", "æhm", "öh"}
 CANON = {"alright": "all right", "ok": "okay", "favour": "favor", "realise": "realize", "realised": "realized",
          "unfavourable": "unfavorable", "toward": "towards"}
+NUMBERS = {w: k for k, w in enumerate(("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen "
+                                       "fifteen sixteen seventeen eighteen nineteen").split())}
+TENS = {w: 10 * k for k, w in enumerate("twenty thirty forty fifty sixty seventy eighty ninety".split(), 2)}
+ORDINALS = {w: k for k, w in enumerate(("first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth thirteenth "
+                                        "fourteenth fifteenth sixteenth seventeenth eighteenth nineteenth twentieth").split(), 1)}
 ORDER = ["co2", "pk3", "wv3", "qw3"]
 SR = 16000
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -34,6 +39,24 @@ def norm(text):
         if w and w not in FILLERS:
             out.extend(CANON.get(w, w).split())
     return out
+
+
+def in_digits(text):
+    def ordinal(m):
+        k = TENS.get(m[1], 0) + ORDINALS[m[2]]
+        return f"{k}{'th' if 10 < k < 14 else {1: 'st', 2: 'nd', 3: 'rd'}.get(k % 10, 'th')}"
+
+    def times(size):
+        return lambda m: str((1 if m[1] == "a" else int(m[1])) * size + int(m[2] or 0))
+
+    tens, units, single = "|".join(TENS), "|".join(list(NUMBERS)[1:10]), NUMBERS | TENS
+    t = re.sub(rf"\b(?:({tens}) )?({'|'.join(ORDINALS)})\b", ordinal, text).replace("thirtieth", "30th")
+    t = re.sub(rf"\b({tens}) ({units})\b", lambda m: str(TENS[m[1]] + NUMBERS[m[2]]), t)
+    t = re.sub(rf"\b({'|'.join(single)})\b", lambda m: str(single[m[1]]), t)
+    t = re.sub(r"\b(a|\d\d?) hundred(?:(?: and)? (\d\d?)\b(?! hundred))?", times(100), t)
+    t = re.sub(r"\b(a|\d{1,3}) thousand(?:(?: and)? (\d{1,3})\b(?! thousand))?", times(1000), t)
+    t = re.sub(r"\b(\d+) point (\d+(?: \d\b)*)", lambda m: f"{m[1]}.{m[2].replace(' ', '')}", t)
+    return re.sub(r"\b(19|20) (\d\d)\b", r"\1\2", t)
 
 
 def load(path):

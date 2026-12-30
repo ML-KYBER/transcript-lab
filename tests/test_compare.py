@@ -54,6 +54,16 @@ def test_a_given_name_is_shown_even_if_one_pass_wrote_it(make_work, capsys):
     assert "vast" not in out
 
 
+def test_a_number_in_words_is_no_difference(make_work, capsys):
+    work = make_work(co2="it grew 14% to 412 million", pk3="it grew fourteen percent to 412 million",
+                     wv3="it grew 40% to 412 million", qw3="it grew 14% to four hundred and twelve million")
+    compare.main([str(work), "--all"])
+    out = capsys.readouterr().out
+    assert [r["differ"] for r in regions(work)] == [["wv3"]]
+    assert "[wv3] ...it grew [14] percent to 412 million...  -> wv3: 40" in out
+    assert "1 regions, 1 shown." in out
+
+
 def test_only_the_platform_differs(make_work, tmp_path, capsys):
     work = make_work(co2="the margin is unchanged today", pk3="the margin is unchanged today",
                      wv3="the margin is unchanged today", qw3="the margin is unchanged today")

@@ -2,7 +2,7 @@ import argparse
 import difflib
 import sys
 
-from .passes import load_all, norm, read_final, ts
+from .passes import in_digits, load_all, norm, read_final, ts
 
 
 def main(argv=None, prog=None):
@@ -21,13 +21,14 @@ def main(argv=None, prog=None):
     tmap, dels = {}, {n: [] for n in pair}
     for name, h in P.items():
         sm = difflib.SequenceMatcher(a=fin, b=[w["n"] for w in h], autojunk=False)
-        for tag, i1, i2, j1, j2 in sm.get_opcodes():
-            if tag == "equal":
-                for d in range(i2 - i1):
-                    sup[i1 + d].add(name)
-                    tmap.setdefault(i1 + d, h[j1 + d]["s"])
-            elif name in dels and j2 > j1:
-                dels[name].append((i1, [w["n"] for w in h[j1:j2]], h[j1]["s"]))
+        for _, i1, i2, j1, j2 in sm.get_opcodes():
+            heard = [w["n"] for w in h[j1:j2]]
+            if in_digits(" ".join(fin[i1:i2])) == in_digits(" ".join(heard)):
+                for i in range(i1, i2):
+                    sup[i].add(name)
+                    tmap.setdefault(i, h[min(j1 + i - i1, j2 - 1)]["s"])
+            elif name in dels and heard:
+                dels[name].append((i1, heard, h[j1]["s"]))
 
     def when(i):
         for k in range(i, -1, -1):
