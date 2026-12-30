@@ -27,3 +27,5 @@ jobs:
       - uses: actions/checkout@v7
       - run: brew install uv
       - run: uvx --from . tlab demo
+      - run: uv tool install "transcript-lab[mlx] @ file://$PWD"
+      - run: '"$(uv tool dir)/transcript-lab/bin/python" -c "import mlx_audio.stt, mlx_whisper, parakeet_mlx"'
