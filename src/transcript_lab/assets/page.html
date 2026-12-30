@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src blob:; img-src data:">
+<title>{{title}}</title>
+<link rel="icon" href="data:,">
+<style>
+:root { --paper: #fbfaf6; --raise: #ffffff; --ink: #1b1d1f; --muted: #5d6368; --rule: #d9d6cd; --accent: #b4321f; --soft: #f7e3de; }
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #121314; --raise: #1b1d1f; --ink: #e9e7e1; --muted: #a2a7ac; --rule: #383b3f; --accent: #ff8270; --soft: #46221d; }
+}
+* { box-sizing: border-box; }
+html { scroll-padding: 6rem 0; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1.0625rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main, .bar > div, .top { max-width: 46rem; margin: 0 auto; padding: 0 1rem; }
+.top { padding-top: 2.5rem; padding-bottom: 1rem; }
+h1 { margin: 0; font-size: 1.9rem; line-height: 1.2; font-weight: 600; text-wrap: balance; }
+.hint { color: var(--muted); font-size: 0.9rem; margin: 0.5rem 0 0; text-wrap: pretty; }
+.bar { position: sticky; top: 0; z-index: 2; background: var(--paper); border-block: 1px solid var(--rule); }
+.bar > div { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; padding-block: 0.6rem; }
+button, select { font: inherit; font-size: 0.95rem; color: inherit; background: var(--raise); border: 1px solid var(--rule); border-radius: 0.35rem; min-height: 2.25rem; padding: 0.2rem 0.75rem; cursor: pointer; }
+button:hover, select:hover { border-color: var(--muted); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#play { min-width: 5.5rem; background: var(--ink); color: var(--paper); border-color: var(--ink); }
+#seek { flex: 1 1 8rem; min-width: 6rem; accent-color: var(--accent); }
+#now, .when { font-variant-numeric: tabular-nums; }
+#copy { position: fixed; right: 1rem; bottom: 1rem; z-index: 3; box-shadow: 0 6px 18px rgb(0 0 0 / 0.18); background: var(--accent); border-color: var(--accent); color: var(--paper); }
+[hidden] { display: none !important; }
+main { padding-block: 1.5rem 5rem; }
+section { margin-bottom: 1.75rem; }
+h2 { margin: 0; font-size: 1rem; font-weight: 600; }
+.when { min-height: 1.6rem; margin-left: 0.5rem; padding: 0 0.4rem; font-size: 0.8rem; font-weight: 400; color: var(--muted); }
+p { margin: 0.4rem 0 0.8rem; }
+p span { cursor: pointer; border-radius: 2px; }
+p span:hover { background: var(--soft); }
+p span.now { background: var(--ink); color: var(--paper); }
+@media print { .bar, #copy, .hint { display: none !important; } main { max-width: none; } }
+</style>
+</head>
+<body>
+<header class="top">
+<h1>{{title}}</h1>
+<p class="hint">Click a word to hear it. Select a sentence to copy it with its name and time. This page holds the whole recording and loads nothing from the internet.</p>
+<noscript><p>This page needs JavaScript.</p></noscript>
+</header>
+<div class="bar"><div>
+<button type="button" id="play">Play</button>
+<span id="now">00:00</span>
+<input type="range" id="seek" min="0" max="1" step="0.1" value="0" aria-label="Position in the recording">
+<select id="speed" aria-label="Speed"><option value="0.75">0.75x</option><option value="1" selected>1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="2">2x</option></select>
+</div></div>
+<main id="text"></main>
+<button type="button" id="copy" hidden>Copy the quote</button>
+<audio id="sound" preload="auto"></audio>
+<script type="application/json" id="turns">{{turns}}</script>
+<script type="text/plain" id="data">{{sound}}</script>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const sound = $("sound");
+const bytes = Uint8Array.from(atob($("data").textContent), (c) => c.charCodeAt(0));
+$("data").remove();
+sound.src = URL.createObjectURL(new Blob([bytes], { type: "audio/mp4" }));
+
+function clock(t) {
+  const s = Math.floor(t);
+  const pad = (n) => String(n).padStart(2, "0");
+  const front = s >= 3600 ? `${Math.floor(s / 3600)}:` : "";
+  return `${front}${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}`;
+}
+
+function make(tag, props, ...kids) {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...kids);
+  return node;
+}
+
+const words = [];
+for (const turn of JSON.parse($("turns").textContent)) {
+  const start = turn.paras[0][0][1];
+  const when = make("button", { type: "button", className: "when", onclick: () => go(start) }, clock(start));
+  const paras = turn.paras.map((para) => {
+    const p = make("p", {});
+    para.forEach(([w, s], k) => {
+      const node = make("span", { onclick: () => getSelection().isCollapsed && go(s) }, w);
+      words.push({ node, w, s, turn });
+      p.append(k ? " " : "", node);
+    });
+    return p;
+  });
+  $("text").append(make("section", {}, make("h2", {}, turn.sp, when), ...paras));
+}
+
+function go(t) {
+  sound.currentTime = Math.max(0, t - 0.05);
+  sound.play();
+}
+
+function toggle() {
+  if (sound.paused) sound.play();
+  else sound.pause();
+}
+
+let shown = null;
+let touched = 0;
+
+function follow() {
+  const t = sound.currentTime;
+  $("now").textContent = clock(t);
+  $("seek").value = t;
+  let lo = 0;
+  let hi = words.length;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (words[mid].s <= t + 0.02) lo = mid + 1;
+    else hi = mid;
+  }
+  const node = lo ? words[lo - 1].node : null;
+  if (node !== shown) {
+    if (shown) shown.classList.remove("now");
+    if (node) node.classList.add("now");
+    shown = node;
+    const box = node && node.getBoundingClientRect();
+    if (box && !sound.paused && Date.now() - touched > 4000 && (box.top < 80 || box.bottom > innerHeight - 60)) node.scrollIntoView({ block: "center" });
+  }
+  if (!sound.paused) requestAnimationFrame(follow);
+}
+
+function quote() {
+  const range = getSelection().rangeCount ? getSelection().getRangeAt(0) : null;
+  const held = range && !range.collapsed ? words.filter((w) => range.intersectsNode(w.node)) : [];
+  const parts = [];
+  for (const w of held) {
+    if (parts.length && parts[parts.length - 1].turn === w.turn) parts[parts.length - 1].said.push(w.w);
+    else parts.push({ turn: w.turn, s: w.s, said: [w.w] });
+  }
+  return parts.map((p) => `"${p.said.join(" ")}" (${p.turn.sp}, ${clock(p.s)})`).join("\n");
+}
+
+for (const event of ["wheel", "touchmove"]) addEventListener(event, () => { touched = Date.now(); }, { passive: true });
+sound.addEventListener("loadedmetadata", () => { $("seek").max = sound.duration; });
+sound.addEventListener("play", () => { $("play").textContent = "Pause"; follow(); });
+sound.addEventListener("pause", () => { $("play").textContent = "Play"; });
+sound.addEventListener("seeked", follow);
+$("play").onclick = toggle;
+$("seek").oninput = () => { sound.currentTime = Number($("seek").value); };
+$("speed").onchange = () => { sound.playbackRate = Number($("speed").value); };
+document.addEventListener("selectionchange", () => { $("copy").hidden = !quote(); });
+$("copy").onclick = async () => {
+  const text = quote();
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    const field = make("textarea", { value: text });
+    document.body.append(field);
+    field.select();
+    document.execCommand("copy");
+    field.remove();
+  }
+  $("copy").textContent = "Copied";
+  setTimeout(() => { $("copy").textContent = "Copy the quote"; }, 1500);
+};
+addEventListener("keydown", (event) => {
+  if (event.key !== " " || event.target.closest("button, select, input")) return;
+  event.preventDefault();
+  toggle();
+});
+</script>
+</body>
+</html>

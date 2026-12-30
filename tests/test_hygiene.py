@@ -42,6 +42,7 @@ def test_finds(name, text, what):
     ("a.yml", "a: \"# no\"\nb: it's#no\n"),
     ("a.sh", '#!/usr/bin/env bash\necho "# no" ${#x} $#\n'),
     ("a.md", "`<!" + "-- shown -->`\n"),
+    ("a.html", '<script type="text/plain">AAAA//AAAA</script>'),
     ("lab/data.js", f"window.X = '{DASH}'; // generated"),
 ])
 def test_accepts(name, text):

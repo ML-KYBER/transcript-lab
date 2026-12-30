@@ -208,7 +208,7 @@ def comments(name, text):
     elif suffix in (".html", ".htm", ".md"):
         page = without_code(text) if suffix == ".md" else text
         for m in re.finditer(r"<(script|style)\b([^>]*)>(.*?)</\1\s*>", page, flags=re.S | re.I):
-            if "json" not in m.group(2):
+            if not re.search(r"json|text/plain", m.group(2)):
                 for i in js_comments(m.group(3), css=m.group(1).lower() == "style"):
                     yield line_of(page, m.start(3) + i), "comment"
         rest = re.sub(r"(<(script|style)\b[^>]*>)(.*?)(</\2\s*>)",
