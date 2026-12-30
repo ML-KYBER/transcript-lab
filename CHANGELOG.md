@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.1, 2026-12-30
+
+- `tlab uninstall` asks one question and leaves uv and ffmpeg alone.
+- It also takes the tool's libraries out of uv's store. They stayed there until now, so their 1.3 GB was not really freed.
+
 ## 1.4.0, 2026-12-30
 
 - **Take it off again when you are done.** `tlab uninstall` removes the speech models, the tool with its libraries and the item in Finder's menu. It asks first, and your transcripts stay. If you say so, uv and ffmpeg go too.

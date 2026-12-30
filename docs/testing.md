@@ -6,7 +6,7 @@ One command runs every check, from the repository:
 bash tools/check.sh
 ```
 
-It runs `ruff check .`, then `python tools/hygiene.py`, then `pytest`, and stops at the first failure. It uses the Python on your PATH, so activate the environment first. It needs git, but no models, no ffmpeg and no network. The same command runs on every push and pull request (`.github/workflows/checks.yml`). There a clean Mac also installs the tool the way the README does, runs `tlab demo --terminal`, loads the model libraries without downloading a model, and takes everything off again with `tlab uninstall`, uv and ffmpeg included.
+It runs `ruff check .`, then `python tools/hygiene.py`, then `pytest`, and stops at the first failure. It uses the Python on your PATH, so activate the environment first. It needs git, but no models, no ffmpeg and no network. The same command runs on every push and pull request (`.github/workflows/checks.yml`). There a clean Mac also installs the tool the way the README does, runs `tlab demo --terminal`, loads the model libraries without downloading a model, and takes it off again with `tlab uninstall`.
 
 ## What the tests cover
 

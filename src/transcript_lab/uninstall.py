@@ -1,4 +1,5 @@
 import argparse
+import importlib.metadata
 import os
 import shlex
 import shutil
@@ -7,10 +8,17 @@ import sys
 from . import finder
 from .models import MODELS, VERSIONS
 
-README = "https://github.com/ML-KYBER/transcript-lab#use-it-on-your-own-recording"
 OURS = {*MODELS.values(), *VERSIONS}
 NOT_BY_UV = """The tool itself stays, because it was not installed with uv tool. If you ran it with uvx,
 this throws away what uv keeps of it: uv cache clean"""
+LAST_STEPS = """uv tool uninstall {tool} || exit
+export UV_LOCK_TIMEOUT=10
+uv cache clean {libraries} && uv cache prune || echo "
+Its libraries are still in uv's store. This removes them later: uv cache clean"
+echo "
+Transcript Lab is off this computer.
+To use it again: https://github.com/ML-KYBER/transcript-lab#use-it-on-your-own-recording"
+"""
 
 
 def downloaded():
@@ -33,23 +41,13 @@ def remove(models):
             shutil.rmtree(os.path.join(models.cache_dir, place, "models--" + name.replace("/", "--")), ignore_errors=True)
 
 
-def installed(folder):
-    return os.path.exists(os.path.join(folder, "uv-receipt.toml"))
-
-
 def size(folder):
     return sum(os.lstat(os.path.join(place, name)).st_size for place, _, names in os.walk(folder) for name in names)
 
 
-def from_homebrew():
-    tools = os.path.dirname(sys.prefix)
-    others = [name for name in os.listdir(tools) if name != os.path.basename(sys.prefix) and installed(os.path.join(tools, name))]
-    return [name for name in ("uv", "ffmpeg") if "/Cellar/" in os.path.realpath(shutil.which(name) or "") and not (name == "uv" and others)]
-
-
-def yes(question):
+def agreed():
     try:
-        return input(f"{question} [y/N] ").strip().lower() in ("y", "yes")
+        return input("Remove it? [y/N] ").strip().lower() in ("y", "yes")
     except (EOFError, KeyboardInterrupt):
         print()
         return False
@@ -57,10 +55,11 @@ def yes(question):
 
 def main(argv=None, prog=None):
     ap = argparse.ArgumentParser(prog=prog, description="Take Transcript Lab off this computer again: the speech models, the tool with its "
-                                 "libraries, and Transcribe in the menu of Finder. It shows what goes and asks first. Your recordings "
-                                 "and transcripts stay.")
+                                 "libraries, and Transcribe in the menu of Finder. It shows what goes and asks first. Your recordings, "
+                                 "transcripts and work folders stay, and so do uv and ffmpeg.")
     ap.parse_args(argv)
-    models, menu, tool = downloaded(), os.path.exists(finder.HOME) and finder.ours(), installed(sys.prefix)
+    models, menu = downloaded(), os.path.exists(finder.HOME) and finder.ours()
+    tool = os.path.exists(os.path.join(sys.prefix, "uv-receipt.toml"))
     much = models.expected_freed_size if models else 0
     goes = [(much, "the speech models")] if much else []
     goes += [(size(sys.prefix), "the tool and its libraries")] if tool else []
@@ -71,14 +70,13 @@ def main(argv=None, prog=None):
     print("This goes:\n")
     for space, what in goes:
         print(f"  {f'{space / 1e9:.1f} GB' if space else '':>7s}  {what}")
-    others = " Another program that uses one of these models has to download it again." if much else ""
-    print(f"\nYour recordings and transcripts stay.{others}\n")
-    if not yes("Remove it?"):
+    print("\nYour recordings, transcripts and work folders stay, and so do uv and ffmpeg.")
+    if much:
+        print("Another program that uses one of these models has to download it again.")
+    print()
+    if not agreed():
         print("Nothing was removed")
         return
-    more = from_homebrew() if tool else []
-    if more and not yes(f"It also needed {' and '.join(more)}. Remove that too? Say no if you use it for anything else."):
-        more = []
     if models:
         remove(models)
     if menu:
@@ -86,15 +84,9 @@ def main(argv=None, prog=None):
     if not tool:
         print(NOT_BY_UV)
         return
-    steps = [["uv", "tool", "uninstall", os.path.basename(sys.prefix)]]
-    if "uv" in more:
-        steps += [["uv", "cache", "clean"], ["uv", "python", "uninstall", "--all"]]
-    steps += [["brew", "uninstall", name] for name in more]
-    left = "" if "uv" in more else "\nuv keeps the libraries it downloaded, for the next time. To free that space as well: uv cache clean"
-    steps += [["echo", f"\nTranscript Lab is off this computer.{left}\nTo use it again: {README}"]]
-    first, *rest = map(shlex.join, steps)
+    libraries = shlex.join(sorted({library.metadata["Name"] for library in importlib.metadata.distributions()}))
     sys.stdout.flush()
-    os.execvp("sh", ["sh", "-c", f"{first} && {{ {'; '.join(rest)}; }}"])
+    os.execvp("sh", ["sh", "-c", LAST_STEPS.format(tool=shlex.quote(os.path.basename(sys.prefix)), libraries=libraries)])
 
 
 if __name__ == "__main__":

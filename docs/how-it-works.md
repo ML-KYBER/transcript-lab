@@ -101,7 +101,7 @@ Every change is saved at once: the text in `final.txt`, and what you have settle
 
 ## Taking it off again
 
-`tlab uninstall` (`uninstall.py`) asks the library that downloaded the models which of them are in its store, and removes only the ones named in `models.py`. The item in Finder's menu goes if it is ours. A program cannot well delete itself while it runs, so `tlab` ends by turning into a short shell command that lets uv and Homebrew remove the rest. If another tool was installed with uv, uv stays, and Homebrew does not remove what another of its programs needs.
+`tlab uninstall` (`uninstall.py`) asks the library that downloaded the models which of them are in its store, and removes only the ones named in `models.py`. The item in Finder's menu goes if it is ours. A program cannot well delete itself while it runs, so `tlab` ends by turning into a short shell script. There uv removes the tool, and then its libraries from uv's own store, by name. Programs that use the same libraries keep working, because each has its own copy. uv locks that store while a program runs through `uvx`. In that case the libraries stay after ten seconds of waiting, and it says how to remove them later.
 
 ## Looking closer
 

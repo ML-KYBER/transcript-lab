@@ -29,5 +29,5 @@ jobs:
       - run: uvx --from . tlab demo --terminal
       - run: uv tool install "transcript-lab[mlx] @ file://$PWD"
       - run: '"$(uv tool dir)/transcript-lab/bin/python" -c "import mlx_audio.stt, mlx_whisper, parakeet_mlx"'
-      - run: printf 'y\ny\n' | "$(uv tool dir)/transcript-lab/bin/tlab" uninstall
-      - run: '! command -v uv && ! command -v ffmpeg && test ! -e ~/.local/bin/tlab'
+      - run: printf 'y\n' | "$(uv tool dir)/transcript-lab/bin/tlab" uninstall
+      - run: test ! -e ~/.local/bin/tlab && test "$(du -sm "$(uv cache dir)" | cut -f1)" -lt 100 && ffmpeg -version
