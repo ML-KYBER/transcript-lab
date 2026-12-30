@@ -5,23 +5,31 @@ import zipfile
 
 from . import __version__
 
-COMMANDS = {
-    "demo": "walk through a finished job, no models needed",
-    "asr": "transcribe a recording with four speech models",
-    "text": "print the text of a platform transcript (.docx)",
-    "speakers": "train a voice model per speaker and label every word",
-    "compare": "list the regions where the passes disagree",
-    "score": "score candidate wordings for a disputed clip against the audio",
+JOB = {
+    "asr": "transcribe a recording, find the speakers, write a draft and a worksheet",
+    "edit": "finish the text on a page in your browser",
+    "docx": "make the Word file",
+    "srt": "make subtitles",
+    "page": "make a web page with the text and the sound",
+    "finder": "put Transcribe in the right-click menu of Finder",
+}
+CLOSER = {
+    "demo": "try the page on a demo call, no models needed",
+    "compare": "list the places where the passes disagree, or check a platform's transcript",
+    "speakers": "say who speaks, by itself or from stretches you mark",
     "words": "show what each pass heard in a time window",
     "acoustics": "print energy, pitch and the leading voice per 20 ms",
-    "verify": "check a final transcript against the passes",
-    "docx": "build the Word file from a final transcript",
+    "score": "measure how well each wording fits a short clip",
+    "verify": "check the final text against the passes",
+    "text": "print the text of a platform transcript (.docx)",
 }
+COMMANDS = {**JOB, **CLOSER}
 
 
 def usage():
-    lines = ["usage: tlab COMMAND [options]", "", "commands, in the order of a job:"]
-    lines += [f"  {name:10s} {text}" for name, text in COMMANDS.items()]
+    lines = ["usage: tlab COMMAND [options]"]
+    for title, commands in (("a job, from start to end:", JOB), ("to look closer:", CLOSER)):
+        lines += ["", title, *(f"  {name:10s} {text}" for name, text in commands.items())]
     lines += ["", "tlab COMMAND --help shows the options of one command."]
     return "\n".join(lines)
 
