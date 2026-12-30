@@ -1,6 +1,6 @@
 # Transcript Lab
 
-`tlab` makes transcripts that have to be right, such as the one of an earnings call. It transcribes a recording with four different speech models, finds out who speaks and marks the places where the models disagree. You or your AI write the final text. The tool checks it and makes the Word file, the subtitles or a page to read along. The recording never leaves your machine.
+`tlab` makes transcripts that have to be right, such as the one of a live financial earnings call of a listed company. It transcribes a recording with four different speech models, finds out who speaks and marks the places where the models disagree. You or your AI write the final text. The tool checks it and makes the Word file, the subtitles or a page to read along. The recording never leaves your machine.
 
 <picture>
   <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/films/edit-dark.png">
