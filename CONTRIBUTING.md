@@ -64,7 +64,7 @@ Web pages:
 - Gotchas you can show on a recording you may share, or on made-up input.
 - Small improvements to the steps that exist.
 
-Open an issue before anything larger, such as a new model, a new dependency or a new command. The [decisions](docs/decisions/README.md) explain why things are as they are.
+Open an issue before anything larger, such as a new model, a new dependency or a new command. A new model needs its numbers from [the benchmark](bench/README.md). The [decisions](docs/decisions/README.md) explain why things are as they are.
 
 Never add a real recording or transcript, or anything that names a real person or company that was on one. Demo material is invented.
 
