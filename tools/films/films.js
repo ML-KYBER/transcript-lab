@@ -3,7 +3,7 @@
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
-const { execFileSync } = require("child_process");
+const { execFileSync, spawn } = require("child_process");
 const { pathToFileURL } = require("url");
 const { chromium } = require(process.env.PLAYWRIGHT || "playwright");
 
@@ -27,36 +27,32 @@ function job() {
   if (jobDir) return jobDir;
   jobDir = fs.mkdtempSync(path.join(os.tmpdir(), "film-job-"));
   fs.cpSync(path.join(ROOT, "demo", "job", "work"), path.join(jobDir, "work"), { recursive: true, filter: (p) => !path.basename(p).startsWith("._") });
-  for (const file of ["final.txt", "jobs.json", "note.md", "speakers-command.txt"]) fs.copyFileSync(path.join(ROOT, "demo", "job", file), path.join(jobDir, file));
+  for (const file of ["asr.txt", "final.txt", "jobs.json", "note.md"]) fs.copyFileSync(path.join(ROOT, "demo", "job", file), path.join(jobDir, file));
   fs.copyFileSync(path.join(ROOT, "demo", "call", "platform-transcript.docx"), path.join(jobDir, "platform-transcript.docx"));
   return jobDir;
 }
 
-function words(command) {
-  return [...command.matchAll(/"([^"]*)"|(\S+)/g)].map((m) => (m[1] === undefined ? m[2] : m[1]));
+function marked() {
+  const stretches = {};
+  for (const line of json("demo", "key", "timeline.json").lines) {
+    const own = (stretches[line.name] ||= []);
+    if (line.end - line.start > 4 && own.length < 2) own.push(`${line.start.toFixed(1)}-${line.end.toFixed(1)}`);
+  }
+  return Object.entries(stretches).map(([name, spans]) => `${name}=${spans.join(",")}`);
 }
 
 function output(name) {
   if (outputs[name]) return outputs[name];
   const dir = job();
   let text;
-  if (name === "asr") {
-    const results = json("demo", "results.json");
-    const rows = PASSES.map((pass) => {
-      const data = json("demo", "job", "work", `pass_${pass}.json`);
-      return `${pass}: ${data.words.length} words in ${data.secs} s`;
-    });
-    const draft = `draft: work/draft.txt, the text of ${PASSES[0]}, one sentence per line`;
-    text = [`audio: ${(results.asr.audio_seconds / 60).toFixed(1)} min`, ...rows, "", draft, "next:  tlab compare work"].join("\n");
-  } else if (name === "score") {
+  if (name === "score") {
     const code = "import json,sys\nfrom transcript_lab.score import report\nreport(json.load(open('jobs.json')), json.load(open('work/scores_jobs.json')))";
     text = run(PYTHON, ["-c", code], dir);
-  } else if (name === "note") {
-    text = fs.readFileSync(path.join(dir, "note.md"), "utf8");
-  } else if (name === "speakers") {
-    text = run(TLAB, words(fs.readFileSync(path.join(dir, "speakers-command.txt"), "utf8").trim()).slice(1), dir);
+  } else if (["asr", "final", "note"].includes(name)) {
+    text = fs.readFileSync(path.join(dir, { asr: "asr.txt", final: "final.txt", note: "note.md" }[name]), "utf8");
   } else {
     const args = {
+      speakers: ["speakers", "work", ...marked().flatMap((one) => ["--speaker", one])],
       compare: ["compare", "work", "--platform", "platform-transcript.docx"],
       acoustics: ["acoustics", "work", "02:49.4-02:50.5"],
       verify: ["verify", "work", "final.txt"],
@@ -77,6 +73,7 @@ function shortestClip(...wordings) {
 }
 
 const CUT = { text: "...", cut: true };
+const SLOWLY = 2;
 
 function find(name, pattern, from = 0) {
   const lines = output(name);
@@ -114,19 +111,17 @@ function picker(name, cols) {
 
 const TERMS = {
   asr: {
-    caption: "Four transcriptions of one recording, by four different models.",
-    command: () => ["$ tlab asr lumavik-q3-2026.mp3 work --prompt \"Lumavik, ...\""],
+    caption: "Four models write the call down, and the tool finds out who speaks.",
+    command: () => ["$ tlab asr lumavik-q3-2026.mp3 \\", "    --material lumavik-q3-2026-factsheet.md"],
     lines: (cols) => {
       const p = picker("asr", cols);
-      return [...p.one(/^audio/), ...PASSES.flatMap((n) => p.one(new RegExp(`^${n}:`), true)), { text: "" }, ...p.one(/^draft:/), ...p.one(/^next:/)];
+      const end = ["draft.txt", "worksheet.md", "next: "].flatMap((part) => p.one(new RegExp(part)));
+      return [...p.one(/^audio/), ...PASSES.flatMap((n) => p.one(new RegExp(`^${n}:`), true)), ...p.one(/^speakers:/, true), { text: "" }, ...end];
     },
   },
   speakers: {
-    caption: "The voice models find a caller’s “Okay.” inside an answer. Which caller, you decide.",
-    command: () => {
-      const [, first] = fs.readFileSync(path.join(ROOT, "demo", "job", "speakers-command.txt"), "utf8").match(/"([^",]+)/);
-      return ["$ tlab speakers work --min 0.15", `    --speaker "${first},..." ...`];
-    },
+    caption: "Voices learnt from the stretches you mark. An “Understood.” inside an answer is listed.",
+    command: () => ["$ tlab speakers work \\", `    --speaker "${marked()[0]}" ...`],
     lines: (cols) => {
       const p = picker("speakers", cols);
       return [
@@ -136,40 +131,33 @@ const TERMS = {
         ...p.cut(/^Helena Brandt +01:38/),
         CUT,
         ...p.one(/^short stretches/),
-        ...p.one(/Tom Okafor inside Marcus.*Okay/, true),
-        ...p.one(/Sara Whitfield inside Marcus.*Okay/, true),
+        ...p.one(/Tom Okafor inside Helena.*Understood/, true),
+        ...p.one(/Tom Okafor inside Helena.*Perfect/, true),
         CUT,
       ];
     },
   },
   compare: {
-    caption: "Where the passes disagree: “year” or “quarter”?",
+    caption: "Where the models disagree: “year” or “quarter”?",
     command: () => ["$ tlab compare work --platform platform-transcript.docx"],
     lines: (cols) => {
       const p = picker("compare", cols);
-      return [CUT, ...p.one(/^00:31/), CUT, ...p.one(/^01:15/), CUT, ...p.one(/^04:00/, true), CUT, ...p.one(/^reference /)];
+      return [CUT, ...p.one(/^00:31/), CUT, ...p.one(/^01:20/), CUT, ...p.one(/^04:00/, true), CUT, ...p.one(/^reference /)];
     },
   },
   score: {
-    caption: "Against the audio, “fourth quarter” beats “fourth year”.",
+    caption: "“Fourth quarter” fits the sound better than “fourth year”.",
     command: () => ["$ tlab score work jobs.json"],
     lines: (cols) => {
       const [id, job] = shortestClip("fourth quarter", "fourth year");
       const start = find("score", new RegExp(`^== ${id} `));
-      const last = job.scores.wv3.length - 1;
-      const p = picker("score", cols);
-      const wv3 = find("score", /score wv3/, start);
-      const qw3 = find("score", /score qw3/, start);
+      const scored = ["wv3", "qw3"].map((n) => find("score", new RegExp(`score ${n}`), start));
       const all = output("score").map((l) => l.replace(/and we expect to book it in the /i, "... "));
       return [
         CUT,
         { text: all[start] },
         ...PASSES.map((n) => ({ text: clip(all[find("score", new RegExp(`free ${n}:`), start)].replace(/ *\[low:.*$/, " ..."), cols) })),
-        ...[wv3, qw3].flatMap((at) => [
-          { text: clip(all[at], cols), key: true },
-          CUT,
-          { text: clip(all[at + last], cols) },
-        ]),
+        ...scored.flatMap((at) => job.scores.wv3.map((_, k) => ({ text: clip(all[at + k], cols), key: all[at + k].includes("fourth quarter") }))),
         CUT,
       ];
     },
@@ -179,27 +167,27 @@ const TERMS = {
     command: () => ["$ tlab acoustics work 02:49.4-02:50.5"],
     lines: () => {
       const all = output("acoustics");
-      const row = (t, key) => ({ text: all[find("acoustics", new RegExp(`^ *${t.replace(".", "\\.")} `))], key });
+      const row = (t, key) => ({ text: all[find("acoustics", new RegExp(`^${t.replace(".", "\\.")} `))], key });
       return [
         { text: all[0] },
         CUT,
-        row("169.52"),
-        row("169.54"),
-        row("169.56", true),
-        row("169.58", true),
+        row("02:49.52"),
+        row("02:49.54"),
+        row("02:49.56", true),
+        row("02:49.58", true),
         CUT,
-        row("170.26", true),
-        row("170.28", true),
-        row("170.30"),
-        row("170.32"),
-        row("170.34"),
+        row("02:50.26", true),
+        row("02:50.28", true),
+        row("02:50.30"),
+        row("02:50.32"),
+        row("02:50.34"),
         CUT,
         ...wrap(all[find("acoustics", /^rms 0/)], 60),
       ];
     },
   },
   verify: {
-    caption: "Every word that no pass heard is listed, to be defended.",
+    caption: "Every word that no model heard is listed, to be defended.",
     command: () => ["$ tlab verify work final.txt"],
     lines: (cols) => {
       const p = picker("verify", cols);
@@ -217,7 +205,7 @@ const TERMS = {
     },
   },
   docx: {
-    caption: "The Word file, with the times taken from the passes.",
+    caption: "The Word file, with the times taken from the models.",
     command: () => ["$ tlab docx work final.txt final.docx", "    --title \"Lumavik Q3 2026\""],
     lines: (cols) => {
       const p = picker("docx", cols);
@@ -328,7 +316,7 @@ async function caption(page, text, { top, height, size }) {
 async function setBench(page, { pps, top }) {
   await page.evaluate(
     (o) => {
-      for (const key of ["voice", "pitch", "truth"]) view.rows[key].row.hidden = true;
+      for (const key of ["voice", "truth"]) view.rows[key].row.hidden = true;
       for (const pass of LAB.passes) view.rows[pass.name].name.querySelector("small")?.remove();
       view.rows.energy.name.querySelector("small").textContent = "hatched: digital silence";
       document.querySelector(".page").style.paddingTop = `${o.top}px`;
@@ -400,21 +388,9 @@ async function benchFilm(reel) {
   const page = reel.page;
   await openLab(page);
   await isolate(page, "#bench");
-  await caption(page, "The noise gate cut “un”.\nAll four passes hear “changed”.", { top: true, height: 86, size: 27 });
+  await caption(page, "The noise gate cut “un”.\nAll four models hear “changed”.", { top: true, height: 86, size: 27 });
   await setBench(page, { pps: 124, top: 90 });
   await playBench(reel, { total: 10400, from: 167.45, still: true });
-}
-
-const regionAt = (page, start, end, agreed) =>
-  page.evaluate(([a, b, all]) => LAB.regions.find((r) => Boolean(r.agreed) === all && r.s < b && r.e > a).id, [start, end, agreed]);
-
-const clipNumber = (page, region, id) => page.evaluate(([r, job]) => LAB.regions.find((x) => x.id === r).jobs.indexOf(job) + 1, [region, id]);
-
-async function showScores(page, region, clip) {
-  const number = clip ? await clipNumber(page, region, clip) : 1;
-  await page.evaluate((id) => setDispute(id), region);
-  const several = await page.evaluate((id) => document.querySelectorAll(`#d-${id} .clipset`).length, region);
-  await isolate(page, several ? `#d-${region} .clipset:nth-of-type(${number}) .models` : `#d-${region} .models`);
 }
 
 async function fadeHold(reel, key, ms, draw) {
@@ -454,39 +430,24 @@ async function walkthrough(reel) {
   reel.frames[reel.frames.length - 1].ms += 900;
 
   await page.goto(STAGE);
-  await playTerm(reel, "asr", look, 4800);
-  await playTerm(reel, "speakers", look, 5500);
-  await playTerm(reel, "compare", look, 5500);
+  await playTerm(reel, "asr", look, 5600);
 
-  await openLab(page);
-  await showScores(page, await regionAt(page, 240.4, 241.4, false), shortestClip("fourth quarter", "fourth year")[0]);
-  await page.addStyleTag({ content: ".detail { border: 0; box-shadow: none; background: none; font-size: 1.1rem; } .cand { font-size: 1.05rem; margin-bottom: 1.1rem; } h4 { font-size: 1.1rem; } .page { padding: 80px 40px 0; }" });
-  await page.evaluate(() => {
-    for (const model of document.querySelectorAll(".models > *")) {
-      const heading = model.querySelector("h4");
-      heading.textContent = heading.textContent.split(":")[0];
-      for (const row of [...model.querySelectorAll(".cand")].slice(1, -1)) row.remove();
-    }
-  });
-  await caption(page, "Scored against the audio, “fourth quarter” beats “fourth year”.", band);
-  await fadeHold(reel, "dispute", 5200, async () => {});
+  const wide = await page.context().browser().newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1.5, colorScheme: "light", locale: "en-GB" });
+  reel.page = await wide.newPage();
+  await editScene(new Hand(reel, 116));
+  reel.page = page;
+  await wide.close();
 
   await openLab(page);
   await isolate(page, "#bench");
-  await caption(page, "Here the noise gate cut the first syllable of “unchanged”.", band);
+  await caption(page, "What happened there: the noise gate cut the first syllable of “unchanged”.", band);
   await page.addStyleTag({ content: "#bench { --lane: 1.7rem; --label: 10rem; font-size: 16px; } #bench .row > .name { font-size: 16px; }" });
   await setBench(page, { pps: 180, top: 52 });
   await playBench(reel, { total: 8400, from: 167.5, still: true, rate: 0.85 });
 
-  await openLab(page);
-  await showScores(page, await regionAt(page, 169.6, 170.5, true));
-  await page.addStyleTag({ content: ".detail { border: 0; box-shadow: none; background: none; } .cand { font-size: 1.3rem; margin-bottom: 1.4rem; } h4 { font-size: 1.15rem; } .page { padding: 110px 40px 0; }" });
-  await caption(page, "The audio says “changed”, and it cannot settle this.", band);
-  await fadeHold(reel, "margin", 5200, async () => {});
-
   await page.goto(STAGE);
   const note = output("note");
-  const at = find("note", /^## Where the audio could not decide/);
+  const at = find("note", /^## Places the audio could not decide/);
   const lines = [CUT, ...note.slice(at, at + 3).flatMap((l) => wrap(l.replaceAll("**", ""), 84)), CUT];
   for (const line of lines) line.key = /was chosen|stays where|fact sheet/.test(line.text);
   const noteState = { kind: "term", command: ["$ cat note.md"], typed: 13, lines, shown: lines.length, picked: true, size: 17, big: 27, band: 92 };
@@ -503,8 +464,10 @@ async function walkthrough(reel) {
   await playTerm(reel, "verify", look, 5500);
   await playTerm(reel, "docx", look, 4200);
   await stageShot(reel, { kind: "doc", title: "Lumavik Q3 2026", parts: docParts(), caption: "And the Word file is ready.", big: 27, band: 92 }, 3800);
-  const results = json("demo", "results.json");
-  const closing = { ...card, title: "Transcript Lab", text: [`Finished transcript: ${results.clean.final.errors} word errors against the answer key of this synthetic call.`, "A real call is harder."] };
+  const [made, real] = [json("demo", "results.json"), json("bench", "finished.json")];
+  const closing = { ...card, title: "Transcript Lab", text: [
+    `This synthetic call: ${made.clean.final.errors} word errors in the finished transcript.`,
+    `${Math.round(real.minutes)} minutes of a real call: ${real.errors.finished} errors in ${real.words.toLocaleString("en-GB")} words, of ${real.errors.co2} in the draft.`] };
   await stageShot(reel, closing, 4000);
 }
 
@@ -517,6 +480,159 @@ function docParts() {
     if (parts.length > 14) break;
   }
   return parts;
+}
+
+const POINTER = `<svg id="pointer" viewBox="0 0 24 24" width="30" height="30"><path d="M4 2l15 12-7 .8 4 7.2-3 1.6-4-7.3-5 4.7z" fill="#1b1d1f" stroke="#fff" stroke-width="1.6"/></svg>`;
+let editing = null;
+
+function editServer() {
+  if (editing) return editing;
+  const work = path.join(job(), "Lumavik Q3 2026");
+  fs.cpSync(path.join(jobDir, "work"), work, { recursive: true });
+  const env = { ...process.env, BROWSER: "/usr/bin/true", PYTHONPATH: path.join(ROOT, "src"), PYTHONUNBUFFERED: "1" };
+  const tool = spawn(PYTHON, ["-m", "transcript_lab", "edit", work], { env, stdio: ["ignore", "pipe", "inherit"] });
+  editing = { tool, work, url: new Promise((done, fail) => {
+    let told = "";
+    tool.stdout.on("data", (part) => { told += part; const url = /http:\S+/.exec(told); if (url) done(url[0]); });
+    tool.on("close", () => fail(new Error(`tlab edit stopped: ${told}`)));
+  }) };
+  return editing;
+}
+
+class Hand {
+  constructor(reel, band = 0) {
+    Object.assign(this, { reel, page: reel.page, band, count: 0 });
+  }
+
+  async open() {
+    const { url, work } = editServer();
+    for (const file of ["final.txt", "edit.json"]) fs.rmSync(path.join(work, file), { force: true });
+    await this.page.goto(await url);
+    await this.page.waitForSelector("article");
+    await this.page.evaluate((pointer) => {
+      const film = { t: 0, on: false };
+      const tell = (name) => sound.dispatchEvent(new Event(name));
+      Object.defineProperties(sound, {
+        currentTime: { get: () => film.t, set: (t) => { film.t = t; follow(); } },
+        paused: { get: () => !film.on },
+        play: { value: () => { film.on = true; tell("play"); return Promise.resolve(); } },
+        pause: { value: () => { film.on = false; tell("pause"); } },
+      });
+      window.tick = (seconds) => { if (film.on) sound.currentTime = film.t + seconds; };
+      const holder = document.createElement("div");
+      holder.innerHTML = pointer;
+      document.body.append(holder.firstChild);
+      Object.assign(document.getElementById("pointer").style, { position: "fixed", zIndex: 99, pointerEvents: "none" });
+      document.documentElement.style.overflow = "hidden";
+    }, POINTER);
+    await this.point(700, 470);
+  }
+
+  async shot(ms = STEP) {
+    this.count += 1;
+    await this.page.evaluate((seconds) => window.tick(seconds), ms / 1000);
+    return this.reel.add(`hand-${this.count}`, ms, async () => {});
+  }
+
+  async point(x, y) {
+    Object.assign(this, { x, y });
+    await this.page.mouse.move(x, y);
+    await this.page.evaluate(([left, top]) => Object.assign(document.getElementById("pointer").style, { left: `${left - 5}px`, top: `${top - 2}px` }), [x, y]);
+  }
+
+  async say(text) {
+    if (!this.band) return;
+    await this.page.evaluate(([told, band]) => {
+      const node = document.getElementById("band") || document.body.appendChild(Object.assign(document.createElement("div"), { id: "band" }));
+      Object.assign(node.style, {
+        position: "fixed", inset: "auto 0 0", height: `${band}px`, zIndex: 9, display: "flex", alignItems: "center", justifyContent: "center",
+        textAlign: "center", fontSize: "36px", fontWeight: 600, lineHeight: 1.25, background: "var(--paper)", padding: "0 20px",
+      });
+      node.textContent = told;
+      document.querySelector(".top").hidden = true;
+    }, [text, this.band]);
+  }
+
+  async listen(ms) {
+    for (let t = 0; t < ms; t += STEP) await this.shot();
+  }
+
+  async reach(target) {
+    const floor = this.page.viewportSize().height - this.band - 24;
+    for (let turns = 0; turns < 40; turns += 1) {
+      const box = await target.boundingBox();
+      const under = box.y + box.height - floor;
+      if (under <= 0) return;
+      await this.page.mouse.wheel(0, Math.min(60, Math.ceil(under)));
+      await this.shot();
+    }
+    throw new Error("the page does not scroll that far");
+  }
+
+  async click(target, ms = 480, side = 0.35) {
+    const box = await target.boundingBox();
+    const [x, y, right, down] = [this.x, this.y, box.x + box.width * side, box.y + box.height * 0.6];
+    for (let t = STEP; t <= ms; t += STEP) {
+      const way = 0.5 - Math.cos((Math.PI * t) / ms) / 2;
+      await this.point(x + (right - x) * way, y + (down - y) * way);
+      await this.shot();
+    }
+    await this.shot(2 * STEP);
+    await this.page.mouse.down();
+    await this.page.mouse.up();
+    await this.shot();
+  }
+
+  async type(text) {
+    await this.page.keyboard.press("Meta+a");
+    for (const letter of text) {
+      await this.page.keyboard.type(letter);
+      await this.shot();
+    }
+  }
+}
+
+const heard = (page, final) => page.evaluate((text) => {
+  const spot = slots().find((s) => s.item.m === at);
+  const { words, i, j } = neighbours(spot);
+  const near = (own) => [...words.slice(Math.max(0, i - 2), i), [own], ...words.slice(j, j + 2)].map((w) => w[0]).filter(Boolean).join(" ").toLowerCase();
+  return Math.max(0, (spot.mark.options || []).findIndex((option) => text.includes(near(option.text))));
+}, final);
+
+async function editScene(hand) {
+  const { page } = hand;
+  const place = page.locator("#place");
+  await hand.open();
+  await hand.say("The page goes from one doubtful place to the next. Click what was said.");
+  await hand.shot(hand.band ? 1800 : 700);
+  await hand.click(place.getByRole("button", { name: "Start" }));
+  const final = output("final").join(" ").toLowerCase();
+  for (let k = 0; k < SLOWLY; k += 1) {
+    await hand.listen(1700);
+    await hand.click(place.locator(".reading").nth(await heard(page, final)));
+  }
+  while (!(await place.locator("h3").textContent()).startsWith("Silence")) {
+    await page.keyboard.press(String((await heard(page, final)) + 1));
+    await hand.shot(3 * STEP);
+  }
+  await hand.say("No sound at all, and then “changed”. The sentence says otherwise.");
+  await hand.listen(hand.band ? 3600 : 2600);
+  await hand.click(place.locator(".own input"), 480, 0.3);
+  await hand.type("unchanged.");
+  const speaker = await page.evaluate(() => names().indexOf(doc.turns[slots().find((s) => s.item.m === at).t].sp));
+  await hand.click(place.getByRole("button", { name: "Use this" }));
+  await page.evaluate(() => sound.pause());
+  await hand.say("Type a name once, and it changes everywhere.");
+  await hand.reach(page.locator("#voices input").nth(speaker));
+  await hand.click(page.locator("#voices input").nth(speaker));
+  await hand.type("Helena Brandt");
+  await page.keyboard.press("Enter");
+  return hand.shot(2400);
+}
+
+async function editFilm(reel) {
+  const last = await editScene(new Hand(reel));
+  reel.still = last.file;
 }
 
 async function termFilm(reel, name) {
@@ -562,9 +678,11 @@ function mp4(dir, frames, target) {
 const FILMS = {
   "bench-light": { view: [640, 505], scale: 1.875, scheme: "light", limit: 3e6, play: benchFilm },
   "bench-dark": { view: [640, 505], scale: 1.875, scheme: "dark", limit: 3e6, play: benchFilm },
+  "edit-light": { view: [1280, 800], scale: 1.5, scheme: "light", limit: 4e6, play: editFilm },
+  "edit-dark": { view: [1280, 800], scale: 1.5, scheme: "dark", limit: 4e6, play: editFilm },
   walkthrough: { view: [960, 540], scale: 2, scheme: "light", limit: 8e6, play: walkthrough, video: true, width: 960 },
 };
-const HEIGHTS = { asr: 340, speakers: 480, compare: 455, score: 470, acoustics: 490, verify: 420, docx: 385 };
+const HEIGHTS = { asr: 400, speakers: 480, compare: 480, score: 470, acoustics: 490, verify: 420, docx: 385 };
 for (const name of Object.keys(TERMS)) FILMS[name] = { view: [600, HEIGHTS[name]], scale: 2, scheme: "light", limit: 1e6, play: (reel) => termFilm(reel, name) };
 
 async function make(browser, name) {
@@ -609,8 +727,9 @@ async function main() {
     for (const name of names) await make(browser, name);
   } finally {
     await browser.close();
+    if (editing) editing.tool.removeAllListeners("close").kill("SIGINT");
     if (jobDir) fs.rmSync(jobDir, { recursive: true, force: true });
   }
 }
 
-main();
+main().catch((error) => { console.error(error); process.exitCode = 1; });

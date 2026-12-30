@@ -19,7 +19,8 @@ import numpy as np
 from matplotlib.patches import Circle, FancyArrowPatch, FancyBboxPatch, Rectangle
 from PIL import Image, ImageDraw, ImageFont
 
-from transcript_lab.passes import ORDER, load_all, norm, ts
+from transcript_lab.models import for_language
+from transcript_lab.passes import load_all, norm, ts
 
 ROOT = Path(__file__).resolve().parent.parent
 DEMO = ROOT / "demo"
@@ -29,6 +30,7 @@ WIDTH = 760
 WIDE = 1000
 SANS = "DejaVu Sans"
 MONO = "DejaVu Sans Mono"
+FOUR = for_language("en")
 
 
 def read(path):
@@ -103,34 +105,26 @@ class Canvas:
 def pipeline(theme, colours):
     steps = [
         ("in", "The recording", None),
-        ("tool", "Four passes with four models", "tlab asr"),
-        ("tool", "Who speaks", "tlab speakers"),
-        ("tool", "Where the passes disagree", "tlab compare"),
-        ("tool", "Score each dispute against the audio", "tlab score"),
-        ("tool", "A closer look", "tlab words, tlab acoustics"),
-        ("you", "The operator writes the final text", "final.txt, not written by the tool"),
-        ("tool", "Check the text against the passes", "tlab verify"),
-        ("tool", "The Word file", "tlab docx"),
+        ("tool", "Four models write it down, and who speaks", "tlab asr"),
+        ("tool", "A draft with every doubtful place marked", "draft.txt, worksheet.md"),
+        ("you", "You or your AI settle the places", "tlab edit, or instructions.md"),
+        ("tool", "The check against the models", "tlab verify"),
+        ("tool", "Word file, subtitles, page with the sound", "tlab docx, tlab srt, tlab page"),
     ]
-    box, gap, top = 86, 30, 74
+    box, gap, top = 92, 34, 74
     cv = Canvas(top + len(steps) * (box + gap) - gap + 16, colours)
     cv.rect(24, 20, 34, 28, fill="raise", edge="accent", lw=2.5, radius=6)
     cv.text(70, 42, "The tool", 23)
     cv.rect(232, 20, 34, 28, fill="accent-soft", edge="accent", lw=2.5, radius=6, dash=(3, 2))
-    cv.text(278, 42, "The operator", 23)
+    cv.text(278, 42, "You or your AI", 23)
     y = top
     for i, (kind, title, command) in enumerate(steps):
-        if kind == "tool":
-            cv.rect(24, y, WIDTH - 48, box, fill="raise", edge="accent", lw=2.5, radius=10)
-        elif kind == "you":
-            cv.rect(24, y, WIDTH - 48, box, fill="accent-soft", edge="accent", lw=3, radius=10, dash=(3, 2))
-        else:
-            cv.rect(24, y, WIDTH - 48, box, edge="rule", lw=2.5, radius=10)
+        look = {"tool": {"fill": "raise", "edge": "accent", "lw": 2.5}, "in": {"edge": "rule", "lw": 2.5},
+                "you": {"fill": "accent-soft", "edge": "accent", "lw": 3, "dash": (3, 2)}}[kind]
+        cv.rect(24, y, WIDTH - 48, box, radius=10, **look)
+        cv.text(WIDTH / 2, y + (40 if command else 56), title, 27, bold=True, ha="center")
         if command:
-            cv.text(WIDTH / 2, y + 37, title, 27, bold=True, ha="center")
-            cv.text(WIDTH / 2, y + 70, command, 23, colour="ink" if kind == "you" else "accent", mono=kind == "tool", ha="center")
-        else:
-            cv.text(WIDTH / 2, y + 53, title, 27, bold=True, ha="center")
+            cv.text(WIDTH / 2, y + 74, command, 22, colour="ink" if kind == "you" else "accent", mono=True, ha="center")
         if i < len(steps) - 1:
             cv.arrow((WIDTH / 2, y + box + 3), (WIDTH / 2, y + box + gap - 3))
         y += box + gap
@@ -138,54 +132,47 @@ def pipeline(theme, colours):
 
 
 def pipeline_wide(theme, colours):
-    models = [("Cohere", "Transcribe 2.0"), ("Parakeet", "v3"), ("Whisper", "large-v3"), ("Qwen3-ASR", "1.7B")]
-    cv = Canvas(474, colours, WIDE)
+    models = ["Cohere Transcribe 2.0", "Parakeet v3", "Whisper large-v3", "Qwen3-ASR 1.7B"]
+    cv = Canvas(400, colours, WIDE)
 
     def box(x, y, w, h, lines, kind="tool"):
         style = {"tool": {"fill": "raise", "edge": "accent", "lw": 2},
                  "you": {"fill": "accent-soft", "edge": "accent", "lw": 2.5, "dash": (3, 2)},
                  "in": {"edge": "muted", "lw": 1.5}}[kind]
         cv.rect(x, y, w, h, radius=8, **style)
-        pitch = 22
+        pitch = 23
         first = y + h / 2 - pitch * (len(lines) - 1) / 2
         for i, (text, role) in enumerate(lines):
             colour = "accent" if role == "cmd" and kind == "tool" else "ink"
-            cv.text(x + w / 2, first + i * pitch, text, 15 if role == "cmd" else 17, colour=colour, bold=role == "head",
+            cv.text(x + w / 2, first + i * pitch, text, 14 if role == "cmd" else 17, colour=colour, bold=role == "head",
                     mono=role == "cmd", ha="center", va="center")
 
-    cv.rect(16, 16, 24, 20, fill="raise", edge="accent", lw=2, radius=4)
-    cv.text(48, 32, "The tool", 16)
-    cv.rect(146, 16, 24, 20, fill="accent-soft", edge="accent", lw=2, radius=4, dash=(3, 2))
-    cv.text(178, 32, "The operator", 16)
-    mid = 248
-    box(12, mid - 44, 104, 88, [("The", "head"), ("recording", "head")], "in")
-    cv.arrow((118, mid), (134, mid))
-    cv.text(214, 78, "Four passes", 17, bold=True, ha="center")
-    cv.text(214, 100, "tlab asr", 15, colour="accent", mono=True, ha="center")
-    for i, lines in enumerate(models):
-        box(136, 116 + i * 68, 156, 60, [(line, "plain") for line in lines])
-    cv.arrow((294, mid), (312, mid))
-    cv.text(421, 78, "The evidence", 17, bold=True, ha="center")
-    steps = [("Who speaks", ["tlab speakers"]), ("Where they disagree", ["tlab compare"]), ("Score against audio", ["tlab score"]),
-             ("A closer look", ["tlab words", "tlab acoustics"])]
-    y = 92
-    for i, (title, commands) in enumerate(steps):
-        h = 58 + 22 * (len(commands) - 1)
-        box(314, y, 214, h, [(title, "head"), *[(c, "cmd") for c in commands]])
-        if i < len(steps) - 1:
-            cv.arrow((421, y + h + 2), (421, y + h + 22))
-        y += h + 24
-    cv.arrow((530, mid), (548, mid))
-    box(550, mid - 66, 146, 132, [("The operator", "head"), ("writes the", "head"), ("final text", "head"), ("final.txt", "cmd")], "you")
-    cv.arrow((698, mid), (718, mid))
-    box(720, mid - 52, 130, 104, [("Check", "head"), ("against", "head"), ("the passes", "head"), ("tlab verify", "cmd")])
-    cv.line([785, 785], [mid + 54, mid + 100], "accent", 2)
-    cv.line([785, 623], [mid + 100, mid + 100], "accent", 2)
-    cv.arrow((623, mid + 101), (623, mid + 69), "accent")
-    cv.text(704, mid + 124, "Back to the operator until", 15, ha="center")
-    cv.text(704, mid + 145, "every finding has a reason", 15, ha="center")
-    cv.arrow((852, mid), (872, mid))
-    box(874, mid - 44, 114, 88, [("Word file", "head"), ("tlab docx", "cmd")])
+    cv.rect(12, 14, 24, 20, fill="raise", edge="accent", lw=2, radius=4)
+    cv.text(44, 30, "The tool", 16)
+    cv.rect(142, 14, 24, 20, fill="accent-soft", edge="accent", lw=2, radius=4, dash=(3, 2))
+    cv.text(174, 30, "You or your AI", 16)
+    mid = 214
+    box(12, mid - 40, 106, 80, [("The", "head"), ("recording", "head")], "in")
+    cv.arrow((120, mid), (136, mid))
+    cv.text(236, 78, "tlab asr", 15, colour="accent", mono=True, ha="center")
+    for i, name in enumerate([*models, "Who speaks"]):
+        box(138, 94 + i * 48, 196, 40, [(name, "plain")])
+    cv.arrow((336, mid), (352, mid))
+    box(354, mid - 62, 160, 124, [("A draft with", "head"), ("every doubtful", "head"), ("place marked", "head"), ("worksheet.md", "cmd")])
+    cv.arrow((516, mid), (532, mid))
+    box(534, mid - 76, 160, 152, [("You or your AI", "head"), ("settle the", "head"), ("places", "head"), ("tlab edit, or", "cmd"),
+                                  ("instructions.md", "cmd")], "you")
+    cv.arrow((696, mid), (712, mid))
+    box(714, mid - 54, 124, 108, [("The check", "head"), ("against the", "head"), ("models", "head"), ("tlab verify", "cmd")])
+    cv.line([776, 776], [mid + 56, mid + 108], "accent", 2)
+    cv.line([776, 614], [mid + 108, mid + 108], "accent", 2)
+    cv.arrow((614, mid + 109), (614, mid + 79), "accent")
+    cv.text(695, mid + 132, "Back until every", 15, ha="center")
+    cv.text(695, mid + 153, "finding has a reason", 15, ha="center")
+    for i, (title, command) in enumerate((("Word file", "tlab docx"), ("Subtitles", "tlab srt"), ("Web page", "tlab page"))):
+        y = mid - 92 + i * 64
+        cv.arrow((840, mid), (862, y + 28))
+        box(864, y, 124, 56, [(title, "head"), (command, "cmd")])
     return cv.save("pipeline-wide", theme, "svg")
 
 
@@ -217,8 +204,8 @@ def bands():
     lines = key["lines"]
     cast = [v["name"] for v in key["cast"].values()]
     truth = [(x["name"], x["start"], x["end"]) for x in lines]
-    words = read(DEMO / "job" / "speakers-first-run.json")["words"]
-    voice = [(w["sp"], w["s"], w["e"]) for w in words]
+    people = read(DEMO / "results.json")["speakers"]["found"]["people"]
+    voice = [(people[w["sp"]], w["s"], w["e"]) for w in read(WORK / "speakers.json")["words"]]
     voice_wrong = []
     for who, s, e in voice:
         here = [n for n, a, b in truth if a <= (s + e) / 2 <= b]
@@ -232,7 +219,7 @@ def bands():
             platform_wrong.append(("x", s, e))
     return cast, key["duration"], [
         ("Answer key", None, merge(truth, 1.5), []),
-        ("Voice models, first run", "voice_models", merge(voice, 1.5), merge(voice_wrong, 2)),
+        ("Found by the tool", "found", merge(voice, 1.5), merge(voice_wrong, 2)),
         ("Platform transcript", "platform", merge(platform, 1.5), merge(platform_wrong, 2)),
     ]
 
@@ -253,8 +240,8 @@ def speakers(theme, colours, wide=False):
     def px(t):
         return x0 + (x1 - x0) * t / duration
 
-    voice, platform = (round(shares[k]["share"] * 100) for k in ("voice_models", "platform"))
-    finding = f"Voice models {voice}%, platform transcript {platform}%"
+    found, platform = (shares[k]["share"] for k in ("found", "platform"))
+    finding = f"The tool {found:.1%}, platform transcript {platform:.1%}"
     if wide:
         cv.text(24, 32, "Who speaks: words under the right name", 22, bold=True)
         cv.text(x1, 32, finding, 18, ha="right")
@@ -262,7 +249,7 @@ def speakers(theme, colours, wide=False):
         cv.text(24, 42, "Who speaks: words under the right name", 29, bold=True)
         cv.text(24, 80, finding, 27)
     for title, share, spans, wrong in rows:
-        label = title if share is None else f"{title}: {round(shares[share]['share'] * 100)}% right"
+        label = title if share is None else f"{title}: {shares[share]['share']:.1%} right"
         cv.text(24, top + (18 if wide else 22), label, 16 if wide else 25, bold=True)
         y = top + head
         for i, name in enumerate(cast):
@@ -308,14 +295,14 @@ def clock(t):
     return ts(t).split(".")[0]
 
 
-def scored_pairs(one, other):
+def scored(*wordings):
     found = []
-    for path in sorted(WORK.glob("scores_jobs*.json")):
-        for job in read(path).values():
-            tables = {model: {text: p for p, text in rows} for model, rows in job["scores"].items()}
-            text = next((t for t in tables["wv3"] if one in t and t.replace(one, other) in tables["wv3"]), None)
-            if text:
-                found.append((job["span"], {m: (t[text], t[text.replace(one, other)]) for m, t in tables.items()}))
+    for job in read(WORK / "scores_jobs.json").values():
+        tables = {model: {text: p for p, text in rows} for model, rows in job["scores"].items()}
+        for text in tables["wv3"]:
+            versions = [text.replace(wordings[0], w) for w in wordings]
+            if wordings[0] in text and all(v in tables["wv3"] for v in versions):
+                found.append((job["span"], {m: [t[v] for v in versions] for m, t in tables.items()}))
     return sorted(found, key=lambda x: x[0][1])
 
 
@@ -332,23 +319,21 @@ def gate_data():
     count = list(heard.values()).count(common)
     a, rate = samples()
     gap0, gap1 = longest_silence(a, rate, start, end)
-    title = f"All {count} passes hear “{common}”" if count == len(heard) else f"{count} of {len(heard)} passes hear “{common}”"
+    title = f"{'All' if count == len(heard) else f'{count} of'} {len(heard)} models hear “{common}”"
     words = []
-    for w in passes[ORDER[0]]:
+    for w in passes[FOUR[0]]:
         if start <= w["s"] and w["e"] <= end + 0.1:
             if words and (w["s"] < gap0) == (words[-1][1] < gap0):
                 words[-1] = [f"{words[-1][0]} {w['raw']}", words[-1][1], w["e"]]
             else:
                 words.append([w["raw"], w["s"], w["e"]])
-    _, tables = next(x for x in scored_pairs(" changed", " unchanged") if x[0][0] < start)
-    scored = {model: dict(zip(("changed", "unchanged"), pair, strict=True)) for model, pair in tables.items()}
-    return title, said, a[int(start * rate):int(end * rate)].astype(float), start, end, gap0, gap1, words, scored
+    return title, said, a[int(start * rate):int(end * rate)].astype(float), start, end, gap0, gap1, words
 
 
 def gate(theme, colours, wide=False):
-    title, said, part, start, end, gap0, gap1, words, scored = gate_data()
+    title, said, part, start, end, gap0, gap1, words = gate_data()
     width = WIDE if wide else WIDTH
-    cv = Canvas(468 if wide else 764, colours, width)
+    cv = Canvas(340 if wide else 480, colours, width)
     x0, x1 = 24, width - 24
 
     def px(t):
@@ -380,68 +365,43 @@ def gate(theme, colours, wide=False):
         cv.text(min(max((px(s) + px(e)) / 2, x0 + half), x1 - half), top + height + (34 if wide else 44), label,
                 18 if wide else 23, ha="center")
     cv.text(x0, 322 if wide else 458, "Words and times as Cohere Transcribe wrote them", small, colour="muted")
-    y = 340 if wide else 494
-    cv.line([x0, x1], [y, y], "rule", 2)
-    cv.text(x0, y + (34 if wide else 38), "Score against the audio", 19 if wide else 26, bold=True)
-    cv.text(x0, y + (60 if wide else 70), "Log-likelihood: closer to zero is better", small, colour="muted")
-    if wide:
-        columns = [(700, "wv3", "Whisper"), (880, "qw3", "Qwen")]
-        word_x, note_x, heads, first, step, size, box = 390, 516, y + 28, y + 64, 36, 19, (120, 30, 22)
-    else:
-        columns = [(470, "wv3", "Whisper"), (650, "qw3", "Qwen")]
-        word_x, note_x, heads, first, step, size, box = x0, 224, y + 140, y + 188, 46, 27, (140, 42, 31)
-    for x, _, label in columns:
-        cv.text(x, heads, label, small, colour="muted", ha="center")
-    for row, word in enumerate(("changed", "unchanged")):
-        yy = first + row * step
-        cv.text(word_x, yy, f"“{word}”", size, bold=True)
-        for x, model, _ in columns:
-            table = scored[model]
-            best = table[word] == max(table.values())
-            if best:
-                cv.rect(x - box[0] / 2, yy - box[2], box[0], box[1], fill="raise", edge="ink", lw=2, radius=7)
-            cv.text(x, yy, f"{table[word]:.2f}", size, bold=best, ha="center")
-        if all(scored[m][word] == max(scored[m].values()) for m in scored):
-            cv.text(note_x, yy, "scores higher", small, colour="muted")
     return cv.save("gate-wide" if wide else "gate", theme, "png")
 
 
 def dispute(theme, colours, wide=False):
     second = next(x["start"] for x in read(DEMO / "key" / "timeline.json")["lines"] if x.get("trap") == "overlap")
-    fitting = scored_pairs("fourth quarter", "fourth year")
-    clips = [(span, tables, "Clip ends as the second voice starts" if span[1] < second + 0.6 else "Clip with both voices")
+    fitting = scored("fourth quarter.", "fourth.", "fourth year.")
+    clips = [(tables, "Clip ends as the second voice starts" if span[1] < second + 0.6 else "Clip with both voices")
              for span, tables in (fitting[0], fitting[-1])]
+    at = clock(fitting[0][0][1])
     models = [("wv3", "Whisper large-v3"), ("qw3", "Qwen3-ASR 1.7B")]
-    data = {(k, model, w): value for k, (_, tables, _) in enumerate(clips) for model, _ in models
-            for w, value in zip(("quarter", "year"), tables[model], strict=True)}
-    low = int(np.floor(min(data.values()) / 4) * 4)
-    wins = all(data[k, m, "quarter"] > data[k, m, "year"] for k in range(len(clips)) for m, _ in models)
-    title = "“Fourth quarter” beats “fourth year”" if wins else "“Fourth quarter” against “fourth year”"
-    at = clock(clips[0][0][1])
+    every = [tables[m] for tables, _ in clips for m, _ in models]
+    low = int(np.floor(min(map(min, every)) / 4) * 4)
+    title = "“Quarter” beats “year” every time" if all(quarter > year for quarter, _, year in every) else "“Quarter” against “year”"
     width = WIDE if wide else WIDTH
     cv = Canvas(394 if wide else 814, colours, width)
     cv.text(24, 34 if wide else 42, title, 24 if wide else 31, bold=True)
-    cv.text(24, 62 if wide else 80, f"Log-likelihood of each wording at about {at}", 17 if wide else 24)
-    legend, size = ((650, 34), (842, 34)) if wide else ((36, 122), (316, 122)), 17 if wide else 24
-    for (x, y), fill, edge, label in zip(legend, ("sp0", "paper"), ("sp0", "sp1"), ("“fourth quarter”", "“fourth year”"), strict=True):
-        cv.dot(x, y - 7, 9 if wide else 11, fill, edge, 3 if wide else 4)
+    cv.text(24, 62 if wide else 80, f"Log-likelihood of three wordings at about {at}", 17 if wide else 24)
+    legend, size = ((540, 34), (724, 34), (880, 34)) if wide else ((36, 122), (290, 122), (510, 122)), 17 if wide else 24
+    looks = [("sp0", "sp0"), ("muted", "muted"), ("paper", "sp1")]
+    for (x, y), k, label in zip(legend, (0, 2, 1), ("“fourth quarter”", "“fourth year”", "“fourth”"), strict=True):
+        cv.dot(x, y - 7, 9 if wide else 11, *looks[k], 3 if wide else 4)
         cv.text(x + (16 if wide else 20), y, label, size)
 
-    def panel(x0, x1, left, y, clip, label):
+    def panel(x0, x1, left, y, tables, label):
         cv.text(left, y, label, 19 if wide else 26, bold=True)
         y += 34 if wide else 36
         for model, name in models:
             cv.text(left, y, name, 15 if wide else 22, colour="muted")
             axis = y + (26 if wide else 28)
             cv.line([x0, x1], [axis, axis], "rule", 2)
-            q, other = data[clip, model, "quarter"], data[clip, model, "year"]
-            qx, ox = (x0 + (x1 - x0) * (v - low) / -low for v in (q, other))
-            cv.line([ox, qx], [axis, axis], "muted", 3)
-            cv.dot(qx, axis, 10 if wide else 12, "sp0", "sp0")
-            cv.dot(ox, axis, 9 if wide else 11, "paper", "sp1", 3 if wide else 4)
-            below = 30 if wide else 39
-            cv.text(qx, axis + below, f"{q:.1f}", 17 if wide else 24, bold=True, ha="center")
-            cv.text(ox, axis + below, f"{other:.1f}", 17 if wide else 24, ha="center")
+            at = [x0 + (x1 - x0) * (v - low) / -low for v in tables[model]]
+            cv.line([min(at), max(at)], [axis, axis], "muted", 3)
+            for k in (1, 2, 0):
+                cv.dot(at[k], axis, (10, 8, 9)[k] if wide else (12, 9, 11)[k], *looks[k], 3 if wide else 4)
+                away = (30, -16, 30)[k] if wide else (39, -20, 39)[k]
+                cv.text(at[k], axis + away, f"{tables[model][k]:.1f}", 17 if wide else 24, bold=k == 0, ha="center",
+                        colour="muted" if k == 1 else "ink")
             y += 92 if wide else 112
 
     def scale(x0, x1, axis):
@@ -452,13 +412,13 @@ def dispute(theme, colours, wide=False):
             cv.text(x, axis + (24 if wide else 34), str(v), 15 if wide else 22, colour="muted", ha="center")
 
     if wide:
-        for k, ((x0, x1, left), (*_, label)) in enumerate(zip(((52, 462, 24), (540, 950, 512)), clips, strict=True)):
-            panel(x0, x1, left, 104, k, label)
+        for (x0, x1, left), (tables, label) in zip(((52, 462, 24), (540, 950, 512)), clips, strict=True):
+            panel(x0, x1, left, 104, tables, label)
             scale(x0, x1, 316)
         cv.text(WIDE - 24, 376, "Closer to zero is better →", 16, bold=True, ha="right")
     else:
-        for k, (y, (*_, label)) in enumerate(zip((184, 468), clips, strict=True)):
-            panel(60, WIDTH - 60, 24, y, k, label)
+        for y, (tables, label) in zip((184, 468), clips, strict=True):
+            panel(60, WIDTH - 60, 24, y, tables, label)
         scale(60, WIDTH - 60, 732)
         cv.text(WIDTH - 24, 804, "Closer to zero is better →", 23, bold=True, ha="right")
     return cv.save("dispute-wide" if wide else "dispute", theme, "png")
@@ -472,7 +432,7 @@ def errors(theme, colours):
     cv = Canvas(800, colours)
     x0, x1 = 24, WIDTH - 130
     cv.text(x0, 42, "Word errors against the clean transcript", 29, bold=True)
-    low, high = min(rates[p] for p in ORDER), max(rates[p] for p in ORDER)
+    low, high = min(rates[p] for p in FOUR), max(rates[p] for p in FOUR)
     cv.text(x0, 80, f"Single passes {low:.1f} to {high:.1f}%, finished {rates['final']:.1f}%", 25)
 
     def bar(y, key, fill, edge="none"):
@@ -484,7 +444,7 @@ def errors(theme, colours):
         cv.text(x0 + width + 14, y + 37, f"{rates[key]:.1f}%", 26, bold=True)
 
     y = 134
-    for key in ORDER:
+    for key in FOUR:
         bar(y, key, "muted")
         y += 76
     bar(y, "final", "accent")
@@ -508,7 +468,7 @@ def errors_wide(theme, colours):
     top_rate = max(rates.values())
     cv = Canvas(466, colours, WIDE)
     x0, x1 = 230, WIDE - 90
-    low, high = min(rates[p] for p in ORDER), max(rates[p] for p in ORDER)
+    low, high = min(rates[p] for p in FOUR), max(rates[p] for p in FOUR)
     cv.text(24, 34, "Word errors against the clean transcript", 24, bold=True)
     cv.text(24, 62, f"Single passes {low:.1f} to {high:.1f}%, finished {rates['final']:.1f}%", 18)
     cv.text(WIDE - 24, 62, f"Synthetic call, {results['key_words']['clean']} words.", 15, colour="muted", ha="right")
@@ -522,7 +482,7 @@ def errors_wide(theme, colours):
         cv.text(x0 + length + 12, y + 21, f"{rates[key]:.1f}%", 19, bold=True)
 
     y = 86
-    for key in ORDER:
+    for key in FOUR:
         bar(y, key, "muted")
         y += 44
     bar(y, "final", "accent")
