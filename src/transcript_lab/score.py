@@ -2,12 +2,9 @@ import argparse
 import json
 import os
 import sys
-import tempfile
-import wave
 
-import numpy as np
-
-from .models import MODELS, cut, for_language, load_audio_model, logprobs, qwen_reads
+from .asr import language_of
+from .models import EDDA, MODELS, cut, for_language, load_audio_model, logprobs, parakeet_hears, qwen_reads
 from .passes import SR, inside, read_wav, require_mlx, window
 
 
@@ -15,10 +12,10 @@ def span_of(j):
     return window(j["span"]) if "span" in j else (j["start"], j["end"])
 
 
-def cohere_pass(repo, audio, jobs, lang, res):
-    model = load_audio_model(repo)
+def first_pass(name, audio, jobs, lang, res):
+    model, more = load_audio_model(MODELS[name]), EDDA if name == "ed2" else {}
     for j in jobs:
-        res[j["id"]]["free"]["co2"] = model.generate(cut(audio, *span_of(j)), language=lang).text.strip()
+        res[j["id"]]["free"][name] = model.generate(cut(audio, *span_of(j)), language=lang, **more).text.strip()
 
 
 def whisper_pass(repo, audio, jobs, lang, res, free):
@@ -62,18 +59,11 @@ def qwen_pass(repo, audio, jobs, lang, res, free):
 
 def parakeet_pass(repo, audio, jobs, res):
     from parakeet_mlx import from_pretrained
-    m = from_pretrained(repo)
-    with tempfile.TemporaryDirectory() as tmp:
-        fn = os.path.join(tmp, "clip.wav")
-        for j in jobs:
-            with wave.open(fn, "w") as o:
-                o.setnchannels(1)
-                o.setsampwidth(2)
-                o.setframerate(SR)
-                o.writeframes((cut(audio, *span_of(j)) * 32768).astype(np.int16).tobytes())
-            r = m.transcribe(fn)
-            low = [f"{t.text.strip()}({t.confidence:.2f})" for s in r.sentences for t in s.tokens if t.confidence < 0.9]
-            res[j["id"]]["free"]["pk3"] = r.text.strip() + (f"   [low: {' '.join(low)}]" if low else "")
+    model = from_pretrained(repo)
+    for j in jobs:
+        heard = parakeet_hears(model, cut(audio, *span_of(j)))
+        low = [f"{t.text.strip()}({t.confidence:.2f})" for t in heard.tokens if t.confidence < 0.9]
+        res[j["id"]]["free"]["pk3"] = heard.text.strip() + (f"   [low: {' '.join(low)}]" if low else "")
 
 
 def report(jobs, res):
@@ -93,7 +83,7 @@ def main(argv=None, prog=None):
                                  "Qwen. Higher wins; a gap under about 3 is a close call.")
     ap.add_argument("work")
     ap.add_argument("jobs", help='JSON list: {"id", "span": "mm:ss.s-mm:ss.s", "prompt": "...", "candidates": [...]}')
-    ap.add_argument("--lang", default="en")
+    ap.add_argument("--lang", default=None, help="language code, default the one of the passes")
     ap.add_argument("--no-free", action="store_true", help="skip the free transcriptions, score the candidates only")
     a = ap.parse_args(argv)
     require_mlx()
@@ -107,13 +97,13 @@ def main(argv=None, prog=None):
             sys.exit(f"{j['id']}: the clip is {s1 - s0:.0f} s long, and Whisper scores 30 s at most")
     if len({j["id"] for j in jobs}) < len(jobs):
         sys.exit("two jobs have the same id")
-    res = {j["id"]: {"span": span_of(j), "free": {}, "scores": {}} for j in jobs}
+    res, lang = {j["id"]: {"span": span_of(j), "free": {}, "scores": {}} for j in jobs}, a.lang or language_of(a.work)
     if not a.no_free:
-        if "co2" in for_language(a.lang):
-            cohere_pass(MODELS["co2"], audio, jobs, a.lang, res)
+        for name in {"co2", "ed2"} & {*for_language(lang)}:
+            first_pass(name, audio, jobs, lang, res)
         parakeet_pass(MODELS["pk3"], audio, jobs, res)
-    whisper_pass(MODELS["wv3"], audio, jobs, a.lang, res, not a.no_free)
-    qwen_pass(MODELS["qw3"], audio, jobs, a.lang, res, not a.no_free)
+    whisper_pass(MODELS["wv3"], audio, jobs, lang, res, not a.no_free)
+    qwen_pass(MODELS["qw3"], audio, jobs, lang, res, not a.no_free)
     report(jobs, res)
     out = os.path.join(a.work, "scores_" + os.path.splitext(os.path.basename(a.jobs))[0] + ".json")
     json.dump(res, open(out, "w", encoding="utf8"), ensure_ascii=False, indent=1)

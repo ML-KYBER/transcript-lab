@@ -2,8 +2,10 @@ import re
 
 import numpy as np
 
-from transcript_lab.asr import borrow_times, fill_times, sentences
+from transcript_lab.asr import apart
 from transcript_lab.models import MODELS, VERSIONS, words_of
+from transcript_lab.timing import borrow_times, fill_times, sentences
+from transcript_lab.voices import DIARISER, EARS
 
 
 def words(text):
@@ -21,6 +23,12 @@ def times(ws):
 def test_a_word_has_the_confidence_of_its_weakest_token():
     offsets = [(0, 3), (3, 7), (7, 8), (8, 13)]
     assert words_of("Lumavik, grew", offsets, np.log([0.9, 0.5, 0.8, 0.7])) == [{"w": "Lumavik,", "p": 0.5}, {"w": "grew", "p": 0.7}]
+
+
+def test_sentences_that_edda_glues_together_come_apart():
+    assert apart("ligger på toppenPå den side.Marginen var 7,5.Og") == "ligger på toppen På den side. Marginen var 7,5. Og"
+    kept = "SimCorp voksede f.eks. 3,5% p.a. i U.S. med iPhone, bl.a. pHværdien"
+    assert apart(kept) == kept
 
 
 def test_times_come_from_the_first_pass_that_heard_the_word():
@@ -63,5 +71,5 @@ def test_sentences():
 
 
 def test_what_mlx_audio_loads_is_held_at_one_version():
-    assert set(VERSIONS) == {MODELS["co2"], MODELS["qw3"]}
+    assert set(VERSIONS) == {MODELS["co2"], MODELS["ed2"], MODELS["qw3"], DIARISER, EARS}
     assert all(re.fullmatch(r"[0-9a-f]{40}", v) for v in VERSIONS.values())
