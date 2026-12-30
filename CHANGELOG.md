@@ -1,5 +1,30 @@
 # Changelog
 
+## 1.3.0, 2026-12-30
+
+A job is now two commands: `tlab asr` and `tlab edit`.
+
+- **A page to finish the text.** `tlab edit` opens it in your browser. It goes from one doubtful place to the next, plays it, shows what each model heard, and saves as you go. You name the speakers there and make the files. It comes from your own Mac and nobody else can reach it.
+- **Speakers without marking.** `tlab asr` finds out who speaks by itself. `tlab speakers --speaker` is still there for two voices it confuses.
+- **A worksheet.** `tlab asr` writes `worksheet.md`, the draft with a mark at every doubtful place, and `instructions.md`, so that an AI can go on from there.
+- **A model that skipped a whole stretch has no say there.** Whisper now and then writes nothing for the opening of a call, and one mark then covered all of it.
+- **More of the mistakes are marked.** A place where only Parakeet or only Qwen differs is now on the list too, and so is silence inside a sentence. In the six long recordings of the benchmark, 98% of the errors that another model had right get a mark. It was 77%.
+- **Fewer marks that mean nothing.** British against American spelling, "Q four" against "Q4" and "Q and A" against "Q&A" are no longer listed.
+- **Danish.** Whisper writes the draft of a Danish call, and Edda, a model trained on Danish speech, checks it. Danish numbers in words are read as digits. A call that was run in the wrong language starts over when you run it again with the right one.
+- **Names from the company's material.** `tlab asr call.mp3 --material slides.pdf report.pdf`
+- **A quick draft.** `--quick` runs only the first model and the speakers.
+- `tlab asr` keeps the Mac awake while it works. Before, a long call stopped halfway when nobody touched the keyboard.
+- **Subtitles.** `tlab srt` writes `.srt` and `.vtt`, also for a translation.
+- **A page to read along.** `tlab page` puts the text and the sound in one web page.
+- **Right-click in Finder.** `tlab finder` puts Transcribe in the menu.
+- **A report on a platform's transcript.** `tlab compare --platform` says how many of its words are wrong at the least, and which.
+- **Parakeet no longer skips.** On long recordings it left out half a minute of speech now and then. It now gets shorter pieces, which more than halved its errors there.
+- `tlab demo` opens the demo call on the new page. The walk through the finished job is `tlab demo --terminal`.
+- `tlab words` and `tlab acoustics` print times in minutes and seconds.
+- The demo job was done a third time, from the worksheet, and so were 15 minutes of a real call: 38 errors were left in 1,721 words, of 77 in the draft. [The demo page](docs/demo.md) tells what that shows and what it does not.
+- The benchmark has three new parts: six long recordings whose text was corrected by hand, Danish, and the speakers. It also shows what the first version of that page left out: no rule made of votes or scores does better than keeping the draft. The marks tell you where to listen, not what to write.
+- To update: `uv tool upgrade transcript-lab`. The next run downloads the two small models for the speakers, 0.2 GB, and for Danish Edda, 3 GB. A work folder made with an earlier version still works.
+
 ## 1.2.0, 2026-12-30
 
 - Two new models. Cohere Transcribe 2.0 takes the place of Parakeet v2, and Qwen3-ASR 1.7B that of Whisper large-v3 turbo. The passes are now called `co2`, `pk3`, `wv3` and `qw3`, and `co2` is the first. A work folder made with an earlier version still works: `tlab compare WORK --ref pk2` gives the list as it was.
