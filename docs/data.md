@@ -6,6 +6,7 @@ One job has one work folder. Everything in it is made from your recording, so ke
 |---|---|---|
 | `audio16k.wav` | `asr` | `speakers`, `score`, `acoustics` |
 | `pass_NAME.json` | `asr` | `speakers`, `compare`, `words`, `verify`, `docx` |
+| `draft.txt` | `asr` | you |
 | `speakers.json` | `speakers` | `words --speakers` |
 | `speaker_frames.npz` | `speakers` | `acoustics` |
 | `regions.json` | `compare` | you |
@@ -35,6 +36,10 @@ For Parakeet, `p` is the confidence of the word's weakest token. For Whisper it 
 ```json
 {"w": "Good", "s": 1.12, "e": 1.44, "p": 0.997}
 ```
+
+## draft.txt
+
+The sentences of the first pass, one per line, under one `# Speaker` line. It has the form of `final.txt`, so you can start correcting right away. Nothing in it has been checked, and every run of `asr` writes it again.
 
 ## speakers.json
 

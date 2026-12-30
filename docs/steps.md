@@ -7,10 +7,10 @@ Everything runs on your own machine. Give each job a work folder of its own, cal
 ## Transcribe four times
 
 ```
-tlab asr AUDIO WORK [--lang en] [--prompt "names and terms"]
+tlab asr AUDIO [WORK] [--lang en] [--prompt "names and terms"]
 ```
 
-Four passes from two model families: Parakeet v2 and v3, Whisper large-v3 and turbo. Parakeet v2 is English only, so other languages get three passes. The six-minute demo call took about a minute on an Apple M4 Pro, so count on about ten minutes per hour of audio. The step writes `WORK/audio16k.wav` and one `WORK/pass_*.json` per pass, with every word, its time and its confidence.
+Four passes from two model families: Parakeet v2 and v3, Whisper large-v3 and turbo. Parakeet v2 is English only, so other languages get three passes. The six-minute demo call took about a minute on an Apple M4 Pro, so count on about ten minutes per hour of audio. The step writes `WORK/audio16k.wav` and one `WORK/pass_*.json` per pass, with every word, its time and its confidence. It also leaves `WORK/draft.txt`, the first pass as plain text. Without `WORK` the folder is made next to the recording: `call.mp3` gives `call-transcript`.
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="films/asr.png">
@@ -99,7 +99,7 @@ tlab acoustics WORK 33:13.8-33:14.7
 
 ## Write the final text
 
-Write `final.txt` by hand, starting from the pass you trust most. A line that starts with `# ` opens a turn and names the speaker. A blank line separates paragraphs.
+Write `final.txt` by hand. `WORK/draft.txt` is a place to start: the first pass, one sentence per line, under one speaker line. Save your version under the other name, because every run of `tlab asr` writes the draft again. A line that starts with `# ` opens a turn and names the speaker. A blank line separates paragraphs.
 
 ```
 # Ingrid Dahl

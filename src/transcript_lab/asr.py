@@ -1,12 +1,13 @@
 import argparse
 import json
 import os
+import shlex
 import shutil
 import subprocess
 import sys
 import time
 
-from .passes import SR, read_wav, require_mlx
+from .passes import SR, names, read_wav, require_mlx
 
 MODELS = {
     "pk2": ("parakeet", "mlx-community/parakeet-tdt-0.6b-v2"),
@@ -64,16 +65,29 @@ def run_whisper(repo, audio, lang, prompt, hst):
     return words, sents
 
 
+def write_draft(work):
+    first, path = names(work)[0], os.path.join(work, "draft.txt")
+    with open(os.path.join(work, f"pass_{first}.json"), encoding="utf8") as f:
+        text = "\n".join(s["text"] for s in json.load(f)["sents"] if s["text"])
+    with open(path, "w", encoding="utf8") as f:
+        f.write("# Speaker\n" + text.replace("\n#", " #") + "\n")
+    return first, path
+
+
 def main(argv=None, prog=None):
     ap = argparse.ArgumentParser(prog=prog, description="Transcribe a recording four times: Parakeet v2 and v3, "
-                                 "Whisper large-v3 and turbo. Writes WORK/audio16k.wav and WORK/pass_*.json.")
+                                 "Whisper large-v3 and turbo. Writes WORK/audio16k.wav, WORK/pass_*.json and WORK/draft.txt.")
     ap.add_argument("audio", help="the recording, in any format ffmpeg reads")
-    ap.add_argument("work", help="the work folder, made if missing")
+    ap.add_argument("work", nargs="?", help="the work folder, made if missing; default NAME-transcript next to the recording")
     ap.add_argument("--lang", default="en", help="language code, default en; Parakeet v2 runs for English only")
     ap.add_argument("--only", default="", help="comma-separated passes to run, for example wv3,wtu")
     ap.add_argument("--prompt", default=None, help="names and terms for Whisper, used for the first 30 seconds")
     a = ap.parse_args(argv)
     require_mlx()
+    if not a.work:
+        if not os.path.isfile(a.audio):
+            sys.exit(f"there is no file {a.audio}")
+        a.work = os.path.splitext(a.audio)[0] + "-transcript"
     os.makedirs(a.work, exist_ok=True)
     wav, audio = to_wav(a.audio, a.work)
     print(f"audio: {len(audio) / SR / 60:.1f} min")
@@ -88,6 +102,9 @@ def main(argv=None, prog=None):
         out = {"name": name, "model": repo, "lang": a.lang, "secs": round(time.time() - t0, 1), "words": words, "sents": sents}
         json.dump(out, open(os.path.join(a.work, f"pass_{name}.json"), "w", encoding="utf8"), ensure_ascii=False, indent=1)
         print(f"{name}: {len(words)} words in {out['secs']} s")
+    first, path = write_draft(a.work)
+    print(f"\ndraft: {path}, the text of {first}, one sentence per line")
+    print(f"next:  tlab compare {shlex.quote(a.work)}")
 
 
 if __name__ == "__main__":

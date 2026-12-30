@@ -6,7 +6,7 @@ The passes disagree for reasons a vote does not settle: a shared misspelling, a 
 
 ## Decision
 
-No command writes `final.txt`. The tool lists disputes, scores candidates and checks the text afterwards.
+No command writes `final.txt`. The tool lists disputes, scores candidates and checks the text afterwards. `asr` leaves a `draft.txt`, the first pass as it came, as a place to start.
 
 ## Consequence
 

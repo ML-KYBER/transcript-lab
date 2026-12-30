@@ -25,6 +25,8 @@ The two families are built differently and tend to fail in different ways. When 
 - `condition_on_previous_text=False`. Each window is transcribed without the text of the one before, which stops Whisper from looping on its own words. The price is that `--prompt` only reaches the first window.
 - `hallucination_silence_threshold=2.0` for large-v3 only. It tells mlx-whisper to skip silences longer than 2 seconds when it suspects that text was invented over them. Turbo runs without it.
 
+At the end `write_draft` puts the sentences of the first pass in `draft.txt`, one per line.
+
 ## One normaliser
 
 Every comparison goes through `passes.norm`. It lowers the case, drops most punctuation and the fillers in `FILLERS`, removes thousands separators, writes `%` as `percent`, drops `$`, splits hyphenated words and maps a few spellings in `CANON` onto one. So two passes do not differ over a comma, an "um" or "all right" against "alright". The text in the pass files is left as the model wrote it.

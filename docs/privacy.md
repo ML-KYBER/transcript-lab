@@ -19,7 +19,7 @@ The hub library also has its own usage reporting in request headers. `HF_HUB_DIS
 ## What a work folder holds
 
 - `audio16k.wav`: the whole recording.
-- `pass_*.json`, `regions.json`, `scores_*.json`: the spoken content, in text.
+- `pass_*.json`, `draft.txt`, `regions.json`, `scores_*.json`: the spoken content, in text.
 - `speakers.json`: who said what, with the names you gave.
 - `speaker_frames.npz`: how well each moment matches each speaker's voice, pitch and the names. It is derived from voices.
 

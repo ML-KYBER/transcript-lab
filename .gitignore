@@ -9,6 +9,7 @@ dist/
 build/
 demo/make/.cache/
 /work*/
+*-transcript/
 /final.txt
 /*.mp3
 /*.m4a

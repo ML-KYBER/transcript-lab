@@ -1,4 +1,5 @@
 import json
+import shutil
 from types import SimpleNamespace
 
 import pytest
@@ -66,6 +67,47 @@ def test_demo_walks_through_the_job_and_leaves_no_files(tmp_path, monkeypatch, c
     assert "reference pk2, 855 words" in out
     assert "851 words, 5 heard by no pass." in out
     assert not list(tmp_path.iterdir())
+
+
+def fake_models(monkeypatch, text):
+    result = [{"w": w, "s": 0.0, "e": 1.0, "p": 0.9} for w in text.split()], [{"s": 0.0, "e": 1.0, "text": text}]
+    monkeypatch.setattr(asr, "require_mlx", lambda: None)
+    monkeypatch.setattr(asr, "to_wav", lambda src, work: ("audio16k.wav", [0] * asr.SR))
+    monkeypatch.setattr(asr, "run_parakeet", lambda *args: result)
+    monkeypatch.setattr(asr, "run_whisper", lambda *args: result)
+
+
+def test_asr_makes_its_own_folder_and_a_draft(tmp_path, monkeypatch, capsys):
+    fake_models(monkeypatch, "Good morning.")
+    (tmp_path / "my call.mp3").touch()
+    asr.main([str(tmp_path / "my call.mp3")])
+    work = tmp_path / "my call-transcript"
+    assert passes.names(work) == passes.ORDER
+    assert passes.read_final(work / "draft.txt") == [{"sp": "Speaker", "paras": ["Good morning."]}]
+    assert f"next:  tlab compare '{work}'" in capsys.readouterr().out
+
+
+def test_asr_leaves_no_folder_for_a_name_that_is_wrong(tmp_path, monkeypatch):
+    fake_models(monkeypatch, "Good morning.")
+    with pytest.raises(SystemExit, match="there is no file .*cal.mp3"):
+        asr.main([str(tmp_path / "cal.mp3")])
+    assert not list(tmp_path.iterdir())
+
+
+def test_draft_is_the_first_pass_whatever_ran_last(tmp_path, monkeypatch):
+    shutil.copytree(JOB / "work", tmp_path / "work", ignore=shutil.ignore_patterns("audio16k.wav", "._*"))
+    fake_models(monkeypatch, "Something else.")
+    asr.main(["call.mp3", str(tmp_path / "work"), "--only", "wtu"])
+    lines = (tmp_path / "work" / "draft.txt").read_text(encoding="utf8").splitlines()
+    assert lines[:2] == ["# Speaker", "Good morning, everyone, and welcome to Lumavik's presentation of the third quarter of 2026."]
+    assert len(lines) == 86
+
+
+def test_draft_with_a_number_sign_stays_readable(tmp_path):
+    sents = [{"text": "We are"}, {"text": "#1 in Europe."}, {"text": ""}]
+    (tmp_path / "pass_pk2.json").write_text(json.dumps({"sents": sents}), encoding="utf8")
+    asr.write_draft(tmp_path)
+    assert passes.read_final(tmp_path / "draft.txt")[0]["paras"] == ["We are #1 in Europe."]
 
 
 def forbidden(*args, **kwargs):
