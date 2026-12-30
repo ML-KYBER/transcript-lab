@@ -83,7 +83,7 @@ button:hover, select:hover { border-color: var(--muted); }
 .row > .name small { display: block; color: var(--muted); font-size: 0.75rem; }
 .track { position: relative; overflow: hidden; height: calc(var(--lane) * 2 + 0.5rem); cursor: pointer; }
 .row.voice .track { height: 2.25rem; }
-.row.pitch .track, .row.energy .track { height: 3.5rem; }
+.row.energy .track { height: 3.5rem; }
 .row.truth .track { height: 5.4rem; }
 .strip { position: absolute; top: 0; bottom: 0; left: 0; }
 .word { position: absolute; height: var(--lane); line-height: calc(var(--lane) - 4px); white-space: pre; padding: 0 1px; border-bottom: 3px solid transparent; }
@@ -100,7 +100,6 @@ button:hover, select:hover { border-color: var(--muted); }
 .row.truth .gatespan { position: absolute; top: 0; bottom: 0; border: 2px solid var(--ink); }
 .track svg { position: absolute; top: 0; left: 0; overflow: visible; }
 .track svg .wave { fill: var(--muted); }
-.track svg .f0 { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 .track svg .gap { fill: url(#hatch); stroke: var(--ink); stroke-width: 1; }
 .track svg .hatch { stroke: var(--ink); stroke-width: 1.5; }
 #head { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--ink); pointer-events: none; z-index: 2; }

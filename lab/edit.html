@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Transcript Lab: a demo call to settle</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../src/transcript_lab/assets/edit.css">
+</head>
+<body>
+<header class="top">
+<label class="title"><span class="unseen">Title</span><input id="title" type="text" autocomplete="off" spellcheck="false"></label>
+<p id="status" role="status"></p>
+</header>
+
+<div class="bar" role="group" aria-label="Sound">
+<button type="button" id="play" class="strong">Play</button>
+<span class="clock"><span id="now">00:00.0</span> <span class="soft">of <span id="total">00:00</span></span></span>
+<label>Speed <select id="speed"><option>0.75</option><option selected>1</option><option>1.25</option><option>1.5</option><option>2</option></select></label>
+<button type="button" id="undo" disabled>Undo</button>
+<div id="map" role="slider" tabindex="0" aria-label="Position in the recording" aria-valuemin="0"><canvas id="wave"></canvas><i id="head"></i></div>
+</div>
+
+<div class="desk">
+<main id="text" aria-label="The transcript"></main>
+<aside>
+<section id="place" aria-live="polite" tabindex="-1"></section>
+<section id="voices" aria-label="Who speaks"></section>
+<section id="review" aria-label="Check the text"></section>
+<section id="files" aria-label="Files"></section>
+</aside>
+</div>
+<div id="tools" role="toolbar" aria-label="At this word" hidden></div>
+<audio id="sound" preload="auto"></audio>
+<noscript><p>This page needs JavaScript.</p></noscript>
+<script src="../src/transcript_lab/assets/edit.js"></script>
+</body>
+</html>

@@ -254,7 +254,6 @@ function buildBench() {
   benchRow("truth", "Answer key", "who really spoke");
   benchRow("voice", "Voice models", " ");
   for (const pass of LAB.passes) benchRow(pass.name, label(pass.name), pass.name === LAB.meta.ref ? "reference pass" : null);
-  benchRow("pitch", "Pitch", "60 to 350 Hz");
   benchRow("energy", "Energy", "hatched: digital silence");
   bench.append(el("div", { id: "head", "aria-hidden": "true" }));
   view.rows.truth.row.hidden = !cardOn;
@@ -352,32 +351,7 @@ function renderChunk(start) {
     ...LAB.key.gate.filter(([s, e]) => inside(s, e)).map(([s, e]) => el("div", { class: "gatespan", style: place(s, e), title: "Planted noise gate cut" })),
   );
 
-  drawPitch(from, to);
   drawEnergy(from, to);
-}
-
-function drawPitch(from, to) {
-  const strip = view.rows.pitch.strip;
-  const height = view.rows.pitch.track.clientHeight;
-  const step = 0.02;
-  const low = Math.log(60);
-  const high = Math.log(350);
-  let path = "";
-  let pen = false;
-  const end = Math.min(LAB.pitch.length, Math.ceil(to / step));
-  for (let i = Math.max(0, Math.floor(from / step)); i < end; i += 1) {
-    const hz = LAB.pitch[i];
-    if (hz === null) {
-      pen = false;
-      continue;
-    }
-    const y = height - 4 - ((clamp(Math.log(hz), low, high) - low) / (high - low)) * (height - 8);
-    path += `${pen ? "L" : "M"}${(i * step * view.pps).toFixed(1)} ${y.toFixed(1)}`;
-    pen = true;
-  }
-  const svg = svgEl("svg", { width: 1, height, "aria-hidden": "true" });
-  svg.append(svgEl("path", { class: "f0", d: path }));
-  strip.replaceChildren(svg);
 }
 
 function drawEnergy(from, to) {
@@ -711,10 +685,10 @@ function buildPlatform() {
   );
 }
 
-const resultOrder = ["platform", "co2", "pk3", "wv3", "qw3", "voice_models", "final"];
+const resultOrder = ["platform", "co2", "pk3", "wv3", "qw3", "found", "final"];
 
 function resultTables(results) {
-  const names = { platform: "Platform transcript", voice_models: "Voice models, first run", final: "Finished transcript", ...results.labels };
+  const names = { platform: "Platform transcript", found: "Voices, as the tool found them", final: "Finished transcript", ...results.labels };
   const title = (n) => names[n] || label(n);
   const ordered = (object) => resultOrder.filter((n) => n in object).map((n) => [n, object[n]]);
   const table = (caption, columns, rows, extra) =>

@@ -8,8 +8,9 @@ from pathlib import Path
 
 import numpy as np
 
-from transcript_lab.compare import bound, differing
-from transcript_lab.passes import SR, align, in_digits, load_all, names, norm, platform_words, read_final, read_wav
+from transcript_lab.edit import ASSETS, Job
+from transcript_lab.passes import SR, align, load_all, names, norm, platform_words, read_final, read_wav, spoken
+from transcript_lab.places import bound, differing
 
 ROOT = Path(__file__).resolve().parent.parent
 DEMO = ROOT / "demo"
@@ -17,7 +18,6 @@ WORK = DEMO / "job" / "work"
 REPO = "https://github.com/ML-KYBER/transcript-lab"
 PEAK_HOP = SR // 20
 SILENT_SAMPLES = SR * 60 // 1000
-PITCH_STEP = 2
 VOICE_STEP = 10
 VOICE_SMOOTH = 31
 LABEL = re.compile(r"^(.+?)\s*\((\d\d:\d\d(?::\d\d)?)\s*-\s*(\d\d:\d\d(?::\d\d)?)\)$")
@@ -47,10 +47,9 @@ def silence(y):
     return [[r2(a / SR), r2(b / SR)] for a, b in zip(edges[::2], edges[1::2], strict=True) if b - a >= SILENT_SAMPLES]
 
 
-def voice_tracks():
+def voice_track():
     z = np.load(WORK / "speaker_frames.npz")
-    f0, voiced, scores = z["f0"], z["voiced"], z["L"]
-    pitch = [None if np.isnan(v) else int(round(float(v))) for v in f0[::PITCH_STEP]]
+    voiced, scores = z["voiced"], z["L"]
     kernel = np.ones(VOICE_SMOOTH) / VOICE_SMOOTH
     smooth = np.vstack([np.convolve(row, kernel, mode="same") for row in scores])
     lead, margin = [], []
@@ -60,7 +59,7 @@ def voice_tracks():
         heard = voiced[i:i + VOICE_STEP].mean() >= 0.5
         lead.append(int(order[0]) if heard else -1)
         margin.append(round(float(cell[order[0]] - cell[order[1]]), 1) if heard else 0)
-    return pitch, {"lead": lead, "margin": margin, "names": [str(n) for n in z["names"]]}
+    return {"lead": lead, "margin": margin, "names": [str(n) for n in z["names"]]}
 
 
 def pass_words(loaded, ref_name):
@@ -71,7 +70,7 @@ def pass_words(loaded, ref_name):
         if name == ref_name:
             continue
         for _, i1, i2, j1, j2 in align(ref, loaded[name]):
-            mine, theirs = (in_digits(" ".join(w["n"] for w in part)) for part in (ref[i1:i2], loaded[name][j1:j2]))
+            mine, theirs = (spoken(" ".join(w["n"] for w in part)) for part in (ref[i1:i2], loaded[name][j1:j2]))
             if mine != theirs:
                 flagged[ref_name].update(range(i1, i2))
                 flagged[name].update(range(j1, j2))
@@ -394,7 +393,7 @@ def build():
     loaded = load_all(WORK)
     ref_name = load_json(WORK / "regions.json")["ref"]
     y = read_wav(WORK)
-    pitch, voice = voice_tracks()
+    voice = voice_track()
     jobs = scored_jobs()
     final, final_tokens, shown_by_token = final_turns(loaded)
     docx = DEMO / "call" / "platform-transcript.docx"
@@ -410,36 +409,55 @@ def build():
         if line.get("trap"):
             item.update({"trap": line["trap"], "spoken": line["spoken"], "clean": line["clean"]})
         lines.append(item)
-    results = DEMO / "results.json"
+    results = load_json(DEMO / "results.json")
+    people = results["speakers"]["found"]["people"]
+    voice["names"] = [people[n] for n in voice["names"]]
     data = {
         "meta": {"title": timeline["title"], "duration": r2(timeline["duration"]), "repo": REPO, "ref": ref_name,
                  "speakers": [{"name": n, "role": cast.get(n, {}).get("role", ""), "line": cast.get(n, {}).get("line", "")}
-                              for n in speakers["speakers"]],
+                              for n in map(people.get, speakers["speakers"])],
                  "platform_words": len(platform_words(docx))},
         "peaks": peaks(y),
         "silence": silence(y),
-        "pitch": pitch,
         "voice": voice,
         "passes": pass_words(loaded, ref_name),
         "regions": regions(loaded, ref_name, final_tokens, shown_by_token, jobs),
         "scores": {job["id"]: {k: job[k] for k in ("span", "prompt", "table", "free")} for job in jobs},
-        "turns": [{"sp": t["sp"], "s": r2(t["s"]), "e": r2(t["e"])} for t in speakers["turns"]],
+        "turns": [{"sp": people[t["sp"]], "s": r2(t["s"]), "e": r2(t["e"])} for t in speakers["turns"]],
         "final": final,
         "platform": {"turns": platform, "errors": errors},
         "key": {"lines": lines, "gate": [[r2(a), r2(b)] for a, b in timeline.get("planted_gate", [])]},
-        "results": load_json(results) if results.exists() else None,
+        "results": results,
     }
     return "window.LAB = " + json.dumps(data, sort_keys=True, separators=(",", ":"), ensure_ascii=False) + ";\n"
 
 
+def edit_page():
+    page = Path(ASSETS, "edit.html").read_text(encoding="utf8")
+    for old, new in (('"edit.css"', '"../src/transcript_lab/assets/edit.css"'), ('"edit.js"', '"../src/transcript_lab/assets/edit.js"'),
+                     ("<title>Transcript Lab</title>", "<title>Transcript Lab: a demo call to settle</title>")):
+        if page.count(old) != 1:
+            raise SystemExit(f"edit.html has no {old}")
+        page = page.replace(old, new)
+    return page
+
+
+def edit_data():
+    data = Job(str(WORK)).data()
+    data.update(title="Lumavik Q3 2026", file="final.txt", state=None,
+                demo={"sound": "../demo/call/lumavik-q3-2026.mp3", "home": f"{REPO}#use-it-on-your-own-recording"})
+    return json.dumps(data, sort_keys=True, separators=(",", ":"), ensure_ascii=False) + "\n"
+
+
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="Turn the demo job into lab/data.js, the data of the lab page.")
-    ap.add_argument("--out", type=Path, default=ROOT / "lab" / "data.js", help="where to write, default lab/data.js")
+    ap = argparse.ArgumentParser(description="Turn the demo job into the two pages in lab/: data.js for index.html, and edit.html with "
+                                 "data.json, the page of tlab edit with the demo call in it.")
+    ap.add_argument("--out", type=Path, default=ROOT / "lab", help="the folder to write to, default lab")
     a = ap.parse_args(argv)
-    a.out.parent.mkdir(parents=True, exist_ok=True)
-    text = build()
-    a.out.write_text(text, encoding="utf8", newline="\n")
-    print(f"{a.out.name}: {len(text.encode('utf8')) / 1000:.0f} kB")
+    a.out.mkdir(parents=True, exist_ok=True)
+    for name, text in (("data.js", build()), ("edit.html", edit_page()), ("data.json", edit_data())):
+        (a.out / name).write_text(text, encoding="utf8", newline="\n")
+        print(f"{name}: {len(text.encode('utf8')) / 1000:.0f} kB")
 
 
 if __name__ == "__main__":
