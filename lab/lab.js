@@ -868,8 +868,10 @@ let lastWidth = 0;
 new ResizeObserver(() => {
   if (bench.clientWidth === lastWidth) return;
   lastWidth = bench.clientWidth;
-  drawOverview();
-  sizeBench();
+  requestAnimationFrame(() => {
+    drawOverview();
+    sizeBench();
+  });
 }).observe(bench);
 window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", drawOverview);
 reduced.addEventListener("change", () => drawBench(true));

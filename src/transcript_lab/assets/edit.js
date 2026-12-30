@@ -452,7 +452,7 @@ function drawPlace() {
       make("option", { value: "time", selected: sorted === "time" }, "In the order of the call")));
   const bar = make("progress", { max: total || 1, value: done, "aria-label": "Places settled" });
   if (here < 0) {
-    $("place").replaceChildren(head, bar, make("p", {}, open.length ? "Listen to each place and choose what was said. The text is saved as you go."
+    $("place").replaceChildren(head, bar, make("p", {}, open.length ? `Listen to each place and choose what was said.${job.demo ? "" : " The text is saved as you go."}`
       : "Read the text once from top to bottom, then check it below."),
     open.length ? button("Start", () => select(open[0].item.m), { class: "strong" }) : "");
     return;
