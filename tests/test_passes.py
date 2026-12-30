@@ -3,7 +3,7 @@ import zipfile
 import pytest
 
 from conftest import paragraph, write_docx
-from transcript_lab.passes import document_xml, in_digits, inside, names, norm, platform_words, read_final, read_wav, ts, window
+from transcript_lab.passes import document_xml, in_digits, inside, names, norm, platform_words, read_final, read_wav, spoken, ts, window
 
 
 @pytest.mark.parametrize(("text", "words"), [
@@ -31,13 +31,29 @@ def test_norm(text, words):
     ("the ninth, the twenty-first, the twelfth, the thirtieth", "the 9th, the 21st, the 12th, the 30th"),
     ("two or three percent", "2 or 3%"),
     ("ten to fifteen, forty-five, fifty", "10 to 15, 45, 50"),
+    ("femogtyve, toogfyrre procent, halvtreds, tolv", "25, 42%, 50, 12"),
+    ("tre hundrede og femogtyve millioner kroner", "325 mio. kr."),
+    ("to tusind og femogtyve, fire hundrede kroner, et tusind", "2025, 400 kr., 1000"),
+    ("seks komma fem procent", "6,5 pct."),
 ])
 def test_a_number_in_words_is_the_same_as_in_digits(words, digits):
     assert in_digits(" ".join(norm(words))) == in_digits(" ".join(norm(digits)))
 
 
+@pytest.mark.parametrize(("one", "other", "same"), [
+    ("the Q and A.", "the Q&A.", True), ("in Q four", "in Q4", True), ("COVID nineteen", "COVID-19", True), ("FY twenty-two", "FY22", True),
+    ("Q1 27", "Q127.", True), ("Q one '27", "Q1-27", True), ("Q1 27", "Q1 28", False), ("Q1 27", "Q1 2027", False),
+    ("minimising utilisation", "minimizing utilization", True), ("the rise", "the rice", False),
+    ("syv og tyve milliarder pr. år og så videre", "27 mia. per år osv.", True),
+    ("Q four", "Q3", False), ("grew 14", "grew 40", False), ("may be", "maybe", False),
+])
+def test_two_ways_of_writing_are_no_difference(one, other, same):
+    assert (spoken(" ".join(norm(one))) == spoken(" ".join(norm(other)))) is same
+
+
 @pytest.mark.parametrize(("one", "other"), [
     ("one point four two", "1.24"), ("fourteen", "40"), ("fifteen", "fifty"), ("four hundred", "401"), ("twenty twenty", "2021"),
+    ("tretten", "tredive"), ("to", "two"), ("fire", "four"), ("treogtyve", "32"),
 ])
 def test_two_numbers_stay_two(one, other):
     assert in_digits(" ".join(norm(one))) != in_digits(" ".join(norm(other)))
@@ -108,6 +124,8 @@ def test_ts():
     assert ts(0) == "00:00.0"
     assert ts(65.25) == "01:05.2"
     assert ts(3600) == "60:00.0"
+    assert ts(59.97) == "01:00.0"
+    assert ts(169.485, 3) == "02:49.485"
 
 
 def test_platform_words_skips_headings_and_labels(tmp_path):

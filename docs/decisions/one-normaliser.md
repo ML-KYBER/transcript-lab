@@ -6,7 +6,7 @@ Models differ in case, punctuation, fillers and notation. Compared raw, those di
 
 ## Decision
 
-Send every comparison through `passes.norm`: `compare`, `verify` and the timing in `docx`. `compare` and `verify` also read numbers in words as digits.
+Send every comparison through `passes.norm`: `compare`, `verify` and the timing in `docx`. `compare`, `verify` and the worksheet then go through `passes.spoken`, which also reads numbers in words as digits and takes British and American spelling as one.
 
 ## Consequence
 
