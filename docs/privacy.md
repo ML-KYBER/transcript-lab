@@ -25,7 +25,8 @@ The hub library also has its own usage reporting in request headers. `HF_HUB_DIS
 
 Treat the folder, `final.txt` and the Word file as you treat the recording. Delete them when you no longer need them. Keep them out of version control and shared folders unless the recording may go there too.
 
-## Two places that are easy to miss
+## Three places that are easy to miss
 
+- An AI that writes the final text for you reads the transcripts. If it runs online, that text leaves your machine.
 - `tlab score` writes each clip to a temporary file for the Parakeet models, in the system's temporary directory, and deletes it when the pass is done. If the run is broken off, the file may stay behind.
 - `tlab docx --template FILE` copies everything in the template except the body, so its document properties, header, footer and any comments go into your new file. Check them before you send it. The built-in template has no author.

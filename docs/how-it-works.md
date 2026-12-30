@@ -1,6 +1,6 @@
 # How it works
 
-A recogniser gives you one text and no sign of where it is wrong. Transcript Lab asks four recognisers, lines up their answers and sends you to the places where they differ. There it gives you more evidence from the audio. You write the final text and you decide.
+A recogniser gives you one text and no sign of where it is wrong. Transcript Lab asks four recognisers, lines up their answers and sends you to the places where they differ. There it gives you more evidence from the audio. You or your AI write the final text and you decide.
 
 The commands, in the order of a job, are in [the steps](steps.md). The files they write are in [the data formats](data.md). This page explains what happens inside, with the names of the functions in `src/transcript_lab/`.
 

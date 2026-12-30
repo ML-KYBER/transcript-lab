@@ -1,6 +1,6 @@
 # Transcript Lab
 
-`tlab` is a command-line tool for transcripts that have to be right, such as the one of an earnings call. It transcribes a recording four times with two families of speech models, shows the places where they disagree and helps you settle each one against the audio. You write the final text. The tool checks it and builds the Word file. The recording never leaves your machine.
+`tlab` is a command-line tool for transcripts that have to be right, such as the one of an earnings call. It transcribes a recording four times with two families of speech models, shows the places where they disagree and helps you settle each one against the audio. You or your AI write the final text. The tool checks it and builds the Word file. The recording never leaves your machine.
 
 <picture>
   <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/films/bench-dark.png">
