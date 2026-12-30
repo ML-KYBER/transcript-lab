@@ -1,333 +1,331 @@
-# Log of the job
+# Log of job A: Lumavik, third quarter of 2026
 
-Everything was run in the job folder, with the recording and the company's material in `../call`. The manual was read first, all three files. The recording was not played: every decision rests on the four passes, the platform's file, the fact sheet and what the tool prints.
+Every command, in the order it was run, from the job folder. The recording, the platform's transcript and the company's fact sheet are in `../call`. Left out are the loops that only waited for a command in the background to end, the commands that wrote the text files next to this log, and a search of the finished files for personal paths, which found none.
 
-The four passes are called `co2`, `pk3`, `wv3` and `qw3`. The platform's file is `pl`. The commands are in the order they were run. Left out are only those that listed files, looked at how busy the computer was, or cleaned up.
+The tool calls the four models `co2`, `pk3`, `wv3` and `qw3`. `co2` gives the draft.
 
 ## Read the material
+
+```
+which ffmpeg; tlab --help; for c in asr text words acoustics compare score verify docx srt page speakers edit; do echo "=== $c"; tlab $c --help; done
+```
+
+The list of commands and the options of each. The browser page (`edit`) is not available here, so the work goes from `worksheet.md` to `final.txt` by hand. `--material` names .pdf, .pptx, .docx and .txt, and the fact sheet is an .md file. The output of `asr` has to show whether it was read.
 
 ```
 cat ../call/lumavik-q3-2026-factsheet.md
 ```
 
-Five speakers with their roles, the key figures, the purchase of Kestrana, the plant in Aalborg, the outlook and the date of the next report. These became the list of names for the four passes.
+The five people on the call, the figures of the quarter, the guidance and the date of the next report. The names to look for: Ingrid Dahl, Marcus Lindqvist, Helena Brandt, Tom Okafor of Harbour Street Research, Sara Whitfield of Calder Finch, Kestrana, Gdansk, Aalborg, and the business areas Systems and Service.
 
 ```
 tlab text ../call/platform-transcript.docx
 ```
 
-Eighteen turns. A backlog of 1.42 billion and a margin of 14% contradict the fact sheet, and so does organic growth of a little under 20%: the sheet's own figures give 11.6%. Two long turns look swapped, from 01:01 and from 01:38: the second has the name of Marcus on it and begins with "Thank you, Marcus."
+The platform's transcript misspells most of the names and contradicts itself: a backlog of 1.42 billion in one turn and 1.24 billion in another, and a margin range that "stays where it was, so the margin guidance is changed". The turn that ends with "Helena will come back to that" is under Helena's own name. It is one more opinion, not a starting text.
 
 ```
-tlab --help
-for c in text asr speakers compare score words acoustics verify docx; do echo "=================== $c"; tlab $c --help; done
+ffprobe -hide_banner ../call/lumavik-q3-2026.mp3 2>&1 | grep -E "Duration|Stream|title|artist|comment"
 ```
 
-The options of every command. The loop stopped at `asr`: its help page waited in the queue for some minutes, because another job was using the models.
+Six minutes and eight seconds, stereo, 44.1 kHz.
+
+## Transcribe
 
 ```
-for c in speakers compare words acoustics verify docx; do echo "=================== $c"; tlab $c --help; done
+tlab asr ../call/lumavik-q3-2026.mp3 work --material ../call/lumavik-q3-2026-factsheet.md | tee asr.txt
 ```
 
-The help pages of the light commands come at once, so they were read while the first loop waited.
-
-## Transcribe four times
+30 names from the material, so the .md file was read. The four models wrote 859, 853, 843 and 866 words, the tool found five voices, and the worksheet has 21 places to check. Five voices fit the five names on the fact sheet.
 
 ```
-tlab asr ../call/lumavik-q3-2026.mp3 work --prompt "Lumavik, Kestrana, Gdansk, Aalborg, Ingrid Dahl, Marcus Lindqvist, Helena Brandt, Tom Okafor, Sara Whitfield, Harbour Street Research, Calder Finch, Systems, Service, EBITDA"
+cat work/instructions.md
 ```
 
-Four passes over 6.1 minutes: 859, 856, 841 and 892 words. The prompt holds only names and terms from the fact sheet.
+```
+cat work/worksheet.md
+```
 
 ```
 cat work/draft.txt
 ```
 
-The first pass as plain text. It already reads well, with some names spelt by ear (Lumavic, Olborg, Colder Finch).
+Of the 21 marks, 11 are names, 2 numbers, 2 silences, 2 other voices, 2 words and 2 small words. The fact sheet settles all the names. Mark 9 is the one that matters most: "The margin range of 14 to 15% stays where it was. So the margin guidance is [no sound at all for 0.8 s] changed."
+
+## Look at every difference
 
 ```
-tlab words work 00:00-01:40 --passes co2 --times
+tlab compare work --all
 ```
 
-The first pass with the time of every word, to choose stretches that hold one voice only.
+26 places where any model differs, 9 of them from `wv3` alone. Those 9 are "Castrana" twice, "past" for "passed", an "Our" for a filler, a currency sign three times where the others write the word, and two places where `wv3` skipped words. None of them is better than the draft.
 
 ```
-tlab words work 00:00-01:02 01:02-01:40 01:40-02:56 02:56-04:36 04:36-06:10
+tlab words work 00:00-01:02
 ```
 
-All four passes next to each other, read from start to end with the fact sheet beside them. Every figure that is on the sheet agrees with it. One sentence does not: at 02:49 all four passes, and the platform, hear that the margin guidance "is changed", right after "stays where it was".
+`wv3` and `qw3` write Lumavik, but they were given the name. "Lumavic" and "Lumovic" from the other two sound like it, so the fact sheet's spelling goes in. "And we, we saw growth" is a stutter and becomes "and we saw growth". The "Ah", "Uh" or "Our" before "the third quarter" is a filler.
 
 ```
-tlab words work 01:36-04:12 --passes co2 --times
+tlab words work 01:00-01:39 01:38-02:54
+```
+
+All four agree on every figure, and every figure agrees with the fact sheet. "Q1 27" becomes Q1 '27. "A margin of 14, sorry, 15%" becomes "a margin of 15%", and 15% is on the fact sheet.
+
+```
+tlab words work 02:53-04:12 04:10-05:05 05:03-06:08
+```
+
+At 04:00 the models part: "in the fourth", "in the fourth year", "in the fourth quarter". All four write "USD 30 million" for the analyst and dollars for the CFO, so the text has USD 30 million and $32 million.
+
+## The margin guidance at 02:49
+
+```
+tlab words work 02:38-02:55 --times --speakers
+```
+
+All four write "changed", three of them with a confidence below 0.6. The words around it are at 1.00.
+
+```
+tlab acoustics work 02:48.9-02:50.9
+```
+
+The level is 0 from 169.56 to 170.28 seconds, and at 170.30 the voice is back at once, with pitch.
+
+```
+tlab acoustics work 02:46.9-02:48.4; tlab acoustics work 02:42.2-02:44.2
+```
+
+Two ordinary pauses of the same speaker, both between sentences: 0.2 and 0.25 seconds at level 0. A pause on this recording always reads 0, so the 0 alone proves nothing, but the length stands out. A score is no help here: the manual says it does not count where there is a gap inside a word.
+
+## Turns and voices
+
+```
+cp work/worksheet.md worksheet-before.md && tlab speakers work; diff worksheet-before.md work/worksheet.md && echo "worksheet unchanged"
+```
+
+23 turns by five voices, and two short stretches of another voice: the CFO inside the analyst's question at 04:01, and the analyst's "Understood." inside the CFO's turn at 04:11. The worksheet stayed the same.
+
+```
+tlab words work 03:55-04:14 --times --speakers
+```
+
+"Understood." has the analyst's voice with a lead of 11.3, so it opens his turn. In "And is that" the analyst leads by only 3.7, which means two people at once.
+
+```
+tlab acoustics work 03:59.6-04:04.4
+```
+
+After "fourth" there is a voiced sound of about 0.15 seconds at 182 Hz. The CFO's pitch in "fourth" is 172 Hz. The analyst's phone line gives no pitch in this question at all. So the CFO said something after "fourth".
+
+```
+tlab acoustics work 04:00.4-04:01.4 --step 0.01
+```
+
+The same in finer steps. The lead of her voice falls to 0 at 240.75 seconds, while the pitch goes on to 240.84. The second voice comes in on top of her last word.
+
+```
+tlab acoustics work 04:09.8-04:13.4
+```
+
+The silence of mark 14 lies between two speakers. The CFO's "contract" ends with its final "t", and the analyst starts 0.8 seconds later. Nothing is missing there.
+
+```
+tlab words work 05:16-05:48 01:00-01:06 01:30-01:42 --times --speakers --passes co2 | grep -v "^co2"
+```
+
+The platform has the CFO as the speaker at 01:01 and 05:25. The voice in both is Speaker 2, the CEO, with a lead of 9 to 16. The CFO starts at 01:38.
+
+## The date, the dollars and a pitch check
+
+```
+tlab words work 06:00.5-06:05 03:21-03:26.5 00:27-00:29.5 01:15-01:22 --times
+```
+
+Two models write "the ninth of February, 2027" and two "9 February 2027". The house style wants dates as spoken, so it matters which was said.
+
+```
+tlab acoustics work 06:01.9-06:03.8
+```
+
+Between the long vowel of "nine" or "ninth" and "February" there is a gap without pitch and then one more short syllable at 363.30 seconds. "Nine February" has no such syllable, "ninth of February" does.
+
+```
+tlab acoustics work 03:22.6-03:24.6
+```
+
+Three separate syllables before "30 million", with a pause in front of the last. The analyst read out the letters U, S, D. His pitch in "worth" is 141 to 149 Hz, so the 182 Hz after "fourth" is not his.
+
+```
+tlab acoustics work 05:25.4-05:26.4 | awk 'NR%2==1'; tlab acoustics work 01:01.4-01:02.4 | awk 'NR%2==1'; tlab acoustics work 01:38.8-01:39.8 | awk 'NR%2==1'
+```
+
+The voice at 05:25 runs from 127 to 210 Hz and the voice at 01:01 from 126 to 195 Hz. The CFO at 01:38 runs from 183 to 268 Hz. The answer on Poland is the CEO's.
+
+## Score what stays unclear
+
+`jobs.json` holds two disputes: the end of the CFO's answer at 04:00, cut three ways as the manual asks for overlapping voices, and the date.
+
+```
+python3 -m json.tool jobs.json >/dev/null && echo ok; tlab words work 05:55-06:06 --times --passes co2
 ```
 
 ```
-tlab words work 04:10-06:10 --passes co2 --times
+tlab acoustics work 06:04.5-06:05.4 | awk 'NR==1||NR%2==0'; tlab acoustics work 03:55.3-03:55.9 | awk 'NR==1||NR%2==0'
 ```
 
-The rest of the word times. Three short remarks sit inside long answers: "Okay." at 03:36, a question at 04:00 and "Right." at 05:04.
-
-## Find out who speaks
+The jobs file is valid, and the clips start and end in a pause.
 
 ```
-tlab speakers work --speaker "Ingrid Dahl=00:01-00:24" --speaker "Marcus Lindqvist=00:32-01:00" --speaker "Helena Brandt=01:40-02:20" --speaker "Tom Okafor=03:03-03:26" --speaker "Sara Whitfield=04:44-04:53"
+tlab score work jobs.json > score-1.txt 2>&1
 ```
 
-One safe stretch each gives 18 turns. The platform had given the second half of the CEO's presentation to the CFO, the CFO's presentation to the CEO, and the CEO's answer on Poland (05:25) to the CFO. "Perfect. Thank you." at 04:33 is listed as a caller's voice inside the CFO's turn.
+It printed nothing for more than four minutes, while it waited for the computer to be free. The run itself took a minute or two. For the whole exchange three of the four free transcriptions write "fourth quarter". The `wv3` score puts "quarter" before a bare "fourth" in all three clips, by 5.6, 2.7 and 6.2. The `qw3` score has it the other way round, by 4.4, 27.4 and 1.6. The two scores cancel out. What decides is the CFO's pitch after "fourth", the free transcriptions, and a sentence that needs the word: "quarter" stays, with a line in the note. The date is clear: both scores and three of the four free transcriptions have "the ninth of February".
+
+## Write the final text and look for hidden remarks
 
 ```
-cp work/speakers.json speakers-first-run.json
+grep -c '^# ' work/final.txt; wc -w work/final.txt
 ```
 
-The first result, kept for comparison.
+`work/final.txt` was written from the worksheet: 23 turns.
 
 ```
-tlab words work 01:34-01:40 03:03-03:27 03:34-03:39 03:54-04:36 --passes co2 --speakers
+tlab acoustics work 00:00-06:08 --step 0.05 > acoustics-all.txt; head -3 acoustics-all.txt; wc -l acoustics-all.txt; python3 - <<'EOF'
+import re
+rows=[]
+for l in open('acoustics-all.txt'):
+    m=re.match(r'\s*(\d+\.\d+)\s+(\d+)\s+(\d+)\s+(Speaker \d)\s+([+-]\d+\.\d+)',l)
+    if m: rows.append((float(m[1]),int(m[2]),int(m[3]),m[4],float(m[5])))
+turns=[("Speaker 1",1.2,24.7),("Speaker 2",25.7,97.6),("Speaker 3",98.8,172.9),("Speaker 1",173.8,182.2),("Speaker 4",183.4,206.2),("Speaker 2",207.4,216.3),("Speaker 4",216.6,217.1),("Speaker 2",217.6,234.1),("Speaker 3",235.0,240.7),("Speaker 4",240.8,243.2),("Speaker 3",244.0,250.8),("Speaker 4",251.6,260.7),("Speaker 3",261.7,272.0),("Speaker 4",272.9,274.8),("Speaker 1",275.8,282.0),("Speaker 5",282.9,293.1),("Speaker 3",293.9,304.0),("Speaker 5",304.2,304.6),("Speaker 3",305.0,315.2),("Speaker 5",316.1,324.6),("Speaker 2",325.5,346.8),("Speaker 5",347.8,350.0),("Speaker 1",351.0,367.4)]
+def sp(t):
+    for s,a,b in turns:
+        if a<=t<=b: return s
+    return None
+print("loud frames with another leading voice, or outside every turn:")
+run=None
+for t,r,p,v,m in rows:
+    s=sp(t)
+    bad = r>150 and ((s and v!=s and m>1) or s is None)
+    if bad:
+        if run and t-run[1]<0.16: run[1]=t; run[2].append((r,v,m,p))
+        else:
+            if run: print(f"{run[0]:.2f}-{run[1]:.2f}", s0, run[2][:4])
+            run=[t,t,[(r,v,m,p)]]; s0=s
+if run: print(f"{run[0]:.2f}-{run[1]:.2f}", s0, run[2][:4])
+EOF
 ```
 
-The pitch of Tom Okafor's line reads 0 for most words. "Okay." has no pitch either, but its margin is only 0.5, and for Sara Whitfield: not settled yet.
+A remark that no model wrote down would show up as sound led by another voice, or as sound between two turns. The only such place is the overlap at 04:00. The rest are the first and last hundredths of a second of known turns.
 
 ```
-tlab words work 04:40-05:52 --passes co2 --speakers
+tlab words work 00:00-06:08 --times --passes co2 > words-co2.txt; python3 - <<'EOF'
+import re
+rows=[]
+for l in open('acoustics-all.txt'):
+    m=re.match(r'\s*(\d+\.\d+)\s+(\d+)\s+(\d+)\s+(Speaker \d)\s+([+-]\d+\.\d+)',l)
+    if m: rows.append((float(m[1]),int(m[2]),int(m[3]),m[4]))
+words=[(float(a),b) for a,b in re.findall(r'(\d+\.\d+):(\S+?)\(\d\.\d\d\)',open('words-co2.txt').read())]
+runs=[];st=None
+for i,(t,r,p,v) in enumerate(rows):
+    if r==0:
+        if st is None: st=t
+    else:
+        if st is not None:
+            runs.append((st,t,[x[1] for x in rows[i:i+3]],rows[i][2])); st=None
+for a,b,on,p in runs:
+    d=b-a
+    if d<0.15: continue
+    prev=[w for tt,w in words if tt<a+0.05][-1:] ; nxt=[w for tt,w in words if tt>=b-0.12][:1]
+    mark = "" if (prev and prev[0][-1] in ".?!") else ("comma" if prev and prev[0][-1]=="," else "INSIDE")
+    print(f"{a:7.2f} {d:4.2f}s  {prev} -> {nxt}  onset {on} pitch {p} {mark}")
+EOF
 ```
 
-Sara Whitfield's line does show a pitch, around 200 Hz. "Right." is hers: margin 3.0, pitch 262 Hz. The answer on Poland is Marcus Lindqvist from the first word to the last.
+All silences of the call by length. The gap before "changed" is 0.75 seconds. The longest other pause in any of the CFO's turns is 0.3 seconds. With the length, the sudden start and the contradiction to the sentence before it, all three signs of a lost syllable are there. The text gets "unchanged", as on the fact sheet, and the place goes into the note.
 
-```
-tlab speakers work --speaker "Ingrid Dahl=00:01-00:24,02:54-03:02,04:36-04:42,05:51-06:07" --speaker "Marcus Lindqvist=00:26-01:36,03:28-03:36,03:38-03:54,05:26-05:46" --speaker "Helena Brandt=01:39-02:52,03:55-04:00,04:04-04:10,04:22-04:31,04:54-05:03,05:05-05:15" --speaker "Tom Okafor=03:03-03:26,04:12-04:20" --speaker "Sara Whitfield=04:43-04:53,05:16-05:24,05:48-05:50" --min 0.15
-```
-
-Longer stretches, chosen from the first result, that leave out 03:36, 04:00, 04:33 and 05:04, where a second voice may sit. The same 18 turns, and the list of interjections now holds "Okay.", "Perfect.", "Thank you." and "Right.".
-
-```
-tlab words work 01:35-01:40 03:34.5-03:39 03:59.5-04:05 04:10.5-04:13 04:30.5-04:37 05:03-05:06 05:46-05:52 --passes co2 --speakers
-```
-
-"Okay." now leans to Tom Okafor (1.4), "Perfect. Thank you." is his too (2.6 to 4.0), and "Right." stays with Sara Whitfield (4.7). The margins are small, so a second witness was wanted: the hiss of the phone lines, further down. The "Helena." at 01:36 is Marcus Lindqvist handing over (9.0).
-
-## See where the passes disagree
+## Check the platform and the text
 
 ```
 tlab compare work --platform ../call/platform-transcript.docx
 ```
 
-15 places shown out of 51. Most are spellings of names. The real questions: the year after "Q1" (01:15), the end of the sentence at 04:00, and the form of the date (06:02).
+At least 65 of the platform's 858 words are wrong, 7.5%. Among them are the backlog (1.42 for 1.24), the organic growth (20% for 12%), the margin (14% for 15%), a lost "not" in "we do not see a risk", a sentence nobody said, two missing remarks ("Okay." and "Right.") and turns under the wrong name. Nothing in it was better than the models, apart from "quarter" at 04:00.
 
 ```
-tlab compare work --platform ../call/platform-transcript.docx --all
+tlab verify work
 ```
 
-70 places. A few lines of Python over `regions.json` listed the 21 where only the platform differs, and all four passes stand against it: 1.42 for 1.24 billion, 20% for 12%, "we do see a risk" without the "not", an invented sentence at 00:41, two remarks missing. Nothing was taken from that file.
+One word that no model heard: "unchanged", see above. Seven left out: Olborg, Harbor and Sarah for the fact sheet's spellings, "14, sorry", "is that, sorry", "changed", and "dollars", which is now the $ sign. Four backed by one model: "Q1 27", which is notation, Aalborg and Sara from the fact sheet, and "quarter". Every line has its reason.
+
+## Make the files
 
 ```
-tlab compare work --platform ../call/platform-transcript.docx > /dev/null
+tlab docx work work/final.txt final.docx --title "Lumavik Q3 2026"; echo "---"; tlab srt work; echo "---"; tlab page work --title "Lumavik Q3 2026"; ls -la . work
 ```
 
-Run again to see what is saved: `regions.json` holds 51 places without `--all` and 70 with it. The full list is the one to leave behind, so that run was repeated at the end.
-
-## Look closer at one silence
+A Word file with 23 turns and 842 words, 98 subtitles, and a web page of 2 MB with the text and the sound. 3 subtitles ask for more than 20 characters a second.
 
 ```
-tlab words work 02:43-02:53 --times --speakers
+cat work/final.srt
 ```
 
-"Changed" has a low confidence in three of the four passes (0.43 to 0.58). In the first pass it starts more than a second after "is".
-
-```
-tlab acoustics work 02:48.9-02:51.0
-```
-
-The level reads 0 from 02:49.56 for 0.74 s, and then "changed" starts at once at full level. Together with the contradiction these are the manual's three signs of a lost syllable. Decision: "unchanged", which is also on the fact sheet, flagged in the note.
-
-## Search the whole call for the same fault
-
-```
-tlab acoustics work 00:00-06:08 > acoustics-all.txt
-```
-
-No pass can point to a sound that is missing, so the whole call was printed: 18,400 rows, one per 20 ms.
-
-```
-python3 -I scan.py
-```
-
-A short script over that table, shown at the end of this log. It was first typed straight into the terminal in pieces, the last one (other voices) after the final text was written. Then it was tidied into one file, which stopped once on a wrong key name, and run again. Results:
-
-- Only one gap of 0.3 s or more sits inside a sentence, the one at 02:49. The other line it prints, at 04:10, is a change of speaker where the pass left out the full stop. The first version printed all 136 silences, and they were read one by one: the others are at a sentence end, a comma or a change of speaker, or are 0.24 s or shorter.
-- No sound is left that is not part of a word: the six places are the "percent" after a figure and one figure read out in full.
-- Before a silence the voices in the room read 16 to 27, the two callers 66 to 78. Hiss tells a caller from the room.
-- Another voice leads inside a turn only at the three remarks already found. Two more lines, at 04:15 and 05:25, are short wobbles inside one person's sentence.
-
-## Look closer at two voices at once
-
-```
-tlab words work 03:59-04:04.5 --times
-```
-
-Four passes, four readings: "in the fourth. And is that sorry?", "in the fourth year. Is that sorry?", "in the fourth quarter. And is that, sorry," and "in the fourth quarter. Sorry,".
-
-```
-tlab acoustics work 04:00.1-04:02.6
-```
-
-The shape of "is that" shows twice, from 04:00.82 and from 04:01.92, so the question was started twice. In the 0.14 s before the first one no voice leads by more than 3.3: two people speak at once.
-
-```
-tlab words work 01:14-01:18.5 01:23-01:27 03:22-03:25 --times
-```
-
-At 01:15 one pass writes "Q1 27", three write "Q127". At 01:24 all four hear "40 large units", with no room for another word. At 03:22 "USD" takes about a second: three letters read out.
-
-```
-tlab acoustics work 01:14.9-01:17.4
-```
-
-After "Q1" there are four syllables in 0.8 s: "twenty-seven", not "twenty twenty-seven".
-
-```
-tlab acoustics work 02:02.4-02:03.0
-tlab acoustics work 04:56.5-04:57.2
-tlab acoustics work 03:05.1-03:05.3
-tlab acoustics work 04:13.1-04:13.4
-tlab acoustics work 04:18.3-04:18.7
-```
-
-The same words where nobody else speaks. Helena Brandt's "quarter" has margins of mostly 5 to 10, and Tom Okafor's "And" lasts 0.10 to 0.14 s. So an "And" fits exactly in the unclear stretch at 04:00.7, on top of "quarter".
-
-## Score the disputes
-
-```
-python3 -I -m json.tool jobs.json > /dev/null && echo "jobs.json is valid"
-tlab score work jobs.json
-```
-
-Eight clips. The table shows which wording each score put first, and by how much. Where two people talk at once, the place was scored up to the second voice, from the second voice, and as a whole.
-
-| Place | In dispute | Score `wv3` | Score `qw3` | Decision |
-|---|---|---|---|---|
-| 00:28 | "Uh, the" or "Our" third quarter | "Uh, the", by 2.3 | "Uh, the", by 10.7 | "The third quarter": the filler goes |
-| 01:15 | "Q1 27" or "Q1 2027" | "Q1 27", by 3.4 | "Q1 27", by 5.8 | Q1 '27 |
-| 01:24 | with or without "more" | without, by 15.0 | without, by 26.8 | as spoken: "about 40 large units" |
-| 02:49 | "changed" or "unchanged" | "changed", by 4.1 | "changed", by 8.1 | "unchanged": the sound is missing, so the score does not count |
-| 04:00, up to the second voice | "fourth quarter", "fourth year" or "fourth" | "fourth quarter", by 3.4 | "fourth", by 3.0 | open: this clip cuts the word short |
-| 04:00, from the second voice | with or without "And" | with, by 2.3 | with, by 4.9 | "And" was said |
-| 04:00, as a whole | five readings | "fourth quarter" in the first three | "fourth quarter" in the first | "the fourth quarter" |
-| 06:02 | "the 9th of February" or "9 February" | "9 February", by 1.4 | "the 9th of", by 10.1 | as spoken: all four free transcriptions write "the ninth of" |
-
-One score was not followed. For the whole exchange both put the reading without the first "And is that" on top, `wv3` by 0.3 and `qw3` by 8.6. But the acoustics show "is that" twice, and from the second voice on all four free transcriptions write "And is that sorry?".
-
-## Write the final text and check it
-
-`final.txt` was written by hand, with `work/draft.txt` beside it.
-
-```
-tlab verify work final.txt
-```
-
-One word that no pass heard: "unchanged". Left out although two passes heard it: a stutter (00:37), "14, sorry" (02:09), "changed", "dollars" (now a sign), and Olborg, Harbor and Sarah, which have the company's spelling. Backed by one pass only: Q1 '27, Sara and the 9th, all three a matter of notation. Every line has a reason.
-
-```
-tlab acoustics work 03:36.3-03:37.7
-```
-
-Hiss of about 60 to 80 before and after "Okay.", so a caller said it, and there is no pitch: Tom Okafor, whose question is being answered.
-
-```
-tlab acoustics work 05:03.9-05:05.1
-```
-
-The same hiss around "Right.", and a pitch of 237 to 271 Hz: Sara Whitfield.
-
-## Build the Word file
-
-```
-tlab docx work final.txt final.docx --title "Lumavik Q3 2026"
-```
-
-23 turns. All match the passes at 100%, except the one with "unchanged" at 99%.
+No such file. The subtitles are called `subtitles.srt` and `subtitles.vtt`.
 
 ```
 tlab text final.docx
 ```
 
-The file reads back as written, with the right name and time on every turn.
+All turns are there, with the right names and times.
 
 ```
-unzip -p final.docx docProps/core.xml
+cat work/subtitles.srt
 ```
 
-The properties hold the title and no names.
+Read from start to end. The text is complete and never mixes two speakers in one subtitle.
 
 ```
-tlab compare work --platform ../call/platform-transcript.docx --all
+python3 - <<'EOF'
+import re
+t=open('work/subtitles.srt').read().strip().split('\n\n')
+def s(x):
+    h,m,r=x.split(':');sec,ms=r.split(',');return int(h)*3600+int(m)*60+int(sec)+int(ms)/1000
+prev=0
+for b in t:
+    L=b.split('\n');a,z=[s(x) for x in L[1].split(' --> ')]
+    txt=' '.join(L[2:]);n=len(txt.replace(' ','')) ;cps=len(txt)/(z-a)
+    flag=[]
+    if cps>20: flag.append(f'cps {cps:.1f}')
+    if any(len(l)>42 for l in L[2:]): flag.append('long line')
+    if len(L)>4: flag.append('3 lines')
+    if z-a<0.8: flag.append(f'short {z-a:.2f}s')
+    if a<prev-0.001: flag.append(f'overlap {prev-a:.2f}s')
+    if len(L[2:])==1 and False: pass
+    if flag: print(L[0],L[1],txt,flag)
+    prev=z
+print(len(t),'subtitles')
+EOF
 ```
 
-The full list once more, so that `regions.json` is left with all 70 places.
-
-## Test the weakest argument
-
-The "And" at 04:00 rested on a clip that starts inside the word "quarter". A "quarter" cut in half might be heard as "And" by itself, so a second jobs file tests that.
+No long lines and no overlaps. Number 62, "and we expect to book it in the fourth quarter.", is on the screen for 1.45 seconds and asks for 32 characters a second, because the analyst starts on its last word. The other two are at 20 and 22.
 
 ```
-python3 -I -m json.tool jobs-2.json > /dev/null && echo "jobs-2.json is valid"
-tlab score work jobs-2.json
+unzip -l final.docx; unzip -p final.docx docProps/core.xml 2>/dev/null; echo; unzip -p final.docx docProps/app.xml 2>/dev/null; echo; grep -o '<title>[^<]*</title>' work/final.html; grep -o '<h1[^>]*>[^<]*' work/final.html | head -2
 ```
 
-- Two other places where Helena Brandt says "quarter", cut in the same way: none of the eight free transcriptions writes "And", and no score prefers it.
-- The question from 04:00.82, just after the unclear stretch: all four write "Is that sorry?", now without "And", and both scores agree (by 2.5 and 4.2).
-- The exchange from 03:55 as a whole: `wv3` puts the chosen reading first, by 2.6. `qw3` puts it last, 7.1 behind the reading that leaves out the first try.
-- So the "And" lies in the 0.16 s before 04:00.82, on top of "quarter". The text stays as it was, and the place is flagged in the note as a close one.
+The Word file carries the title and no name of a person. The page has the right title.
 
-## The helper script
-
-`scan.py`, run in the job folder:
-
-```python
-import json, re
-
-rows = []
-for line in open("acoustics-all.txt"):
-    m = re.match(r"\s*(\d+\.\d+)\s+(\d+)\s+(\d+)\s+(.{10})\s*([+-]\d+\.\d+)", line)
-    if m:
-        rows.append((float(m[1]), int(m[2]), m[4].strip(), float(m[5])))
-words = json.load(open("work/pass_co2.json"))["words"]
-turns = json.load(open("work/speakers.json"))["turns"]
-clock = lambda t: "%02d:%05.2f" % (t // 60, t % 60)
-
-
-def runs(test):
-    start = None
-    for i, row in enumerate(rows + [None]):
-        hit = row is not None and test(i, row)
-        if hit and start is None:
-            start = i
-        elif not hit and start is not None:
-            yield start, i
-            start = None
-
-
-print("gaps of 0.3 s or more inside a sentence of the first pass")
-for a, b in runs(lambda i, r: r[1] == 0):
-    before = [w["w"] for w in words if w["s"] < rows[a][0] + 0.03][-3:]
-    after = [w["w"] for w in words if w["s"] >= rows[a][0] + 0.03][:1]
-    if (b - a) * 0.02 >= 0.3 and before and after and before[-1][-1] not in ".?,!":
-        print(clock(rows[a][0]), "%.2f s" % ((b - a) * 0.02), " ".join(before), "|", after[0], "| levels after", [r[1] for r in rows[b:b + 3]])
-
-print("sound outside every word of the first pass, 0.12 s or more")
-covered = {i for w in words for i in range(int((w["s"] - 0.04) * 50), int((w["e"] + 0.06) * 50) + 2)}
-for a, b in runs(lambda i, r: r[1] > 150 and i not in covered):
-    if (b - a) * 0.02 >= 0.12:
-        print(clock(rows[a][0]), "%.2f s" % ((b - a) * 0.02), "after", [w["w"] for w in words if w["s"] < rows[a][0]][-1])
-
-print("median level in the last 0.08 s before each silence, per turn")
-for t in turns:
-    tail = [r[1] for a, b in runs(lambda i, r: r[1] == 0) if t["s"] < rows[a][0] < t["e"] for r in rows[a - 4:a - 1]]
-    if tail:
-        print(clock(t["s"]), t["sp"], sorted(tail)[len(tail) // 2])
-
-print("another voice leads for 0.15 s or more inside a turn, with sound")
-for t in turns:
-    for a, b in runs(lambda i, r: t["s"] <= r[0] < t["e"] and r[1] > 200 and not t["sp"].startswith(r[2])):
-        if (b - a) * 0.02 >= 0.15:
-            print(clock(rows[a][0]), "%.2f s" % ((b - a) * 0.02), "in", t["sp"], "leads", sorted({r[2] for r in rows[a:b]}))
 ```
+python3 -c "
+import json
+for p in ['co2','pk3','wv3','qw3']:
+    d=json.load(open(f'work/pass_{p}.json')); print(p,'|',d['model'],'|',d['lang'],'|',d['prompt'])"; rm acoustics-all.txt words-co2.txt score-1.txt worksheet-before.md; ls
+```
+
+The names the tool took from the fact sheet went to `wv3` and `qw3` only. All the names are among them, next to a few table heads such as "Name", "Role" and "Key". The four scratch files were removed. The scores are in `work/scores_jobs.json`.
+
+```
+tlab acoustics work 02:50.26-02:50.42 --step 0.005; tlab words work 05:22.4-05:24 --times --passes co2; tlab acoustics work 05:23.0-05:23.4 --step 0.01
+```
+
+One last look at 02:49, to compare it with a whole "ch". In "changes" at 05:23 the "ch" is 0.08 seconds of noise without pitch before the vowel. Before "changed" there is none: the level goes from 3 to 1501 within 0.005 seconds, already on the vowel. The start of the word is cut off, so "unchanged" stands.

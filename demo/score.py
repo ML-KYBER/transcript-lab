@@ -5,10 +5,13 @@ import json
 import os
 import re
 import zipfile
+from collections import Counter
 
-from transcript_lab.compare import differing
+import numpy as np
+
 from transcript_lab.passes import SR, in_digits, load_all, norm, read_final, read_wav
-from transcript_lab.speakers import parse_speakers
+from transcript_lab.places import differing
+from transcript_lab.platform_check import report
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PASSES = {"co2": "Cohere Transcribe 2.0", "pk3": "Parakeet v3", "wv3": "Whisper large-v3", "qw3": "Qwen3-ASR 1.7B"}
@@ -73,22 +76,20 @@ class Text:
 
 
 def edits(ref, hyp):
-    n, m = len(ref), len(hyp)
-    d = [[0] * (m + 1) for _ in range(n + 1)]
-    for i in range(n + 1):
-        d[i][0] = i
-    for j in range(m + 1):
-        d[0][j] = j
-    for i in range(1, n + 1):
-        row, up, r = d[i], d[i - 1], ref[i - 1]
-        for j in range(1, m + 1):
-            row[j] = min(up[j - 1] + (r != hyp[j - 1]), up[j] + 1, row[j - 1] + 1)
-    i, j, pairs = n, m, []
+    ids = {w: k for k, w in enumerate({*ref, *hyp})}
+    said, steps = np.array([ids[w] for w in hyp], dtype=int), np.arange(len(hyp) + 1)
+    d = np.zeros((len(ref) + 1, len(hyp) + 1), dtype=np.int32)
+    d[0] = steps
+    for i, w in enumerate(ref, 1):
+        d[i, 0] = i
+        d[i, 1:] = np.minimum(d[i - 1, :-1] + (said != ids[w]), d[i - 1, 1:] + 1)
+        d[i] = np.minimum.accumulate(d[i] - steps) + steps
+    i, j, pairs = len(ref), len(hyp), []
     while i > 0 or j > 0:
-        if i > 0 and j > 0 and d[i][j] == d[i - 1][j - 1] + (ref[i - 1] != hyp[j - 1]):
+        if i > 0 and j > 0 and d[i, j] == d[i - 1, j - 1] + (ref[i - 1] != hyp[j - 1]):
             pairs.append((i - 1, j - 1))
             i, j = i - 1, j - 1
-        elif i > 0 and d[i][j] == d[i - 1][j] + 1:
+        elif i > 0 and d[i, j] == d[i - 1, j] + 1:
             pairs.append((i - 1, None))
             i -= 1
         else:
@@ -157,15 +158,14 @@ def agreement(key, passes):
                                "heard": " ".join(got[j0:j1])} for i0, i1, j0, j1 in hidden]}
 
 
-def voice_models(key, run, command):
-    _, stretches = parse_speakers(re.findall(r'--speaker "([^"]+)"', command))
-    seeds = [span for spans in stretches for span in spans]
-    words = [(n, w["sp"], not any(a <= (w["s"] + w["e"]) / 2 < b for a, b in seeds)) for w in run["words"] for n in norm(w["w"])]
-    out = right_speaker(key, Text([(n, who) for n, who, _ in words]))
-    beyond = [(i, j) for i, j in edits([n for n, _ in key.tokens], [n for n, _, _ in words]) if j is not None and words[j][2]]
-    right = sum(1 for i, j in beyond if i is not None and key.tokens[i][1] == words[j][1])
-    return {**out, "seed_seconds": round(sum(b - a for a, b in seeds), 1),
-            "outside_the_seeds": {"right": right, "words": len(beyond), "share": round(right / len(beyond), 4)}}
+def voices_found(key, run):
+    words = [(n, w["sp"]) for w in run["words"] for n in norm(w["w"])]
+    pairs = edits([n for n, _ in key.tokens], [n for n, _ in words])
+    said, people = Counter((words[j][1], key.tokens[i][1]) for i, j in pairs if i is not None and j is not None), {}
+    for (voice, person), _ in said.most_common():
+        if voice not in people and person not in people.values():
+            people[voice] = person
+    return {**right_speaker(key, Text([(n, people.get(voice)) for n, voice in words])), "voices": len(run["speakers"]), "people": people}
 
 
 def mentions(text):
@@ -213,6 +213,23 @@ TRAPS = [
 ]
 
 
+SHOWS = [
+    r"Helena Brandt +01:01\.6-01:36\.6", r"Marcus Lindquist +.*\n +01:38\.8-02:52\.9", r"05:25\.5-05:46\.8",
+    r"missing \(\d\)\n.*: Okay\.", r"missing \(\d\)\n.*\n.*: Right\.", r"04:01\.9-04:03\.2",
+    r"nobody said \(1\)\n.*hard work of the whole team", r"1\.42  <-  1\.24", r"14%,  <-  14, sorry, 15%,",
+    r"20%\.  <-  12%\.", r"unchanged", r"\(nothing\)  <-  not", r"and Service / revenue was", r"continues to be strong",
+    r"is driven by  <-  comes from", r"therefore  <-  \(nothing\)", r"Lumovic\.  <-  Lumavik\.", r"2027\.  <-  27\.",
+]
+
+
+def platform_check():
+    found = "\n".join(report(path("job", "work"), path("call", "platform-transcript.docx")))
+    errors = json.load(open(path("key", "platform-errors.json"), encoding="utf8"))
+    missed = [e["what"] for e, shows in zip(errors, SHOWS, strict=True) if not re.search(shows, found)]
+    return {"planted": len(errors), "found": len(errors) - len(missed), "missed": missed,
+            "wrong_at_least": int(re.search(r"At least (\d+) words", found)[1])}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Score the platform transcript, the four passes and the finished "
                                  "transcript of the demo against the answer key.")
@@ -227,8 +244,7 @@ def main(argv=None):
     for name, words in passes.items():
         texts[name] = Text.from_pass(words)
     texts["final"] = Text.from_turns(read_final(path("job", "final.txt")), cast)
-    voice = json.load(open(path("job", "speakers-first-run.json"), encoding="utf8"))
-    command = open(path("job", "speakers-first-run.txt"), encoding="utf8").read()
+    voices = json.load(open(path("job", "work", "speakers.json"), encoding="utf8"))
     secs = {n: json.load(open(path("job", "work", f"pass_{n}.json"), encoding="utf8"))["secs"] for n in passes}
     out = {
         "key_words": {"spoken": len(spoken.tokens), "clean": len(clean.tokens)},
@@ -237,9 +253,10 @@ def main(argv=None):
         "verbatim": {n: word_errors(spoken, texts[n]) for n in passes},
         "clean": {n: word_errors(clean, t) for n, t in texts.items()},
         "agreement": agreement(spoken, passes),
-        "speakers": {"platform": right_speaker(clean, texts["platform"]), "voice_models": voice_models(spoken, voice, command),
+        "speakers": {"platform": right_speaker(clean, texts["platform"]), "found": voices_found(spoken, voices),
                      "final": right_speaker(clean, texts["final"])},
         "traps": [{"id": i, "what": what, "results": {n: test(t) for n, t in texts.items()}} for i, what, test in TRAPS],
+        "platform_check": platform_check(),
         "final_misses": misses(clean, texts["final"]),
         "final_style": style(read_final(path("key", "clean.txt")), read_final(path("job", "final.txt"))),
         "labels": {"platform": "Platform transcript", **PASSES, "final": "Finished transcript"},
@@ -262,14 +279,15 @@ def main(argv=None):
     print("\nwords under the right speaker:")
     for n, r in out["speakers"].items():
         print(f"  {n:14s} {r['share']:6.1%}  ({r['right']} of {r['words']})")
-    v = out["speakers"]["voice_models"]
-    print(f"  the voice models learnt from {v['seed_seconds']:.0f} s; outside those stretches {v['outside_the_seeds']['share']:.1%}"
-          f"  ({v['outside_the_seeds']['right']} of {v['outside_the_seeds']['words']})")
+    print(f"  tlab asr found {out['speakers']['found']['voices']} voices by itself")
     cols = list(texts)
     print("\ntraps:" + " " * 68 + "  ".join(f"{c:>8s}" for c in cols))
     show = {True: "yes", False: "no", None: "n/a"}
     for t in out["traps"]:
         print(f"  {t['what'][:70]:70s}  " + "  ".join(f"{show.get(t['results'][c], t['results'][c]):>8s}" for c in cols))
+    c = out["platform_check"]
+    print(f"\ntlab compare --platform shows {c['found']} of the {c['planted']} errors planted in the platform's transcript"
+          f"{', not: ' + '; '.join(c['missed']) if c['missed'] else ''}")
     s = out["final_style"]
     print(f"\npunctuation and capitals: {s['words_written_differently']} words written differently from the key; "
           f"{s['paragraphs']['final']} paragraphs against the key's {s['paragraphs']['key']}")

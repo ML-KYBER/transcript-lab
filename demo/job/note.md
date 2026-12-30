@@ -1,32 +1,28 @@
-# Note to the reader
+# Note to the reader: Lumavik Q3 2026
 
-This is the transcript of the Lumavik call on the third quarter of 2026: six minutes, five speakers. It is clean verbatim. Fillers, stutters and restarts are out, all other words are as spoken. The text was settled with four machine transcriptions and measurements of the sound, not by ear.
+The transcript is clean verbatim. Fillers, stutters and restarts are left out, and everything else is as it was said. The name on every turn is certain: each speaker is introduced on the call or listed on the company's fact sheet, and the voices fit.
 
 ## Fixed from the company's material
 
-The spellings come from Lumavik's own fact sheet. In brackets is what the recognisers wrote.
+The speech models spelled these the way they sound. The spelling is now that of the fact sheet.
 
-- Lumavik (Lumavic, Lumovic)
-- Kestrana (Castrana, Kestrona)
-- Aalborg (Olborg, Albor)
-- Ingrid Dahl (Darl)
-- Tom Okafor at Harbour Street Research (Okafer, Okefer, Harbor)
-- Sara Whitfield at Calder Finch (Sarah, Colder Finch, Cul de Finch)
-- Systems and Service have capitals where they are the business areas.
+- Lumavik, not "Lumavic" or "Lumovic" (00:03, 00:31 and 01:11).
+- Aalborg, not "Olborg" or "Albor" (01:20 and 04:16).
+- Tom Okafor at Harbour Street Research, not "Okafer" at "Harbor" (02:58).
+- Sara Whitfield at Calder Finch, not "Sarah" at "Colder" (04:38, 04:40 and 05:51).
+- Systems and Service have capitals where they are the business areas. "Service contracts" is an ordinary word and has none.
 
-Every figure that is also on the fact sheet was compared with it, and all of them agree.
+Every figure, date and target that is on the fact sheet was compared with it, and they agree. The growth of 14%, the 180 basis points, the book-to-bill of 1.14 and the organic growth of a little under 12% follow from its figures.
 
 ## Slips
 
-No slip that a speaker left uncorrected was found, so none was kept. Two self-corrections were resolved. "A margin of 14, sorry, 15%" (02:09) is "a margin of 15%", which is also the figure on the fact sheet. "And is that, sorry, is that at group margin?" (04:00) is "And is that at group margin?".
+No slip was left in the text, because no speaker made one without correcting it. Two corrections were carried out:
 
-Two things may look like errors and are as spoken:
+- 02:09, the CFO says "a margin of 14, sorry, 15%". The text has "a margin of 15%", as on the fact sheet.
+- 04:00, Tom Okafor says "And is that, sorry, is that at group margin?". The text has "And is that at group margin?".
 
-- The American order is USD 30 million in the question (03:22) and $32 million in the answer (03:57). The analyst read out the letters, the CFO said dollars.
-- "About 40 large units a year" (01:24). The fact sheet says about 40 more large units.
+## Places the audio could not decide
 
-## Where the audio could not decide
-
-- 02:49, "the margin guidance is unchanged": the recording holds 0.74 seconds of complete silence before the last word, and what is left of the word sounds like "changed". "Unchanged" was chosen because the sentence before says that the range "stays where it was", and because the fact sheet lists the margin as unchanged.
-- 04:00, "in the fourth quarter": Tom Okafor starts to speak on top of the word "quarter", and the two scores for it did not agree. It was kept because three of the four recognisers write it when they hear the whole exchange, and because the sentence needs it.
-- 04:00, "And is that at group margin?": the "And" lies on top of that same "quarter". It was kept because all four recognisers write it when the clip starts at that point, and none of them does when the clip starts just after it.
+- 02:49, "So the margin guidance is unchanged." Every model heard "changed". The recording holds nothing at all for 0.7 seconds before that word, more than twice as long as any other pause in the CFO's turns, and her voice comes back at full level on the vowel, without even the "ch". So the start of the word is cut off, and a first syllable can be lost there. "Unchanged" was chosen because she has just said that the range "stays where it was", and because the fact sheet lists the margin guidance as unchanged. Please check this one with the company if the sentence is quoted.
+- 04:00, "we expect to book it in the fourth quarter". Tom Okafor starts his question on top of the last word. In the full recording only one model of four wrote "quarter", two stopped after "fourth" and one wrote "year". "Quarter" was chosen because the CFO's voice goes on after "fourth", because three of the four wrote it when they heard this exchange as a clip of its own, and because the sentence needs it.
+- 04:00, "And is that at group margin?". The first words of this question lie under the CFO's last word. All four models wrote "And" in the full recording, so it is in the text, but two of them left it out when they heard this exchange as a clip.

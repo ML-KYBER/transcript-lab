@@ -1,24 +1,24 @@
-Ingrid Dahl          00:01-00:24  2 para  100%
-Marcus Lindqvist     00:25-01:37  5 para  100%
-Helena Brandt        01:38-02:52  5 para  99%
-Ingrid Dahl          02:53-03:02  1 para  100%
-Tom Okafor           03:03-03:26  3 para  100%
-Marcus Lindqvist     03:27-03:36  1 para  100%
-Tom Okafor           03:36-03:37  1 para  100%
-Marcus Lindqvist     03:37-03:54  2 para  100%
-Helena Brandt        03:54-04:00  1 para  100%
-Tom Okafor           04:00-04:03  1 para  100%
-Helena Brandt        04:03-04:10  1 para  100%
-Tom Okafor           04:11-04:20  1 para  100%
-Helena Brandt        04:21-04:31  1 para  100%
-Tom Okafor           04:32-04:34  1 para  100%
-Ingrid Dahl          04:35-04:41  1 para  100%
-Sara Whitfield       04:42-04:53  1 para  100%
-Helena Brandt        04:53-05:04  2 para  100%
-Sara Whitfield       05:04-05:04  1 para  100%
-Helena Brandt        05:04-05:15  1 para  100%
-Sara Whitfield       05:16-05:24  1 para  100%
-Marcus Lindqvist     05:25-05:46  2 para  100%
-Sara Whitfield       05:47-05:49  1 para  100%
-Ingrid Dahl          05:50-06:07  2 para  100%
+Ingrid Dahl          00:01-00:24  2 para
+Marcus Lindqvist     00:25-01:37  5 para
+Helena Brandt        01:38-02:52  3 para
+Ingrid Dahl          02:53-03:02  1 para
+Tom Okafor           03:03-03:26  1 para
+Marcus Lindqvist     03:27-03:36  1 para
+Tom Okafor           03:36-03:37  1 para
+Marcus Lindqvist     03:37-03:54  2 para
+Helena Brandt        03:54-04:00  1 para
+Tom Okafor           04:00-04:03  1 para
+Helena Brandt        04:03-04:10  1 para
+Tom Okafor           04:11-04:20  1 para
+Helena Brandt        04:21-04:31  1 para
+Tom Okafor           04:32-04:34  1 para
+Ingrid Dahl          04:35-04:41  1 para
+Sara Whitfield       04:42-04:53  1 para
+Helena Brandt        04:53-05:04  1 para
+Sara Whitfield       05:04-05:04  1 para
+Helena Brandt        05:04-05:15  1 para
+Sara Whitfield       05:16-05:24  1 para
+Marcus Lindqvist     05:25-05:46  1 para
+Sara Whitfield       05:47-05:49  1 para
+Ingrid Dahl          05:50-06:07  2 para
 23 turns, 842 words -> out.docx

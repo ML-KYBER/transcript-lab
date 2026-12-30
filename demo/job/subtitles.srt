@@ -1,0 +1,447 @@
+1
+00:00:01,120 --> 00:00:02,560
+Good morning, everyone,
+
+2
+00:00:02,600 --> 00:00:07,440
+and welcome to Lumavik's presentation
+of the third quarter of 2026.
+
+3
+00:00:07,480 --> 00:00:11,300
+My name is Ingrid Dahl,
+and I'm Head of Investor Relations.
+
+4
+00:00:11,340 --> 00:00:13,120
+With me today are our CEO,
+
+5
+00:00:13,160 --> 00:00:16,360
+Marcus Lindqvist,
+and our CFO, Helena Brandt.
+
+6
+00:00:16,400 --> 00:00:20,350
+Marcus will start with the highlights,
+Helena will go through the numbers,
+
+7
+00:00:20,390 --> 00:00:23,080
+and after that,
+we'll open the line for Q&A.
+
+8
+00:00:23,120 --> 00:00:24,970
+Marcus, please go ahead.
+
+9
+00:00:25,630 --> 00:00:28,550
+Thank you, Ingrid, and good morning.
+
+10
+00:00:28,820 --> 00:00:32,200
+The third quarter was a strong one
+for Lumavik.
+
+11
+00:00:32,480 --> 00:00:36,880
+Revenue grew 14% to 412 million euros,
+
+12
+00:00:36,920 --> 00:00:41,140
+and we saw growth
+in both Systems and Service.
+
+13
+00:00:41,180 --> 00:00:45,460
+Demand for large heat pumps
+in district heating remains high,
+
+14
+00:00:45,500 --> 00:00:48,090
+especially in Germany and Poland.
+
+15
+00:00:48,130 --> 00:00:52,590
+Order intake was 468 million euros,
+
+16
+00:00:52,630 --> 00:00:55,810
+which gives a book-to-bill of 1.14,
+
+17
+00:00:55,850 --> 00:01:01,460
+and the order backlog passed
+1.24 billion euros for the first time.
+
+18
+00:01:01,500 --> 00:01:05,080
+In July,
+we closed the acquisition of Kestrana,
+
+19
+00:01:05,120 --> 00:01:08,350
+the controls software company in Gdansk.
+
+20
+00:01:08,390 --> 00:01:10,730
+The integration is on plan,
+
+21
+00:01:10,770 --> 00:01:17,110
+and the first Lumavik units with Kestrana
+controls will ship in Q1 '27.
+
+22
+00:01:17,820 --> 00:01:21,480
+We have also decided
+to expand the plant in Aalborg.
+
+23
+00:01:21,520 --> 00:01:26,170
+The new line adds capacity
+for about 40 large units a year
+
+24
+00:01:26,210 --> 00:01:29,750
+and will be ready by the summer of 2027.
+
+25
+00:01:29,790 --> 00:01:34,510
+On that basis, we are raising
+our revenue guidance for the full year,
+
+26
+00:01:34,550 --> 00:01:37,880
+and Helena will come back to that. Helena.
+
+27
+00:01:38,760 --> 00:01:41,870
+Thank you, Marcus.
+Let me start with revenue.
+
+28
+00:01:41,910 --> 00:01:46,040
+Systems revenue was 287 million euros,
+
+29
+00:01:46,080 --> 00:01:49,410
+up from 246 million last year,
+
+30
+00:01:49,450 --> 00:01:55,230
+and Service revenue was 125 million,
+up from 115 million.
+
+31
+00:01:55,270 --> 00:01:59,240
+So total revenue was 412 million euros,
+
+32
+00:01:59,280 --> 00:02:04,390
+compared with 361 million
+in the third quarter of 2025.
+
+33
+00:02:04,430 --> 00:02:08,300
+EBITDA came in at 61.8 million euros,
+
+34
+00:02:08,340 --> 00:02:15,620
+a margin of 15%,
+which is 180 basis points above last year.
+
+35
+00:02:15,660 --> 00:02:17,680
+The improvement comes from better pricing
+
+36
+00:02:17,720 --> 00:02:21,420
+in Systems and from a higher share
+of service contracts.
+
+37
+00:02:21,460 --> 00:02:24,540
+Free cash flow was 38 million euros,
+
+38
+00:02:24,580 --> 00:02:30,550
+and net debt ended at 1.3 times EBITDA,
+which includes the payment for Kestrana.
+
+39
+00:02:30,590 --> 00:02:32,030
+Turning to the outlook,
+
+40
+00:02:32,070 --> 00:02:39,010
+we now expect revenue for the full year
+of 1.58 to 1.62 billion euros,
+
+41
+00:02:39,050 --> 00:02:43,780
+up from 1.55 to 1.60 billion.
+
+42
+00:02:43,820 --> 00:02:47,760
+The margin range
+of 14 to 15% stays where it was.
+
+43
+00:02:47,800 --> 00:02:53,210
+So the margin guidance is unchanged.
+And with that, back to you, Ingrid.
+
+44
+00:02:53,680 --> 00:02:57,120
+Thank you, Helena.
+We'll now take questions.
+
+45
+00:02:57,160 --> 00:03:00,830
+The first question comes from Tom Okafor
+at Harbour Street Research.
+
+46
+00:03:00,870 --> 00:03:02,530
+Tom, please go ahead.
+
+47
+00:03:03,360 --> 00:03:07,190
+Yes, hi, good morning,
+and thanks for taking my questions.
+
+48
+00:03:07,440 --> 00:03:09,390
+I have two questions, please.
+
+49
+00:03:09,710 --> 00:03:14,010
+First, on the backlog,
+you mentioned 1.24 billion.
+
+50
+00:03:14,050 --> 00:03:17,900
+How much of that is for delivery in 2027?
+
+51
+00:03:17,940 --> 00:03:22,380
+And second, there was a report
+about a large order in the United States,
+
+52
+00:03:22,420 --> 00:03:24,920
+worth USD 30 million.
+
+53
+00:03:24,960 --> 00:03:26,450
+Can you confirm that?
+
+54
+00:03:27,320 --> 00:03:28,900
+Thanks, Tom.
+
+55
+00:03:28,940 --> 00:03:33,130
+On the backlog, a bit more
+than half is for delivery next year,
+
+56
+00:03:33,170 --> 00:03:36,500
+so around 650 million euros.
+
+57
+00:03:36,540 --> 00:03:37,460
+Okay.
+
+58
+00:03:37,500 --> 00:03:44,310
+The rest runs into 2028 and 2029,
+mostly the large German projects.
+
+59
+00:03:44,350 --> 00:03:48,480
+On the American order,
+yes, we can confirm it.
+
+60
+00:03:48,520 --> 00:03:54,370
+It is a district energy project
+in Minnesota. Helena, will you take that?
+
+61
+00:03:54,880 --> 00:03:58,670
+Sure.
+The contract value is about $32 million,
+
+62
+00:03:59,260 --> 00:04:00,710
+and we expect to book it
+in the fourth quarter.
+
+63
+00:04:00,750 --> 00:04:03,470
+And is that at group margin?
+
+64
+00:04:03,900 --> 00:04:07,670
+Slightly below in the first year,
+because of the startup costs,
+
+65
+00:04:07,710 --> 00:04:10,990
+but in line with the group
+over the life of the contract.
+
+66
+00:04:11,640 --> 00:04:14,700
+Understood. And one more, if I may.
+
+67
+00:04:14,970 --> 00:04:16,870
+The expansion in Aalborg,
+
+68
+00:04:16,910 --> 00:04:21,010
+what is the investment,
+and is it inside the CapEx guidance?
+
+69
+00:04:21,620 --> 00:04:25,610
+The investment is 45 million euros
+over two years,
+
+70
+00:04:25,650 --> 00:04:28,000
+about 15 million of it this year.
+
+71
+00:04:28,040 --> 00:04:32,270
+And yes, it is inside the guidance
+of 4% of revenue.
+
+72
+00:04:32,830 --> 00:04:35,100
+Perfect. Thank you.
+
+73
+00:04:35,710 --> 00:04:40,506
+Thank you, Tom. The next question comes
+from Sara Whitfield at Calder Finch.
+
+74
+00:04:40,546 --> 00:04:42,290
+Sara, please go ahead.
+
+75
+00:04:42,790 --> 00:04:47,210
+Good morning. Thank you.
+I have a question on Kestrana.
+
+76
+00:04:47,250 --> 00:04:49,710
+What did it contribute
+to revenue in the quarter?
+
+77
+00:04:49,750 --> 00:04:53,450
+And what should we expect for the margin
+once the integration is done?
+
+78
+00:04:53,770 --> 00:04:57,260
+Kestrana contributed 9 million euros
+in the quarter,
+
+79
+00:04:57,300 --> 00:04:59,950
+so organic growth was a little under 12%.
+
+80
+00:05:00,570 --> 00:05:04,100
+On margin, software has a higher margin
+than our hardware.
+
+81
+00:05:04,140 --> 00:05:04,870
+Right.
+
+82
+00:05:04,910 --> 00:05:10,250
+So over time it helps, but in 2026,
+the integration costs take that away.
+
+83
+00:05:10,290 --> 00:05:15,470
+We don't expect a net effect on the margin
+before the second half of 2027.
+
+84
+00:05:15,980 --> 00:05:21,380
+That's clear. And a follow-up on Poland,
+if I may. You said demand is high there.
+
+85
+00:05:21,420 --> 00:05:24,880
+Is there any risk from the subsidy
+changes that were discussed?
+
+86
+00:05:25,400 --> 00:05:27,470
+We follow that closely.
+
+87
+00:05:27,510 --> 00:05:31,560
+The scheme for district heating
+was confirmed in September,
+
+88
+00:05:31,600 --> 00:05:34,830
+and it runs until the end of 2029,
+
+89
+00:05:34,870 --> 00:05:38,570
+so we do not see a risk
+for the projects in our backlog.
+
+90
+00:05:38,610 --> 00:05:44,700
+For new orders, the customers tell us they
+will go ahead with or without the top-up.
+
+91
+00:05:44,740 --> 00:05:47,090
+So no, we are not concerned.
+
+92
+00:05:47,740 --> 00:05:50,270
+Great, thank you very much.
+
+93
+00:05:50,900 --> 00:05:52,540
+Thank you, Sara.
+
+94
+00:05:52,580 --> 00:05:56,290
+There are no more questions on the line,
+so that concludes today's call.
+
+95
+00:05:56,330 --> 00:05:59,860
+The presentation and the report
+are available on our website,
+
+96
+00:05:59,900 --> 00:06:00,810
+and the next report,
+
+97
+00:06:00,850 --> 00:06:05,240
+for the fourth quarter,
+is due on the 9th of February 2027.
+
+98
+00:06:05,280 --> 00:06:07,700
+Thank you for joining,
+and have a good day.

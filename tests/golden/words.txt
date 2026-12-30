@@ -1,50 +1,50 @@
 === 167-173
-co2  167.08:was.(0.89) 167.88:So(1.00) 168.03:the(1.00) 168.11:margin(1.00) 168.60:guidance(1.00) 169.10:is(1.00) 170.29:changed.(0.58) 171.19:And(1.00) 171.30:with(1.00) 171.46:that,(1.00) 171.97:back(1.00) 172.20:to(1.00) 172.32:you,(0.99) 172.50:Ingrid.(1.00)
-pk3  167.16:it(1.00) 167.40:was.(0.92) 167.72:So(0.99) 167.96:the(1.00) 168.20:margin(1.00) 168.68:guidance(1.00) 169.40:is(1.00) 170.28:changed.(0.93) 171.00:And(0.98) 171.24:with(1.00) 171.56:that,(0.97) 171.80:back(1.00) 172.04:to(1.00) 172.20:you,(0.97) 172.44:Ingrid.(0.99)
-wv3  167.04:was.(1.00) 167.44:So(1.00) 167.94:the(0.95) 168.06:margin(1.00) 168.40:guidance(0.99) 168.88:is(0.99) 169.28:changed.(0.55) 170.74:And(1.00) 171.20:with(1.00) 171.34:that,(1.00) 171.68:back(1.00) 172.10:to(1.00) 172.24:you,(1.00) 172.44:Ingrid.(1.00)
-qw3  167.08:was.(0.62) 167.88:So(1.00) 168.03:the(1.00) 168.11:margin(1.00) 168.60:guidance(1.00) 169.10:is(1.00) 170.29:changed.(0.43) 171.19:And(1.00) 171.30:with(1.00) 171.46:that,(0.96) 171.97:back(1.00) 172.20:to(1.00) 172.32:you,(0.92) 172.50:Ingrid.(1.00)
-       167.08 Helena Brandt  voice Helena Brandt  margin  18.0 pitch  204 | was.
-       167.88 Helena Brandt  voice Helena Brandt  margin  12.4 pitch  268 | So
-       168.03 Helena Brandt  voice Helena Brandt  margin   6.6 pitch  251 | the
-       168.11 Helena Brandt  voice Helena Brandt  margin  19.3 pitch  235 | margin
-       168.60 Helena Brandt  voice Helena Brandt  margin  16.8 pitch  201 | guidance
-       169.10 Helena Brandt  voice Helena Brandt  margin  10.8 pitch    0 | is
-       170.29 Helena Brandt  voice Helena Brandt  margin  18.0 pitch  207 | changed.
-       171.19 Helena Brandt  voice Helena Brandt  margin  16.2 pitch  236 | And
-       171.30 Helena Brandt  voice Helena Brandt  margin  13.6 pitch  236 | with
-       171.46 Helena Brandt  voice Helena Brandt  margin  10.4 pitch  256 | that,
-       171.97 Helena Brandt  voice Helena Brandt  margin  10.4 pitch  199 | back
-       172.20 Helena Brandt  voice Helena Brandt  margin  14.3 pitch  199 | to
-       172.32 Helena Brandt  voice Helena Brandt  margin  12.4 pitch  185 | you,
-       172.50 Helena Brandt  voice Helena Brandt  margin  15.5 pitch  201 | Ingrid.
+co2  02:47.08 was.(0.89)  02:47.88 So(1.00)  02:48.03 the(1.00)  02:48.11 margin(1.00)  02:48.60 guidance(1.00)  02:49.10 is(1.00)  02:50.29 changed.(0.58)  02:51.19 And(1.00)  02:51.30 with(1.00)  02:51.46 that,(1.00)  02:51.97 back(1.00)  02:52.20 to(1.00)  02:52.32 you,(0.99)  02:52.50 Ingrid.(1.00)
+pk3  02:47.13 it(1.00)  02:47.37 was.(0.95)  02:47.77 So(1.00)  02:48.01 the(1.00)  02:48.17 margin(1.00)  02:48.65 guidance(1.00)  02:49.37 is(1.00)  02:50.25 changed.(0.97)  02:51.05 And(0.99)  02:51.29 with(1.00)  02:51.53 that,(0.96)  02:51.85 back(1.00)  02:52.01 to(1.00)  02:52.17 you,(0.95)  02:52.49 Ingrid.(0.99)
+wv3  02:47.04 was.(1.00)  02:47.44 So(1.00)  02:47.94 the(0.95)  02:48.06 margin(1.00)  02:48.40 guidance(0.99)  02:48.88 is(0.99)  02:49.28 changed.(0.55)  02:50.74 And(1.00)  02:51.20 with(1.00)  02:51.34 that,(1.00)  02:51.68 back(1.00)  02:52.10 to(1.00)  02:52.24 you,(1.00)  02:52.44 Ingrid.(1.00)
+qw3  02:47.08 was,(0.56)  02:47.88 so(1.00)  02:48.03 the(1.00)  02:48.11 margin(1.00)  02:48.60 guidance(1.00)  02:49.10 is(1.00)  02:50.29 changed.(0.44)  02:51.19 And(0.99)  02:51.30 with(1.00)  02:51.46 that,(0.94)  02:51.97 back(1.00)  02:52.20 to(1.00)  02:52.32 you,(0.78)  02:52.50 Ingrid.(1.00)
+     02:47.08 Speaker 3      voice Speaker 3      margin  16.5 | was.
+     02:47.88 Speaker 3      voice Speaker 3      margin  13.5 | So
+     02:48.03 Speaker 3      voice Speaker 3      margin  17.5 | the
+     02:48.11 Speaker 3      voice Speaker 3      margin  18.3 | margin
+     02:48.60 Speaker 3      voice Speaker 3      margin  18.4 | guidance
+     02:49.10 Speaker 3      voice Speaker 3      margin  15.2 | is
+     02:50.29 Speaker 3      voice Speaker 3      margin  12.7 | changed.
+     02:51.19 Speaker 3      voice Speaker 3      margin  13.6 | And
+     02:51.30 Speaker 3      voice Speaker 3      margin  17.5 | with
+     02:51.46 Speaker 3      voice Speaker 3      margin  17.8 | that,
+     02:51.97 Speaker 3      voice Speaker 3      margin  17.9 | back
+     02:52.20 Speaker 3      voice Speaker 3      margin  18.1 | to
+     02:52.32 Speaker 3      voice Speaker 3      margin  18.2 | you,
+     02:52.50 Speaker 3      voice Speaker 3      margin  17.9 | Ingrid.
 === 238-246
-co2  238.37:dollars,(0.97) 239.34:and(1.00) 239.44:we(1.00) 239.55:expect(1.00) 239.98:to(1.00) 240.07:book(1.00) 240.30:it(1.00) 240.40:in(1.00) 240.47:the(1.00) 240.56:fourth.(0.40) 240.83:And(0.81) 240.92:is(1.00) 240.99:that(1.00) 241.18:sorry?(0.53) 241.92:Is(1.00) 242.06:that(1.00) 242.24:at(0.88) 242.40:group(0.99) 242.66:margin?(0.99) 243.98:Slightly(1.00) 244.43:below(1.00) 244.80:in(1.00) 244.88:the(1.00) 244.96:first(1.00) 245.33:year,(0.59) 245.91:because(1.00)
-pk3  238.00:million(1.00) 238.56:dollars,(0.92) 239.12:and(1.00) 239.28:we(1.00) 239.44:expect(1.00) 239.76:to(1.00) 239.84:book(1.00) 240.08:it(1.00) 240.16:in(1.00) 240.24:the(1.00) 240.32:fourth(0.86) 240.64:year.(0.82) 241.04:Is(0.90) 241.20:that(1.00) 241.44:sorry?(0.92) 241.84:Is(1.00) 242.00:that(1.00) 242.24:at(0.92) 242.40:group(0.99) 242.88:margin?(0.95) 243.84:Slightly(0.98) 244.40:below(1.00) 244.80:in(1.00) 244.96:the(1.00) 245.20:first(1.00) 245.36:year,(0.91) 245.84:because(1.00)
-wv3  238.48:and(1.00) 239.32:we(1.00) 239.46:expect(1.00) 239.68:to(1.00) 240.04:book(1.00) 240.20:it(1.00) 240.34:in(1.00) 240.46:the(1.00) 240.52:fourth(0.97) 240.74:quarter.(0.99) 240.80:And(0.80) 240.86:is(1.00) 240.86:that,(1.00) 241.10:sorry,(1.00) 241.64:is(1.00) 241.96:that(1.00) 242.14:at(0.72) 242.28:group(0.99) 242.50:margin?(1.00) 243.64:Slightly(0.89) 244.22:below(1.00) 244.58:in(1.00) 244.82:the(1.00) 244.90:first(1.00) 245.14:year,(1.00) 245.54:because(1.00)
-qw3  238.00:million(1.00) 238.37:dollars,(1.00) 239.34:and(1.00) 239.44:we(1.00) 239.55:expect(1.00) 239.98:to(1.00) 240.07:book(1.00) 240.30:it(1.00) 240.40:in(1.00) 240.47:the(1.00) 240.56:fourth(1.00) 240.74:quarter.(0.45) 241.18:Sorry,(0.66) 241.92:is(1.00) 242.06:that(1.00) 242.24:at(0.94) 242.40:group(0.97) 242.66:margin?(1.00) 243.98:Slightly(1.00) 244.43:below(1.00) 244.80:in(1.00) 244.88:the(1.00) 244.96:first(1.00) 245.33:year(1.00) 245.91:because(0.94)
-       238.37 Helena Brandt  voice Helena Brandt  margin  13.5 pitch  182 | dollars,
-       239.34 Helena Brandt  voice Helena Brandt  margin  10.8 pitch  224 | and
-       239.44 Helena Brandt  voice Helena Brandt  margin  11.7 pitch  265 | we
-       239.55 Helena Brandt  voice Helena Brandt  margin  15.2 pitch  240 | expect
-       239.98 Helena Brandt  voice Helena Brandt  margin  10.5 pitch  214 | to
-       240.07 Helena Brandt  voice Helena Brandt  margin   9.1 pitch  210 | book
-       240.30 Helena Brandt  voice Helena Brandt  margin   7.0 pitch  168 | it
-       240.40 Helena Brandt  voice Helena Brandt  margin   8.7 pitch  173 | in
-       240.47 Helena Brandt  voice Helena Brandt  margin   7.3 pitch  174 | the
-       240.56 Helena Brandt  voice Helena Brandt  margin   6.6 pitch  172 | fourth.
-       240.83 Tom Okafor     voice Tom Okafor     margin   8.2 pitch  183 | And
-       240.92 Tom Okafor     voice Tom Okafor     margin   0.0 pitch    0 | is
-       240.99 Tom Okafor     voice Tom Okafor     margin   3.8 pitch    0 | that
-       241.18 Tom Okafor     voice Tom Okafor     margin   4.1 pitch    0 | sorry?
-       241.92 Tom Okafor     voice Tom Okafor     margin   8.2 pitch    0 | Is
-       242.06 Tom Okafor     voice Tom Okafor     margin   3.9 pitch    0 | that
-       242.24 Tom Okafor     voice Tom Okafor     margin   0.9 pitch    0 | at
-       242.40 Tom Okafor     voice Tom Okafor     margin   4.7 pitch    0 | group
-       242.66 Tom Okafor     voice Tom Okafor     margin   6.6 pitch    0 | margin?
-       243.98 Helena Brandt  voice Helena Brandt  margin  19.1 pitch  247 | Slightly
-       244.43 Helena Brandt  voice Helena Brandt  margin  10.7 pitch  195 | below
-       244.80 Helena Brandt  voice Helena Brandt  margin  11.2 pitch  180 | in
-       244.88 Helena Brandt  voice Helena Brandt  margin   9.1 pitch  171 | the
-       244.96 Helena Brandt  voice Helena Brandt  margin   6.0 pitch  191 | first
-       245.33 Helena Brandt  voice Helena Brandt  margin  13.8 pitch    0 | year,
-       245.91 Helena Brandt  voice Helena Brandt  margin  13.2 pitch  251 | because
+co2  03:58.37 dollars,(0.97)  03:59.34 and(1.00)  03:59.44 we(1.00)  03:59.55 expect(1.00)  03:59.98 to(1.00)  04:00.07 book(1.00)  04:00.30 it(1.00)  04:00.40 in(1.00)  04:00.47 the(1.00)  04:00.56 fourth.(0.40)  04:00.83 And(0.81)  04:00.92 is(1.00)  04:00.99 that(1.00)  04:01.18 sorry?(0.53)  04:01.92 Is(1.00)  04:02.06 that(1.00)  04:02.24 at(0.88)  04:02.40 group(0.99)  04:02.66 margin?(0.99)  04:03.98 Slightly(1.00)  04:04.43 below(1.00)  04:04.80 in(1.00)  04:04.88 the(1.00)  04:04.96 first(1.00)  04:05.33 year,(0.59)  04:05.91 because(1.00)
+pk3  03:58.04 million(1.00)  03:58.52 dollars.(0.99)  03:59.22 And(0.96)  03:59.38 we(1.00)  03:59.54 expect(1.00)  03:59.78 to(1.00)  03:59.86 book(1.00)  04:00.10 it(1.00)  04:00.18 in(1.00)  04:00.26 the(1.00)  04:00.34 fourth(0.90)  04:00.58 year.(0.82)  04:00.90 And(0.88)  04:01.06 is(0.97)  04:01.22 that(1.00)  04:01.38 sorry?(0.89)  04:01.86 Is(1.00)  04:02.02 that(1.00)  04:02.26 at(0.97)  04:02.42 group(0.99)  04:02.82 margin?(0.94)  04:03.94 Slightly(0.98)  04:04.42 below(1.00)  04:04.82 in(1.00)  04:04.98 the(1.00)  04:05.14 first(1.00)  04:05.38 year,(0.90)  04:05.78 because(1.00)
+wv3  03:58.48 and(1.00)  03:59.32 we(1.00)  03:59.46 expect(1.00)  03:59.68 to(1.00)  04:00.04 book(1.00)  04:00.20 it(1.00)  04:00.34 in(1.00)  04:00.46 the(1.00)  04:00.52 fourth(0.97)  04:00.74 quarter.(0.99)  04:00.80 And(0.80)  04:00.86 is(1.00)  04:00.86 that,(1.00)  04:01.10 sorry,(1.00)  04:01.64 is(1.00)  04:01.96 that(1.00)  04:02.14 at(0.72)  04:02.28 group(0.99)  04:02.50 margin?(1.00)  04:03.64 Slightly(0.89)  04:04.22 below(1.00)  04:04.58 in(1.00)  04:04.82 the(1.00)  04:04.90 first(1.00)  04:05.14 year,(1.00)  04:05.54 because(1.00)
+qw3  03:58.04 million(1.00)  03:58.37 dollars,(0.99)  03:59.34 and(1.00)  03:59.44 we(1.00)  03:59.55 expect(1.00)  03:59.98 to(1.00)  04:00.07 book(1.00)  04:00.30 it(1.00)  04:00.40 in(1.00)  04:00.47 the(1.00)  04:00.56 fourth.(0.45)  04:00.83 And(0.99)  04:00.92 is(1.00)  04:00.99 that(1.00)  04:01.18 sorry?(0.98)  04:01.92 Is(1.00)  04:02.06 that(1.00)  04:02.24 at(0.92)  04:02.40 group(0.97)  04:02.66 margin?(1.00)  04:03.98 Slightly(1.00)  04:04.43 below(1.00)  04:04.80 in(1.00)  04:04.88 the(1.00)  04:04.96 first(1.00)  04:05.33 year(1.00)  04:05.91 because(0.95)
+     03:58.37 Speaker 3      voice Speaker 3      margin   9.0 | dollars,
+     03:59.34 Speaker 3      voice Speaker 3      margin   9.9 | and
+     03:59.44 Speaker 3      voice Speaker 3      margin  10.0 | we
+     03:59.55 Speaker 3      voice Speaker 3      margin  10.0 | expect
+     03:59.98 Speaker 3      voice Speaker 3      margin  10.2 | to
+     04:00.07 Speaker 3      voice Speaker 3      margin  10.3 | book
+     04:00.30 Speaker 3      voice Speaker 3      margin  10.2 | it
+     04:00.40 Speaker 3      voice Speaker 3      margin  10.1 | in
+     04:00.47 Speaker 3      voice Speaker 3      margin  10.2 | the
+     04:00.56 Speaker 3      voice Speaker 3      margin   7.7 | fourth.
+     04:00.83 Speaker 4      voice Speaker 4      margin   3.7 | And
+     04:00.92 Speaker 4      voice Speaker 4      margin   3.7 | is
+     04:00.99 Speaker 4      voice Speaker 4      margin   4.1 | that
+     04:01.18 Speaker 4      voice Speaker 4      margin   8.4 | sorry?
+     04:01.92 Speaker 4      voice Speaker 4      margin  10.0 | Is
+     04:02.06 Speaker 4      voice Speaker 4      margin  10.4 | that
+     04:02.24 Speaker 4      voice Speaker 4      margin  10.3 | at
+     04:02.40 Speaker 4      voice Speaker 4      margin  10.9 | group
+     04:02.66 Speaker 4      voice Speaker 4      margin  11.2 | margin?
+     04:03.98 Speaker 3      voice Speaker 3      margin   9.1 | Slightly
+     04:04.43 Speaker 3      voice Speaker 3      margin   9.0 | below
+     04:04.80 Speaker 3      voice Speaker 3      margin   9.0 | in
+     04:04.88 Speaker 3      voice Speaker 3      margin   9.0 | the
+     04:04.96 Speaker 3      voice Speaker 3      margin   9.1 | first
+     04:05.33 Speaker 3      voice Speaker 3      margin   9.1 | year,
+     04:05.91 Speaker 3      voice Speaker 3      margin   9.2 | because

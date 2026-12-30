@@ -1,62 +1,32 @@
-# Feedback on the manual
+# Feedback on the manual and the tool
 
-The manual was enough to finish the job without looking anywhere else. These are the places where it was unclear, wrong or missing something, the most important first.
+What was unclear, wrong or missing while two calls were finished with nothing but the manual and the tool.
 
-## A missing sound cannot be found with the steps as written
+## Before the start
 
-`steps.md`, "See where the passes disagree": "Where all four agree, the text is usually right, with two exceptions that no comparison can show: a name they all spell the same wrong way, and a sound the recording does not hold."
+- `steps.md`, table of options, `--material`: "(.pdf, .pptx, .docx, .txt)". The help of `asr` says the same. An .md file works too, but nobody can know that before trying. Name it in both places.
+- `asr` prints "30 names from the material" and does not show them. They can only be found inside `pass_qw3.json`. The list held "Name", "Role", "Key", "New", "Free" and "Net" from the table heads. Print the list, or write it into `instructions.md`, so a missing name is seen before the text is written.
+- The last line of `asr` is "next: tlab edit work". For somebody who works from the files, the next step is `instructions.md`. Name both.
 
-No step says how to look for the second exception. `tlab acoustics` can confirm a suspicion, but its help page says to keep the span short, so it does not search. In this call I noticed the place because the sentence contradicts the one before it. To make sure that it was the only one, I ran `tlab acoustics` over the whole call, which works well, and wrote a script that lists the long gaps inside a sentence. An option of the tool that does this, or one line saying that a long span is fine, would close the hole.
+## The worksheet and the instructions
 
-## The rule for scores comes before its most important exception
+- The marks in `worksheet.md` have no time, apart from "another voice". `words`, `acoustics` and `score` all need one, so every mark has to be looked up first. This cost more time than anything else in the short call. Put the time into the mark, such as `[9 silence, 02:49.6: ...]`.
+- `compare` lists the same places with times, but without the numbers of the worksheet. The two lists cannot be laid side by side.
+- Mark 14, "silence: no sound at all for 0.8 s", stood between the last word of one speaker and the first word of the next. The mark right after it said that another voice starts there. A pause between two speakers is no lost syllable. Drop the silence mark where the voice changes.
+- `instructions.md` and `house-style.md` do not agree about a place that cannot be decided. The instructions say "If you cannot decide, keep the draft and put the place on your list". The house style says "Choose by the structure of the sentence and by the company's material". For the cut word at 02:49 the first gives "changed" and the second "unchanged". The example under "silence" in the instructions points to the second. Say so in the rule.
+- `instructions.md` is meant to be enough by itself ("ask it to follow `instructions.md`"), but these rules are only in `house-style.md`: "$50 million" against "USD 70 million", "Q3 '24", dates as spoken, capitals for business areas, hyphens after the company's material or most of the passes, and keeping a first word such as "And" when a restart is dropped. Copy them over, or link the page.
 
-`steps.md`, "Settle the disputes against the audio": "Both scores and most of the passes choose the same wording: take it."
+## The commands
 
-At 02:49 all four passes, the platform and both scores choose "changed", so this rule alone gives a word that goes against both the sentence before it and the fact sheet. The exception ("If a sound is missing, the wording without it wins, right or wrong") follows further down. It would be safer to put the look at `tlab acoustics` before the rule.
+- `steps.md`, "What was heard": `words` with `--speakers` shows "the voice, its lead and the pitch of every word". The pitch was 0 for every word, and `speakers` printed 0Hz for every turn. `acoustics` does show a pitch. If the pitch track only exists after `speakers --speaker`, say so.
+- `srt --help`: "Writes NAME.srt and NAME.vtt next to the text they are made from". From `final.txt` it wrote `subtitles.srt` and `subtitles.vtt`.
+- `docx` ends each line with a percentage (100%, 99%, 98%) and does not say of what.
+- `score` prints nothing while it waits for the computer to be free. For more than four minutes there was no way to tell waiting from hanging. One line, "waiting, the computer is busy", would do.
+- `steps.md`, "How well a wording fits", says what to make of two scores that both choose the draft and of two that both choose other words. It does not say what to do when they disagree. At 04:00 one put a wording first by 6 and the other put the opposite first by 27. One line would help, such as: they cancel out, go by the sound and the sentence.
+- The same page asks for three clips where two people talk at once: "a clip that ends before the second voice, one that starts at it". When the second voice starts on top of the disputed word itself, both clips cut that word in half. Only the clip with the whole exchange was of use. Say that this one counts most then.
+- `compare --platform` puts notation among the wrong numbers: "9" against "the ninth of", and "Q1 2027" against "Q127". It also lists "therefore 412" against "412" as a number, although the figure is the same. It is not clear whether these are in the 7.5%.
 
-## Two voices at once
+## Missing from the pages
 
-`steps.md`, same section: "Where two people talk at once, score the place twice: one clip that ends before the second voice, and one that starts at it."
-
-- When the disputed word is itself under the second voice, the first clip cuts it in half and the second starts with half a word. A third clip over the whole exchange was needed.
-- Half a word at the start of a clip could be heard as another word. A control helped: the same word by the same speaker elsewhere, cut in the same way.
-- The manual does not say how to find the point where the second voice starts. In `tlab acoustics` it is where the margin drops to about zero.
-
-## What the second list of verify leaves out
-
-`steps.md`, "Check the final text against the passes": "words that the first two passes both heard and you left out. Each must be a filler, a restart or a self-correction."
-
-- Fillers are not in the list at all. Both passes wrote "uh" or "um" at 01:17, 03:07, 03:45, 04:45 and 05:42.
-- The dropped "is that, sorry" at 04:01 is not in the list, though both passes wrote it. The words next to it changed as well, which may be the reason. So a word can be left out without showing up here.
-- Words replaced by the company's spelling (Olborg, Harbor, Sarah) or by a sign ("dollars") are in the list. The sentence does not mention them.
-
-## The third list of verify is not only close calls
-
-`steps.md`, same section: "words that only one pass backs. These are the close calls."
-
-All three lines here were spelling or notation: "q1 27" against "q127", "sara" against "sarah", "9th" against "ninth".
-
-## What compare saves
-
-`steps.md`, "See where the passes disagree", does not say that the command writes `regions.json`, nor that `--all` changes what is in it. Here it held 51 places without `--all` and 70 with it, and the places where only the platform differs are saved only with `--all`. The last line on the screen counts 51 regions while 15 are shown, without saying that the others are hidden.
-
-## Finding out who speaks
-
-`steps.md`, "Find out who speaks":
-
-- "the short stretches where another voice takes over inside a turn": a caller's remark was listed twice, once under each caller, without a margin. The manual could say that `tlab words --speakers` shows who leads.
-- "Give each speaker one or more stretches": it is not clear whether the times may have decimals, as they do for `score` and `acoustics`. I kept to whole seconds.
-- "It prints the median pitch per speaker": for one caller the pitch was 0 for most words, so the printed 134 Hz rests on a few words only. The turns of that same caller show 131, 183 and 175 Hz, which looks like more than one person. A pointer to the gotcha about narrow phone lines would help here.
-
-## Hiss on phone lines
-
-`gotchas.md`: "Hiss just before and just after a one-word remark shows that a caller made it, also when the voice models cannot tell."
-
-This was the most useful line in the manual. Two additions: an example of the levels (here 16 to 27 for the voices in the room just before a silence, 66 to 78 for the callers), and that hiss does not tell one caller from another. For that, the pitch or the sense of the exchange is needed.
-
-## Smaller points
-
-- `house-style.md`: "If the second try leaves out a word the sentence needs, keep that word". The example keeps "But", which the sentence does not strictly need. The same case came up here with "And", and I followed the example. "Keep a first word such as But or And" would be clearer.
-- `house-style.md` says nothing about hyphens (book-to-bill, follow-up, top-up) or about words that can be written in two ways (startup, capex). I followed most of the passes.
-- `steps.md`: "`prompt` is the sentence before the clip". When a clip starts in the middle of a sentence, I gave the first part of that sentence. One line on this would help.
-- `steps.md`, "Transcribe four times", does not say that `asr` and `score` wait while another job uses the models. The help page of `asr` waits too, for minutes, which looks like a fault.
+- Dates. The house style wants them "as spoken", but two of four models write "9 February 2027" when "the ninth of February" is said. The passes alone cannot tell which it was. A line in `gotchas.md` that a date in digits proves nothing, and that `acoustics` shows the extra syllable of "of", would save time.
+- The three signs of a lost syllable in `gotchas.md` were right and very useful. A fourth one settled the case here: the word comes back on the vowel, without its first consonant. In `acoustics` with `--step 0.005` the "ch" of "changed" is simply not there, while another "ch" shows as 0.08 seconds of noise without pitch.

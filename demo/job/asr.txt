@@ -1,0 +1,14 @@
+audio: 6.1 min
+30 names from the material: Lumavik, EUR, EBITDA, Analyst, Q3, Order, Kestrana, Name, Role, Ingrid
+  Dahl, Head of Investor Relations, Marcus Lindqvist, CEO, Helena Brandt, CFO, Tom Okafor, Harbour
+  Street Research, Sara Whitfield, Calder Finch, Key, Systems, Service, Free, Net, Gdansk, Aalborg,
+  Outlook, New, Capital, Calendar
+co2: 859 words in 11.8 s
+pk3: 853 words in 4.7 s
+wv3: 843 words in 32.4 s
+qw3: 866 words in 23.6 s
+speakers: 5 voices in 1.2 s
+
+work/draft.txt has the text, not checked
+work/worksheet.md has the same text with 19 places to check
+next: tlab edit work, or let an AI follow work/instructions.md

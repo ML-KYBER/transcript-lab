@@ -1,312 +1,176 @@
 {
- "opening": {
+ "fourth-before": {
   "span": [
-   28.6,
-   32.4
+   235.6,
+   240.9
   ],
   "free": {
-   "co2": "Uh, the third quarter was a strong one for Lumovic.",
-   "pk3": "Uh the third quarter was a strong one for Lumavik.   [low: U(0.85) av(0.89) ik(0.87) .(0.89)]",
-   "wv3": "Ah, the third quarter was a strong one for Lumavik.",
-   "qw3": "Ah, the third quarter was a strong one for Lumevic."
+   "co2": "The contract value is about thirty-two million dollars, and we expect to book it in the fourth.",
+   "pk3": "The contract value is about thirty two million dollars, and we expect to book it in the fourth.",
+   "wv3": "The contract value is about $32 million, and we expect to book it in the fourth...",
+   "qw3": "The contract value is about thirty-two million dollars, and we expect to book it in the fourth."
   },
   "scores": {
    "wv3": [
     [
-     -2.61,
-     "Uh, the third quarter was a strong one for Lumavik."
+     -4.87,
+     "The contract value is about 32 million dollars, and we expect to book it in the fourth quarter."
     ],
     [
-     -4.9,
-     "Our third quarter was a strong one for Lumavik."
+     -9.47,
+     "The contract value is about 32 million dollars, and we expect to book it in the fourth year."
+    ],
+    [
+     -10.48,
+     "The contract value is about 32 million dollars, and we expect to book it in the fourth."
     ]
    ],
    "qw3": [
     [
-     -5.6,
-     "Uh, the third quarter was a strong one for Lumavik."
+     -3.09,
+     "The contract value is about 32 million dollars, and we expect to book it in the fourth."
     ],
     [
-     -16.3,
-     "Our third quarter was a strong one for Lumavik."
+     -7.48,
+     "The contract value is about 32 million dollars, and we expect to book it in the fourth quarter."
+    ],
+    [
+     -11.35,
+     "The contract value is about 32 million dollars, and we expect to book it in the fourth year."
     ]
    ]
   }
  },
- "ship-date": {
+ "fourth-after": {
   "span": [
-   70.8,
-   77.1
-  ],
-  "free": {
-   "co2": "And the first Lumavic units with Kestrana controls will ship in Q127.",
-   "pk3": "And the first Lumovic units with Kestrana controls will ship in Q127.",
-   "wv3": "and the first Lumavik units with Kestrana controls will ship in Q1-27.",
-   "qw3": "And the first Lumevik units with Kestrona controls will ship in Q127."
-  },
-  "scores": {
-   "wv3": [
-    [
-     -4.68,
-     "and the first Lumavik units with Kestrana controls will ship in Q1 27."
-    ],
-    [
-     -8.07,
-     "and the first Lumavik units with Kestrana controls will ship in Q1 2027."
-    ]
-   ],
-   "qw3": [
-    [
-     -20.71,
-     "and the first Lumavik units with Kestrana controls will ship in Q1 27."
-    ],
-    [
-     -26.47,
-     "and the first Lumavik units with Kestrana controls will ship in Q1 2027."
-    ]
-   ]
-  }
- },
- "new-line": {
-  "span": [
-   81.5,
-   86.2
-  ],
-  "free": {
-   "co2": "The new line adds capacity for about 40 large units a year.",
-   "pk3": "The new line adds capacity for about 40 large units a year.",
-   "wv3": "The new line adds capacity for about 40 large units a year.",
-   "qw3": "The new line adds capacity for about 40 large units a year."
-  },
-  "scores": {
-   "wv3": [
-    [
-     -0.99,
-     "The new line adds capacity for about 40 large units a year"
-    ],
-    [
-     -16.01,
-     "The new line adds capacity for about 40 more large units a year"
-    ]
-   ],
-   "qw3": [
-    [
-     -14.75,
-     "The new line adds capacity for about 40 large units a year"
-    ],
-    [
-     -41.51,
-     "The new line adds capacity for about 40 more large units a year"
-    ]
-   ]
-  }
- },
- "margin-guidance": {
-  "span": [
-   163.8,
-   171.1
-  ],
-  "free": {
-   "co2": "The margin range of 14 to 15% stays where it was, so the margin guidance is changed.",
-   "pk3": "The margin range of fourteen to fifteen percent stays where it was. So the margin guidance is changed.",
-   "wv3": "The margin range of 14 to 15% stays where it was. So the margin guidance is changed.",
-   "qw3": "The margin range of 14 to 15 percent stays where it was, so the margin guidance is changed."
-  },
-  "scores": {
-   "wv3": [
-    [
-     -2.05,
-     "The margin range of 14 to 15% stays where it was. So the margin guidance is changed."
-    ],
-    [
-     -6.19,
-     "The margin range of 14 to 15% stays where it was. So the margin guidance is unchanged."
-    ]
-   ],
-   "qw3": [
-    [
-     -4.36,
-     "The margin range of 14 to 15% stays where it was. So the margin guidance is changed."
-    ],
-    [
-     -12.48,
-     "The margin range of 14 to 15% stays where it was. So the margin guidance is unchanged."
-    ]
-   ]
-  }
- },
- "order-booking": {
-  "span": [
-   235.0,
-   240.8
-  ],
-  "free": {
-   "co2": "Sure, the contract value is about thirty-two million dollars, and we expect to book it in the four.",
-   "pk3": "Sure. The contract value is about thirty two million dollars, and we expect to book it in the fourth.   [low: .(0.87)]",
-   "wv3": "Sure. The contract value is about $32 million, and we expect to book it in the fourth...",
-   "qw3": "Sure, the contract value is about thirty-two million dollars, and we expect to book it in the four."
-  },
-  "scores": {
-   "wv3": [
-    [
-     -5.63,
-     "Sure. The contract value is about 32 million dollars, and we expect to book it in the fourth quarter."
-    ],
-    [
-     -9.03,
-     "Sure. The contract value is about 32 million dollars, and we expect to book it in the fourth year."
-    ],
-    [
-     -10.02,
-     "Sure. The contract value is about 32 million dollars, and we expect to book it in the fourth."
-    ]
-   ],
-   "qw3": [
-    [
-     -15.71,
-     "Sure. The contract value is about 32 million dollars, and we expect to book it in the fourth."
-    ],
-    [
-     -18.75,
-     "Sure. The contract value is about 32 million dollars, and we expect to book it in the fourth quarter."
-    ],
-    [
-     -25.0,
-     "Sure. The contract value is about 32 million dollars, and we expect to book it in the fourth year."
-    ]
-   ]
-  }
- },
- "group-margin-second-voice": {
-  "span": [
-   240.66,
-   243.4
+   240.6,
+   243.3
   ],
   "free": {
    "co2": "And is that sorry? Is that at group margin?",
-   "pk3": "And is that sorry, is that at group margin?   [low: ,(0.86)]",
-   "wv3": "And is that sorry? Is that at group margin?",
-   "qw3": "And is that sorry? Is that at group margin?"
+   "pk3": "And is that sorry? Is that at group margin?   [low: ?(0.87)]",
+   "wv3": "fourth quarter. And is that sorry? Is that at group margin?",
+   "qw3": "Is that sorry? Is that at group margin?"
   },
   "scores": {
    "wv3": [
     [
-     -3.83,
+     -5.14,
+     "quarter. And is that, sorry, is that at group margin?"
+    ],
+    [
+     -7.71,
+     "quarter. Is that, sorry, is that at group margin?"
+    ],
+    [
+     -7.83,
      "And is that, sorry, is that at group margin?"
     ],
     [
-     -6.17,
-     "Is that, sorry, is that at group margin?"
-    ],
-    [
-     -8.11,
-     "Sorry, is that at group margin?"
+     -12.01,
+     "year. And is that, sorry, is that at group margin?"
     ]
    ],
    "qw3": [
     [
-     -6.82,
+     -10.42,
      "And is that, sorry, is that at group margin?"
     ],
     [
-     -11.68,
-     "Sorry, is that at group margin?"
+     -37.78,
+     "quarter. Is that, sorry, is that at group margin?"
     ],
     [
-     -13.11,
-     "Is that, sorry, is that at group margin?"
+     -39.94,
+     "year. And is that, sorry, is that at group margin?"
+    ],
+    [
+     -40.68,
+     "quarter. And is that, sorry, is that at group margin?"
     ]
    ]
   }
  },
- "group-margin-whole": {
+ "fourth-whole": {
   "span": [
-   239.2,
-   243.4
+   235.6,
+   243.3
   ],
   "free": {
-   "co2": "And we expect to book it in the fourth quarter. Is that sorry? Is that at group margin?",
-   "pk3": "And we expect to book it in the fourth year.   [low: fo(0.89) ye(0.55) .(0.86)]",
-   "wv3": "and we expect to book it in the fourth quarter. And is that sorry? Is that at group margin?",
-   "qw3": "And we expect to book it in the fourth quarter. Is that sorry? Is that a group margin?"
+   "co2": "The contract value is about thirty two million dollars, and we expect to book it in the fourth quarter. And is that sorry? Is that at group margin?",
+   "pk3": "The contract value is about thirty two million dollars and we expect to book it in the fourth. Is that sorry? Is that at group margin?   [low: fo(0.89) .(0.54) ?(0.86)]",
+   "wv3": "The contract value is about $32 million, and we expect to book it in the fourth quarter. And is that sorry? Is that at group margin?",
+   "qw3": "The contract value is about 32 million dollars, and we expect to book it in the fourth quarter. Sorry, is that at group margin?"
   },
   "scores": {
    "wv3": [
     [
-     -6.12,
-     "and we expect to book it in the fourth quarter. Sorry, is that at group margin?"
+     -6.71,
+     "The contract value is about 32 million dollars, and we expect to book it in the fourth quarter. And is that, sorry, is that at group margin?"
     ],
     [
-     -6.38,
-     "and we expect to book it in the fourth quarter. And is that, sorry, is that at group margin?"
+     -9.65,
+     "The contract value is about 32 million dollars, and we expect to book it in the fourth quarter. Is that, sorry, is that at group margin?"
     ],
     [
-     -7.41,
-     "and we expect to book it in the fourth quarter. Is that, sorry, is that at group margin?"
+     -12.88,
+     "The contract value is about 32 million dollars, and we expect to book it in the fourth. And is that, sorry, is that at group margin?"
     ],
     [
-     -9.42,
-     "and we expect to book it in the fourth. And is that, sorry, is that at group margin?"
-    ],
-    [
-     -15.86,
-     "and we expect to book it in the fourth year. Is that, sorry, is that at group margin?"
+     -16.61,
+     "The contract value is about 32 million dollars, and we expect to book it in the fourth year. And is that, sorry, is that at group margin?"
     ]
    ],
    "qw3": [
     [
-     -18.01,
-     "and we expect to book it in the fourth quarter. Sorry, is that at group margin?"
+     -10.37,
+     "The contract value is about 32 million dollars, and we expect to book it in the fourth. And is that, sorry, is that at group margin?"
     ],
     [
-     -26.63,
-     "and we expect to book it in the fourth. And is that, sorry, is that at group margin?"
+     -12.0,
+     "The contract value is about 32 million dollars, and we expect to book it in the fourth quarter. Is that, sorry, is that at group margin?"
     ],
     [
-     -27.9,
-     "and we expect to book it in the fourth quarter. And is that, sorry, is that at group margin?"
+     -13.05,
+     "The contract value is about 32 million dollars, and we expect to book it in the fourth quarter. And is that, sorry, is that at group margin?"
     ],
     [
-     -28.08,
-     "and we expect to book it in the fourth quarter. Is that, sorry, is that at group margin?"
-    ],
-    [
-     -35.09,
-     "and we expect to book it in the fourth year. Is that, sorry, is that at group margin?"
+     -19.82,
+     "The contract value is about 32 million dollars, and we expect to book it in the fourth year. And is that, sorry, is that at group margin?"
     ]
    ]
   }
  },
- "next-report": {
+ "date": {
   "span": [
-   359.9,
-   365.1
+   359.5,
+   365.0
   ],
   "free": {
    "co2": "And the next report for the fourth quarter is due on the ninth of February, 2027.",
    "pk3": "And the next report for the fourth quarter is due on the ninth of february twenty twenty seven.",
-   "wv3": "and the next report for the fourth quarter is due on the 9th of February 2027.",
+   "wv3": "and the next report for the fourth quarter is due on 9 February 2027.",
    "qw3": "And the next report for the fourth quarter is due on the ninth of February, twenty twenty-seven."
   },
   "scores": {
    "wv3": [
     [
-     -0.7,
-     "and the next report for the fourth quarter is due on 9 February 2027."
+     -9.46,
+     "and the next report for the fourth quarter is due on the ninth of February 2027."
     ],
     [
-     -2.12,
-     "and the next report for the fourth quarter is due on the 9th of February 2027."
+     -10.45,
+     "and the next report for the fourth quarter is due on nine February 2027."
     ]
    ],
    "qw3": [
     [
-     -16.53,
-     "and the next report for the fourth quarter is due on the 9th of February 2027."
+     -17.87,
+     "and the next report for the fourth quarter is due on the ninth of February 2027."
     ],
     [
-     -26.66,
-     "and the next report for the fourth quarter is due on 9 February 2027."
+     -38.67,
+     "and the next report for the fourth quarter is due on nine February 2027."
     ]
    ]
   }

@@ -6,12 +6,12 @@
  "asr": {
   "audio_seconds": 368.5,
   "seconds": {
-   "co2": 12.2,
-   "pk3": 4.3,
-   "wv3": 32.1,
-   "qw3": 24.0
+   "co2": 11.8,
+   "pk3": 4.7,
+   "wv3": 32.4,
+   "qw3": 23.6
   },
-  "total": 72.6
+  "total": 72.5
  },
  "verbatim": {
   "co2": {
@@ -22,25 +22,25 @@
    "wer": 0.014
   },
   "pk3": {
-   "substitutions": 14,
-   "deletions": 2,
-   "insertions": 1,
+   "substitutions": 12,
+   "deletions": 5,
+   "insertions": 0,
    "errors": 17,
    "wer": 0.0198
   },
   "wv3": {
    "substitutions": 10,
    "deletions": 11,
-   "insertions": 0,
-   "errors": 21,
-   "wer": 0.0245
+   "insertions": 1,
+   "errors": 22,
+   "wer": 0.0256
   },
   "qw3": {
    "substitutions": 4,
-   "deletions": 4,
+   "deletions": 2,
    "insertions": 2,
-   "errors": 10,
-   "wer": 0.0117
+   "errors": 8,
+   "wer": 0.0093
   }
  },
  "clean": {
@@ -59,25 +59,25 @@
    "wer": 0.0223
   },
   "pk3": {
-   "substitutions": 15,
-   "deletions": 1,
-   "insertions": 7,
-   "errors": 23,
-   "wer": 0.027
+   "substitutions": 12,
+   "deletions": 4,
+   "insertions": 6,
+   "errors": 22,
+   "wer": 0.0259
   },
   "wv3": {
    "substitutions": 10,
-   "deletions": 9,
-   "insertions": 5,
-   "errors": 24,
-   "wer": 0.0282
+   "deletions": 10,
+   "insertions": 7,
+   "errors": 27,
+   "wer": 0.0317
   },
   "qw3": {
-   "substitutions": 5,
+   "substitutions": 6,
    "deletions": 1,
-   "insertions": 6,
-   "errors": 12,
-   "wer": 0.0141
+   "insertions": 8,
+   "errors": 15,
+   "wer": 0.0176
   },
   "final": {
    "substitutions": 0,
@@ -105,15 +105,17 @@
    "words": 851,
    "share": 0.6428
   },
-  "voice_models": {
-   "right": 852,
+  "found": {
+   "right": 856,
    "words": 858,
-   "share": 0.993,
-   "seed_seconds": 123.0,
-   "outside_the_seeds": {
-    "right": 575,
-    "words": 581,
-    "share": 0.9897
+   "share": 0.9977,
+   "voices": 5,
+   "people": {
+    "Speaker 3": "Helena Brandt",
+    "Speaker 2": "Marcus Lindqvist",
+    "Speaker 1": "Ingrid Dahl",
+    "Speaker 4": "Tom Okafor",
+    "Speaker 5": "Sara Whitfield"
    }
   },
   "final": {
@@ -141,8 +143,8 @@
    "results": {
     "platform": "0 of 9",
     "co2": "3 of 9",
-    "pk3": "2 of 9",
-    "wv3": "7 of 9",
+    "pk3": "4 of 9",
+    "wv3": "6 of 9",
     "qw3": "9 of 9",
     "final": "9 of 9"
    }
@@ -153,8 +155,8 @@
    "results": {
     "platform": true,
     "co2": false,
-    "pk3": false,
-    "wv3": true,
+    "pk3": true,
+    "wv3": false,
     "qw3": false,
     "final": true
    }
@@ -201,9 +203,9 @@
    "results": {
     "platform": true,
     "co2": true,
-    "pk3": false,
+    "pk3": true,
     "wv3": true,
-    "qw3": false,
+    "qw3": true,
     "final": true
    }
   },
@@ -304,12 +306,20 @@
    }
   }
  ],
+ "platform_check": {
+  "planted": 18,
+  "found": 17,
+  "missed": [
+   "opposite meaning, the syllable the noise gate cut"
+  ],
+  "wrong_at_least": 55
+ },
  "final_misses": [],
  "final_style": {
-  "words_written_differently": 25,
+  "words_written_differently": 24,
   "paragraphs": {
    "key": 30,
-   "final": 38
+   "final": 32
   }
  },
  "labels": {

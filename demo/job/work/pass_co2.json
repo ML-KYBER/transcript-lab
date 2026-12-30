@@ -3,7 +3,7 @@
  "model": "mlx-community/cohere-transcribe-2.0-8bit",
  "lang": "en",
  "prompt": null,
- "secs": 12.2,
+ "secs": 11.8,
  "words": [
   {
    "w": "Good",

@@ -3,6 +3,7 @@
  "regions": [
   {
    "t": 3.47,
+   "e": 3.96,
    "ref": "lumavic's",
    "pre": "everyone and welcome to",
    "post": "presentation of the third",
@@ -14,49 +15,47 @@
     "pk3",
     "wv3",
     "qw3"
-   ]
-  },
-  {
-   "t": 8.61,
-   "ref": "dahl",
-   "pre": "my name is ingrid",
-   "post": "and i'm head of",
-   "pk3": "darl",
-   "wv3": "dahl",
-   "qw3": "dahl",
-   "pl": "dall",
-   "differ": [
-    "pk3"
-   ]
-  },
-  {
-   "t": 22.1,
-   "ref": "qanda",
-   "pre": "open the line for",
-   "post": "marcus please go ahead",
-   "pk3": "qanda",
-   "wv3": "qanda",
-   "qw3": "q and a",
-   "pl": "qanda",
-   "differ": [
-    "qw3"
-   ]
+   ],
+   "kind": "name",
+   "listed": true,
+   "draft": "Lumavic's",
+   "said": {
+    "pk3": "Lumovic's",
+    "wv3": "Lumavik's",
+    "qw3": "Lumavik's",
+    "pl": "Lumovic's"
+   },
+   "i0": 6,
+   "i1": 7
   },
   {
    "t": 28.9,
+   "e": 29.05,
    "ref": "the",
    "pre": "ingrid and good morning",
    "post": "third quarter was a",
    "pk3": "the",
-   "wv3": "our",
+   "wv3": "our the",
    "qw3": "the",
    "pl": "the",
    "differ": [
     "wv3"
-   ]
+   ],
+   "kind": "small word",
+   "listed": false,
+   "draft": "the",
+   "said": {
+    "pk3": "the",
+    "wv3": "Our the",
+    "qw3": "the",
+    "pl": "The"
+   },
+   "i0": 70,
+   "i1": 71
   },
   {
    "t": 31.41,
+   "e": 32.13,
    "ref": "lumavic",
    "pre": "a strong one for",
    "post": "revenue grew 14 percent",
@@ -68,36 +67,97 @@
     "pk3",
     "wv3",
     "qw3"
-   ]
-  },
-  {
-   "t": 35.99,
-   "ref": "euros",
-   "pre": "percent to 412 million",
-   "post": "and we we saw",
-   "pk3": "euros",
-   "wv3": "",
-   "qw3": "euros",
-   "pl": "euros",
-   "differ": [
-    "wv3"
-   ]
+   ],
+   "kind": "name",
+   "listed": true,
+   "draft": "Lumavic.",
+   "said": {
+    "pk3": "Lumovic.",
+    "wv3": "Lumavik.",
+    "qw3": "Lumavik.",
+    "pl": "Lumovic."
+   },
+   "i0": 78,
+   "i1": 79
   },
   {
    "t": 37.16,
+   "e": 37.51,
    "ref": "we",
    "pre": "412 million euros and",
    "post": "we saw growth in",
-   "pk3": "we",
-   "wv3": "",
+   "pk3": "",
+   "wv3": "we",
    "qw3": "we",
    "pl": "we",
    "differ": [
+    "pk3"
+   ],
+   "kind": "small word",
+   "listed": true,
+   "draft": "we, we",
+   "said": {
+    "pk3": "we",
+    "wv3": "we, we",
+    "qw3": "we we",
+    "pl": "we"
+   },
+   "i0": 87,
+   "i1": 89
+  },
+  {
+   "t": 51.64,
+   "e": 52.3,
+   "ref": "euros",
+   "pre": "intake was 468 million",
+   "post": "which gives a book",
+   "pk3": "",
+   "wv3": "euros",
+   "qw3": "euros",
+   "pl": "euros",
+   "differ": [
+    "pk3"
+   ],
+   "kind": "word",
+   "listed": true,
+   "draft": "euros,",
+   "said": {
+    "pk3": "",
+    "wv3": "euros,",
+    "qw3": "euros,",
+    "pl": "euros,"
+   },
+   "i0": 116,
+   "i1": 117
+  },
+  {
+   "t": 57.25,
+   "e": 57.56,
+   "ref": "passed",
+   "pre": "and the order backlog",
+   "post": "1.24 billion euros for",
+   "pk3": "passed",
+   "wv3": "past",
+   "qw3": "passed",
+   "pl": "passed",
+   "differ": [
     "wv3"
-   ]
+   ],
+   "kind": "word",
+   "listed": false,
+   "draft": "passed",
+   "said": {
+    "pk3": "passed",
+    "wv3": "past",
+    "qw3": "passed",
+    "pl": "passed"
+   },
+   "i0": 129,
+   "i1": 130
   },
   {
    "t": 71.47,
+   "e": 71.99,
    "ref": "lumavic",
    "pre": "plan and the first",
    "post": "units with kestrana controls",
@@ -109,39 +169,48 @@
     "pk3",
     "wv3",
     "qw3"
-   ]
-  },
-  {
-   "t": 75.17,
-   "ref": "q1 27",
-   "pre": "controls will ship in",
-   "post": "we have also decided",
-   "pk3": "q127",
-   "wv3": "q127",
-   "qw3": "q127",
-   "pl": "q1 2027",
-   "differ": [
-    "pk3",
-    "wv3",
-    "qw3"
-   ]
+   ],
+   "kind": "name",
+   "listed": true,
+   "draft": "Lumavic",
+   "said": {
+    "pk3": "Lumovic",
+    "wv3": "Lumavik",
+    "qw3": "Lumavik",
+    "pl": "Lumovic"
+   },
+   "i0": 159,
+   "i1": 160
   },
   {
    "t": 80.58,
-   "ref": "olborg",
+   "e": 81.9,
+   "ref": "olborg the new",
    "pre": "expand the plant in",
-   "post": "the new line adds",
-   "pk3": "olborg",
-   "wv3": "aalborg",
-   "qw3": "aalborg",
-   "pl": "alborg",
+   "post": "line adds capacity for",
+   "pk3": "olborg the new",
+   "wv3": "olborg",
+   "qw3": "aalborg the new",
+   "pl": "alborg the new",
    "differ": [
     "wv3",
     "qw3"
-   ]
+   ],
+   "kind": "name",
+   "listed": true,
+   "draft": "Olborg. The new",
+   "said": {
+    "pk3": "Olborg. The new",
+    "wv3": "Olborg.",
+    "qw3": "Aalborg. The new",
+    "pl": "Alborg. The new"
+   },
+   "i0": 179,
+   "i1": 182
   },
   {
    "t": 118.39,
+   "e": 118.99,
    "ref": "euros",
    "pre": "revenue was 412 million",
    "post": "compared with 361 million",
@@ -151,10 +220,22 @@
    "pl": "euros",
    "differ": [
     "wv3"
-   ]
+   ],
+   "kind": "word",
+   "listed": false,
+   "draft": "euros,",
+   "said": {
+    "pk3": "euros,",
+    "wv3": "",
+    "qw3": "euros,",
+    "pl": "euros,"
+   },
+   "i0": 258,
+   "i1": 259
   },
   {
    "t": 127.41,
+   "e": 128.01,
    "ref": "euros",
    "pre": "in at 61.8 million",
    "post": "a margin of 14",
@@ -164,10 +245,22 @@
    "pl": "euros",
    "differ": [
     "wv3"
-   ]
+   ],
+   "kind": "word",
+   "listed": false,
+   "draft": "euros.",
+   "said": {
+    "pk3": "euros,",
+    "wv3": "",
+    "qw3": "euros,",
+    "pl": "euros,"
+   },
+   "i0": 275,
+   "i1": 276
   },
   {
    "t": 134.58,
+   "e": 135.32,
    "ref": "last year",
    "pre": "180 basis points above",
    "post": "the improvement comes from",
@@ -177,10 +270,22 @@
    "pl": "last year",
    "differ": [
     "wv3"
-   ]
+   ],
+   "kind": "word",
+   "listed": false,
+   "draft": "last year.",
+   "said": {
+    "pk3": "last year.",
+    "wv3": "",
+    "qw3": "last year.",
+    "pl": "last year."
+   },
+   "i0": 288,
+   "i1": 290
   },
   {
    "t": 144.66,
+   "e": 144.82,
    "ref": "and",
    "pre": "was 38 million euros",
    "post": "net debt ended at",
@@ -190,27 +295,26 @@
    "pl": "and",
    "differ": [
     "qw3"
-   ]
-  },
-  {
-   "t": 149.71,
-   "ref": "kestrana",
-   "pre": "includes the payment for",
-   "post": "turning to the outlook",
-   "pk3": "kestrana",
-   "wv3": "kestrona",
-   "qw3": "kestrana",
-   "pl": "castrana",
-   "differ": [
-    "wv3"
-   ]
+   ],
+   "kind": "small word",
+   "listed": true,
+   "draft": "and",
+   "said": {
+    "pk3": "and",
+    "wv3": "and",
+    "qw3": "a",
+    "pl": "and"
+   },
+   "i0": 313,
+   "i1": 314
   },
   {
    "t": 178.83,
+   "e": 179.3,
    "ref": "okafer",
    "pre": "question comes from tom",
    "post": "at harbor street research",
-   "pk3": "okefer",
+   "pk3": "ockeffer",
    "wv3": "okafor",
    "qw3": "okafor",
    "pl": "okefer",
@@ -218,10 +322,22 @@
     "pk3",
     "wv3",
     "qw3"
-   ]
+   ],
+   "kind": "name",
+   "listed": true,
+   "draft": "Okafer",
+   "said": {
+    "pk3": "Ockeffer",
+    "wv3": "Okafor",
+    "qw3": "Okafor",
+    "pl": "Okefer"
+   },
+   "i0": 388,
+   "i1": 389
   },
   {
    "t": 179.41,
+   "e": 179.7,
    "ref": "harbor",
    "pre": "from tom okafer at",
    "post": "street research tom please",
@@ -232,23 +348,22 @@
    "differ": [
     "wv3",
     "qw3"
-   ]
-  },
-  {
-   "t": 202.85,
-   "ref": "usd 30",
-   "pre": "the united states worth",
-   "post": "million can you confirm",
-   "pk3": "ufd 30",
-   "wv3": "usd 30",
-   "qw3": "usd thirty",
-   "pl": "usd 30",
-   "differ": [
-    "pk3"
-   ]
+   ],
+   "kind": "name",
+   "listed": true,
+   "draft": "Harbor",
+   "said": {
+    "pk3": "Harbor",
+    "wv3": "Harbour",
+    "qw3": "Harbour",
+    "pl": "Harbor"
+   },
+   "i0": 390,
+   "i1": 391
   },
   {
    "t": 238.37,
+   "e": 238.96,
    "ref": "dollars",
    "pre": "about thirty two million",
    "post": "and we expect to",
@@ -258,25 +373,48 @@
    "pl": "",
    "differ": [
     "wv3"
-   ]
+   ],
+   "kind": "word",
+   "listed": false,
+   "draft": "dollars,",
+   "said": {
+    "pk3": "dollars.",
+    "wv3": "",
+    "qw3": "dollars,",
+    "pl": ""
+   },
+   "i0": 517,
+   "i1": 518
   },
   {
    "t": 240.83,
-   "ref": "and is that",
+   "e": 240.92,
+   "ref": "and",
    "pre": "it in the fourth",
-   "post": "sorry is that at",
-   "pk3": "year is that",
-   "wv3": "quarter and is that",
-   "qw3": "quarter",
+   "post": "is that sorry is",
+   "pk3": "year and",
+   "wv3": "quarter and",
+   "qw3": "and",
    "pl": "quarter",
    "differ": [
     "pk3",
-    "wv3",
-    "qw3"
-   ]
+    "wv3"
+   ],
+   "kind": "word",
+   "listed": true,
+   "draft": "And is that sorry?",
+   "said": {
+    "pk3": "year. And is that sorry?",
+    "wv3": "quarter. And is that, sorry,",
+    "qw3": "And is that sorry?",
+    "pl": "quarter."
+   },
+   "i0": 527,
+   "i1": 531
   },
   {
    "t": 255.96,
+   "e": 256.53,
    "ref": "aalborg",
    "pre": "may the expansion in",
    "post": "what is the investment",
@@ -286,10 +424,22 @@
    "pl": "alborg",
    "differ": [
     "pk3"
-   ]
+   ],
+   "kind": "name",
+   "listed": true,
+   "draft": "Aalborg.",
+   "said": {
+    "pk3": "Albor.",
+    "wv3": "Aalborg.",
+    "qw3": "Aalborg.",
+    "pl": "Alborg,"
+   },
+   "i0": 569,
+   "i1": 570
   },
   {
    "t": 278.49,
+   "e": 278.87,
    "ref": "sarah",
    "pre": "next question comes from",
    "post": "whitfield at colder finch",
@@ -299,14 +449,26 @@
    "pl": "sarah",
    "differ": [
     "qw3"
-   ]
+   ],
+   "kind": "name",
+   "listed": true,
+   "draft": "Sarah",
+   "said": {
+    "pk3": "Sarah",
+    "wv3": "Sarah",
+    "qw3": "Sara",
+    "pl": "Sarah"
+   },
+   "i0": 619,
+   "i1": 620
   },
   {
    "t": 279.52,
+   "e": 279.83,
    "ref": "colder",
    "pre": "from sarah whitfield at",
    "post": "finch sarah please go",
-   "pk3": "cul de",
+   "pk3": "calder",
    "wv3": "calder",
    "qw3": "calder",
    "pl": "calder fintch",
@@ -314,10 +476,22 @@
     "pk3",
     "wv3",
     "qw3"
-   ]
+   ],
+   "kind": "name",
+   "listed": true,
+   "draft": "Colder Finch.",
+   "said": {
+    "pk3": "Calder Finch.",
+    "wv3": "Calder Finch.",
+    "qw3": "Calder Finch.",
+    "pl": "Calder Fintch."
+   },
+   "i0": 622,
+   "i1": 624
   },
   {
    "t": 280.61,
+   "e": 281.04,
    "ref": "sarah",
    "pre": "whitfield at colder finch",
    "post": "please go ahead good",
@@ -328,10 +502,22 @@
    "differ": [
     "pk3",
     "qw3"
-   ]
+   ],
+   "kind": "name",
+   "listed": true,
+   "draft": "Sarah,",
+   "said": {
+    "pk3": "Sara,",
+    "wv3": "Sarah,",
+    "qw3": "Sara,",
+    "pl": "Sarah,"
+   },
+   "i0": 624,
+   "i1": 625
   },
   {
    "t": 286.39,
+   "e": 286.98,
    "ref": "kestrana",
    "pre": "have a question on",
    "post": "what did it contribute",
@@ -341,10 +527,22 @@
    "pl": "castrana",
    "differ": [
     "wv3"
-   ]
+   ],
+   "kind": "name",
+   "listed": false,
+   "draft": "Kestrana.",
+   "said": {
+    "pk3": "Kestrana.",
+    "wv3": "Castrana.",
+    "qw3": "Kestrana.",
+    "pl": "Castrana."
+   },
+   "i0": 638,
+   "i1": 639
   },
   {
    "t": 293.85,
+   "e": 294.43,
    "ref": "kestrana",
    "pre": "the integration is done",
    "post": "contributed 9 million euros",
@@ -354,10 +552,22 @@
    "pl": "castrana",
    "differ": [
     "wv3"
-   ]
+   ],
+   "kind": "name",
+   "listed": false,
+   "draft": "Kestrana",
+   "said": {
+    "pk3": "Kestrana",
+    "wv3": "Castrana",
+    "qw3": "Kestrana",
+    "pl": "Castrana"
+   },
+   "i0": 661,
+   "i1": 662
   },
   {
    "t": 351.5,
+   "e": 352.03,
    "ref": "sarah",
    "pre": "very much thank you",
    "post": "there are no more",
@@ -368,10 +578,22 @@
    "differ": [
     "pk3",
     "qw3"
-   ]
+   ],
+   "kind": "name",
+   "listed": true,
+   "draft": "Sarah.",
+   "said": {
+    "pk3": "Sara.",
+    "wv3": "Sarah.",
+    "qw3": "Sara.",
+    "pl": "Sarah."
+   },
+   "i0": 810,
+   "i1": 811
   },
   {
    "t": 356.41,
+   "e": 356.49,
    "ref": "the",
    "pre": "that concludes today's call",
    "post": "presentation and the report",
@@ -381,20 +603,44 @@
    "pl": "the",
    "differ": [
     "wv3"
-   ]
+   ],
+   "kind": "small word",
+   "listed": false,
+   "draft": "The",
+   "said": {
+    "pk3": "The",
+    "wv3": "",
+    "qw3": "The",
+    "pl": "The"
+   },
+   "i0": 824,
+   "i1": 825
   },
   {
    "t": 362.9,
+   "e": 363.39,
    "ref": "the ninth of",
    "pre": "quarter is due on",
    "post": "february 2027 thank you",
-   "pk3": "the 9th of",
+   "pk3": "9",
    "wv3": "9",
    "qw3": "the ninth of",
    "pl": "9",
    "differ": [
+    "pk3",
     "wv3"
-   ]
+   ],
+   "kind": "number",
+   "listed": true,
+   "draft": "the ninth of",
+   "said": {
+    "pk3": "9",
+    "wv3": "9",
+    "qw3": "the ninth of",
+    "pl": "9"
+   },
+   "i0": 845,
+   "i1": 848
   }
  ]
 }
