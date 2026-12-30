@@ -1,12 +1,14 @@
 import argparse
 import json
 import os
+import re
 import sys
 from itertools import pairwise
 
 import numpy as np
 
-from .passes import SR, inside, names, read_wav, ts, window
+from .passes import SR, inside, names, read_wav, require_mlx, ts, window
+from .voices import frame_scores
 
 HOP = 160
 FPS = SR // HOP
@@ -158,81 +160,126 @@ def print_turns(ws, turns, spk, wf0, ref):
         txt = " ".join(ws[j]["raw"] for j in range(t["i0"], t["i1"] + 1))
         f = [wf0[j] for j in range(t["i0"], t["i1"] + 1) if wf0[j]]
         head = txt if len(txt) <= 130 else txt[:80] + " ... " + txt[-45:]
-        print(f"{spk[t['sp']][:16]:16s} {ts(t['s'])}-{ts(t['e'])} {t['i1'] - t['i0'] + 1:5d}w {np.median(f) if f else 0:4.0f}Hz | {head}")
+        pitch = f" {np.median(f):4.0f}Hz" if f else ""
+        print(f"{spk[t['sp']][:16]:16s} {ts(t['s'])}-{ts(t['e'])} {t['i1'] - t['i0'] + 1:5d}w{pitch} | {head}")
 
 
-def print_interjections(ws, turns, spk, L, voiced, shortest):
-    win = 30
-    S = np.array([np.convolve(np.where(voiced, L[k], 0), np.ones(win) / win, mode="same") for k in range(len(spk))])
-    dens = np.convolve(voiced.astype(float), np.ones(win) / win, mode="same")
-    print("\nshort stretches where another voice dominates inside a turn (check these):")
-    found = 0
+def runs(on):
+    edges = np.flatnonzero(np.diff(np.r_[0, on.astype(np.int8), 0]))
+    return zip(edges[::2].tolist(), edges[1::2].tolist(), strict=True)
+
+
+def other_voices(turns, L, voiced, marked, shortest=0.25):
+    if marked:
+        box = np.ones(30) / 30
+        L = np.array([np.convolve(np.where(voiced, x, 0), box, mode="same") for x in L])
+        clear = np.convolve(voiced.astype(float), box, mode="same") > 0.5
     for t in turns:
-        a0, a1 = int(t["s"] * FPS) + 20, int(t["e"] * FPS) - 20
-        if a1 <= a0:
+        a, b = int(t["s"] * FPS) + 20, int(t["e"] * FPS) - 20
+        others = [k for k in range(len(L)) if k != t["sp"]]
+        if b <= a or not others:
             continue
-        own = S[t["sp"], a0:a1]
-        for k in range(len(spk)):
-            if k == t["sp"]:
-                continue
-            bad = (S[k, a0:a1] - own > STRONG) & (dens[a0:a1] > 0.5)
-            j = 0
-            while j < len(bad):
-                if bad[j]:
-                    e = j
-                    while e < len(bad) and bad[e]:
-                        e += 1
-                    if (e - j) / FPS >= shortest:
-                        t0, t1 = (a0 + j) / FPS, (a0 + e) / FPS
-                        txt = " ".join(w["raw"] for w in ws if t0 - 0.2 <= w["s"] <= t1)
-                        print(f"  {spk[k][:16]} inside {spk[t['sp']][:16]}: {ts(t0)}-{ts(t1)} ({t1 - t0:.1f} s) | {txt}")
-                        found += 1
-                    j = e
-                else:
-                    j += 1
+        near = L[others, a:b]
+        on = (near.max(0) - L[t["sp"], a:b] > STRONG) & clear[a:b] if marked else near.max(0) > 0
+        for s, e in runs(on):
+            if (e - s) / FPS >= shortest:
+                yield t, others[int(near[:, s:e].mean(1).argmax())], (a + s) / FPS, (a + e) / FPS
+
+
+def print_interjections(ws, turns, spk, L, voiced, marked, shortest):
+    print("\nshort stretches where another voice is heard inside a turn (check these):")
+    found = list(other_voices(turns, L, voiced, marked, shortest))
+    for t, k, s, e in found:
+        text = " ".join(w["raw"] for w in ws if s - 0.2 <= w["s"] <= e)
+        print(f"  {spk[k][:16]} inside {spk[t['sp']][:16]}: {ts(s)}-{ts(e)} ({e - s:.1f} s) | {text}")
     if not found:
         print("  none")
 
 
-def main(argv=None, prog=None):
-    ap = argparse.ArgumentParser(prog=prog, description="Train a voice model per speaker on stretches that are "
-                                 "certainly theirs, then label every word. Prints the turns and the short stretches "
-                                 "where another voice takes over inside a turn. Writes WORK/speakers.json.")
-    ap.add_argument("work")
-    ap.add_argument("--speaker", action="append", required=True, help='"Name=mm:ss-mm:ss,mm:ss-mm:ss", once per speaker')
-    ap.add_argument("--ref", default=None, help="the pass whose words are labelled, default the first")
-    ap.add_argument("--no-pitch", action="store_true", help="skip the pitch track")
-    ap.add_argument("--min", type=float, default=0.25, help="shortest interjection to report, in seconds")
-    a = ap.parse_args(argv)
-    spk, regs = parse_speakers(a.speaker)
-    y = read_wav(a.work)
+def end_at_sentences(ws, sm):
+    T = runs_of(ws, sm)
+    for a, b in pairwise(T):
+        cut = b["i0"]
+        near = [j for d in (0, 1, -1, 2, -2) for j in [cut + d] if a["i0"] < j <= b["i1"]]
+        end = next((j for j in near if re.search(r"[.?!]\W*$", ws[j - 1]["raw"])), cut)
+        for j in range(min(cut, end), max(cut, end)):
+            sm[j] = b["sp"] if end < cut else a["sp"]
+    return sm
+
+
+def draft_words(work, ref):
+    with open(os.path.join(work, f"pass_{ref}.json"), encoding="utf8") as f:
+        return [dict(x, raw=x["w"]) for x in json.load(f)["words"]]
+
+
+def label(ws, L, voiced, f0, med):
+    lab, marg, wf0 = label_words(ws, L, voiced, f0, med, pitch_separates(med))
+    sm = smooth(ws, lab, marg)
+    lab = [x if x >= 0 else sm[k] for k, x in enumerate(lab)]
+    return lab, marg, wf0, end_at_sentences(ws, absorb_blips(ws, sm, marg))
+
+
+def learn(y, specs, no_pitch):
+    spk, regs = parse_speakers(specs)
     regs = [[inside(span, len(y) / SR, f"{name}: ") for span in rr] for name, rr in zip(spk, regs, strict=True)]
     X, voiced = features(y)
     for name, rr in zip(spk, regs, strict=True):
         if sum(int(voiced[int(s0 * FPS):int(s1 * FPS)].sum()) for s0, s1 in rr) < FPS:
             sys.exit(f"{name}: less than a second of speech in the stretches given")
     L = voice_scores(X, voiced, regs)
-    f0 = pitch_track(y, len(X), a.no_pitch)
-    np.savez_compressed(os.path.join(a.work, "speaker_frames.npz"), L=L, voiced=voiced, f0=f0, names=np.array(spk))
+    f0 = pitch_track(y, len(X), no_pitch)
     med = median_pitches(f0, regs)
     for name, m in zip(spk, med, strict=True):
         print(f"{name}: median pitch {m:.0f} Hz" if m else f"{name}: no pitch")
-    pitch_ok = pitch_separates(med)
-    print("pitch separates the speakers, used as evidence" if pitch_ok else "pitch does not separate the speakers, voice model only")
-    ref = a.ref or names(a.work)[0]
-    ws = [dict(x, raw=x["w"]) for x in json.load(open(os.path.join(a.work, f"pass_{ref}.json"), encoding="utf8"))["words"]]
-    lab, marg, wf0 = label_words(ws, L, voiced, f0, med, pitch_ok)
-    sm = smooth(ws, lab, marg)
-    lab = [x if x >= 0 else sm[k] for k, x in enumerate(lab)]
-    sm = absorb_blips(ws, sm, marg)
+    print("pitch separates the speakers, used as evidence" if pitch_separates(med)
+          else "pitch does not separate the speakers, voice model only")
+    return spk, L, voiced, f0, med
+
+
+def find(ws, y):
+    require_mlx()
+    L, voiced = frame_scores(y)
+    f0, med = np.full(len(voiced), np.nan), [None] * len(L)
+    heard = list(dict.fromkeys(label(ws, L, voiced, f0, med)[-1]))
+    order = heard + [k for k in range(len(L)) if k not in heard]
+    return [f"Speaker {k}" for k in range(1, len(L) + 1)], L[order], voiced, f0, med
+
+
+def write(work, ref, ws, marked, spk, L, voiced, f0, med):
+    lab, marg, wf0, sm = label(ws, L, voiced, f0, med)
     turns = runs_of(ws, sm)
-    print_turns(ws, turns, spk, wf0, ref)
-    print_interjections(ws, turns, spk, L, voiced, a.min)
-    out = {"speakers": spk, "ref": ref,
+    np.savez_compressed(os.path.join(work, "speaker_frames.npz"), L=L, voiced=voiced, f0=f0, names=np.array(spk))
+    out = {"speakers": spk, "ref": ref, "marked": marked,
            "turns": [{"sp": spk[t["sp"]], "s": t["s"], "e": t["e"], "i0": t["i0"], "i1": t["i1"]} for t in turns],
            "words": [{"w": w["raw"], "s": w["s"], "e": w["e"], "raw_sp": spk[lab[i]], "sp": spk[sm[i]],
                       "margin": round(marg[i], 1), "f0": wf0[i] and round(wf0[i])} for i, w in enumerate(ws)]}
-    json.dump(out, open(os.path.join(a.work, "speakers.json"), "w", encoding="utf8"), ensure_ascii=False, indent=1)
+    with open(os.path.join(work, "speakers.json"), "w", encoding="utf8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=1)
+    return turns, wf0
+
+
+def main(argv=None, prog=None):
+    from . import worksheet
+    ap = argparse.ArgumentParser(prog=prog, description="Label every word with its speaker. The tool finds the speakers "
+                                 "itself, or learns their voices from stretches you give. Prints the turns and the short "
+                                 "stretches where another voice takes over inside a turn. Writes WORK/speakers.json, and "
+                                 "the draft and the worksheet again.")
+    ap.add_argument("work")
+    ap.add_argument("--speaker", action="append", help='"Name=mm:ss-mm:ss,mm:ss-mm:ss", once per speaker: stretches that are '
+                    "certainly theirs. Without it the speakers are called Speaker 1, Speaker 2 and so on")
+    ap.add_argument("--ref", default=None, help="the pass whose words are labelled, default the first")
+    ap.add_argument("--no-pitch", action="store_true", help="with --speaker: skip the pitch track")
+    ap.add_argument("--min", type=float, default=0.25, help="shortest interjection to report, in seconds")
+    a = ap.parse_args(argv)
+    y = read_wav(a.work)
+    marked = learn(y, a.speaker, a.no_pitch) if a.speaker else None
+    ref = a.ref or names(a.work)[0]
+    ws = draft_words(a.work, ref)
+    spk, L, voiced, f0, med = marked or find(ws, y)
+    turns, wf0 = write(a.work, ref, ws, bool(marked), spk, L, voiced, f0, med)
+    print_turns(ws, turns, spk, wf0, ref)
+    print_interjections(ws, turns, spk, L, voiced, bool(marked), a.min)
+    worksheet.write(a.work)
 
 
 if __name__ == "__main__":

@@ -2,10 +2,11 @@ import re
 
 import numpy as np
 
-from .passes import SR
+from .passes import ORDER, SR, WITHOUT_COHERE
 
 MODELS = {
     "co2": "mlx-community/cohere-transcribe-2.0-8bit",
+    "ed2": "danish-foundation-models/edda-v0.2-large",
     "pk3": "mlx-community/parakeet-tdt-0.6b-v3",
     "wv3": "mlx-community/whisper-large-v3-mlx",
     "qw3": "mlx-community/Qwen3-ASR-1.7B-8bit",
@@ -13,12 +14,17 @@ MODELS = {
 VERSIONS = {
     "mlx-community/cohere-transcribe-2.0-8bit": "062c60e1cbad7fdb2591235b569fb8ba6b709f8b",
     "mlx-community/Qwen3-ASR-1.7B-8bit": "a8379a2e2f9e313c9292cdf1af4055ab56d50d55",
+    "danish-foundation-models/edda-v0.2-large": "796bf033ce51d03bfe793844fa3412e72997b826",
+    "mlx-community/Nemotron-3-Diarization": "59ed2dbfc1346dcea9d423c71306a3a2499c568f",
+    "aufklarer/SpeechBrain-ECAPA-VoxCeleb-20M-MLX": "e749e6e08557f4a3ceb6ce3bf6f0b79efe592a77",
 }
+OPENING = "Goddag, og velkommen til. Her er vores resultater for året, og bagefter er der tid til spørgsmål. Tak."
+EDDA = {"return_timestamps": False, "condition_on_previous_text": False, "initial_prompt": OPENING}
 COHERE_LANGUAGES = {"ar", "de", "el", "en", "es", "fr", "it", "ja", "ko", "nl", "pl", "pt", "vi", "zh"}
 
 
 def for_language(lang):
-    return [name for name in MODELS if name != "co2" or lang in COHERE_LANGUAGES]
+    return ORDER if lang in COHERE_LANGUAGES else [n for n in WITHOUT_COHERE if n != "ed2" or lang == "da"]
 
 
 def load_audio_model(repo):
@@ -28,6 +34,12 @@ def load_audio_model(repo):
 
 def cut(audio, start, end):
     return audio[int(start * SR):int(end * SR)]
+
+
+def parakeet_hears(model, clip):
+    import mlx.core as mx
+    from parakeet_mlx.audio import get_logmel
+    return model.generate(get_logmel(mx.array(clip), model.preprocessor_config))[0]
 
 
 def logprobs(logits, before, ids):
