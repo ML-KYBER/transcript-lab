@@ -6,12 +6,12 @@ import os
 import re
 import zipfile
 
-from transcript_lab.compare import disputed
-from transcript_lab.passes import SR, align, load_all, norm, read_final, read_wav
+from transcript_lab.compare import differing
+from transcript_lab.passes import SR, in_digits, load_all, norm, read_final, read_wav
 from transcript_lab.speakers import parse_speakers
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PASSES = {"pk2": "Parakeet v2", "pk3": "Parakeet v3", "wv3": "Whisper large-v3", "wtu": "Whisper turbo"}
+PASSES = {"co2": "Cohere Transcribe 2.0", "pk3": "Parakeet v3", "wv3": "Whisper large-v3", "qw3": "Qwen3-ASR 1.7B"}
 NAMES = ["Lumavik", "Kestrana", "Lindqvist", "Dahl", "Okafor", "Harbour Street Research", "Sara", "Calder Finch", "Aalborg"]
 
 
@@ -99,7 +99,7 @@ def edits(ref, hyp):
 
 
 def word_errors(key, text):
-    ref, hyp = [n for n, _ in key.tokens], [n for n, _ in text.tokens]
+    ref, hyp = in_digits(key.norm).split(), in_digits(text.norm).split()
     pairs = edits(ref, hyp)
     sub = sum(1 for i, j in pairs if i is not None and j is not None and ref[i] != hyp[j])
     dele = sum(1 for i, j in pairs if j is None)
@@ -149,8 +149,8 @@ def wrong_places(want, got):
 def agreement(key, passes):
     first, *others = passes
     want, got = [n for n, _ in key.tokens], [w["n"] for w in passes[first]]
-    listed = disputed({n: align(passes[first], passes[n]) for n in others}, others, len(got))
-    places = wrong_places(want, got)
+    listed = [(s, e) for s, e, *_ in differing(passes[first], {n: passes[n] for n in others}, others)]
+    places = [p for p in wrong_places(want, got) if in_digits(" ".join(want[p[0]:p[1]])) != in_digits(" ".join(got[p[2]:p[3]]))]
     hidden = [p for p in places if not any(s < max(p[3], p[2] + 1) and max(e, s + 1) > p[2] for s, e in listed)]
     return {"reference": first, "wrong_places": len(places), "where_another_pass_differs": len(places) - len(hidden),
             "shared_by_all": [{"before": " ".join(want[max(0, i0 - 4):i0]), "key": " ".join(want[i0:i1]),
@@ -250,7 +250,7 @@ def main(argv=None):
     print("word error rate against what was said:")
     for n in passes:
         r = out["verbatim"][n]
-        print(f"  {PASSES[n]:18s} {r['wer']:6.1%}  ({r['errors']} errors)")
+        print(f"  {PASSES[n]:22s} {r['wer']:6.1%}  ({r['errors']} errors)")
     g = out["agreement"]
     print(f"\n{PASSES[g['reference']]} is wrong in {g['wrong_places']} places; "
           f"in {g['where_another_pass_differs']} of them another pass differs")
@@ -258,7 +258,7 @@ def main(argv=None):
         print(f"  all four agree and are wrong: ...{h['before']} [{h['key']}] -> [{h['heard']}]")
     print("\nword error rate against the clean transcript:")
     for n, r in out["clean"].items():
-        print(f"  {out['labels'][n]:20s} {r['wer']:6.1%}  ({r['errors']} errors)")
+        print(f"  {out['labels'][n]:22s} {r['wer']:6.1%}  ({r['errors']} errors)")
     print("\nwords under the right speaker:")
     for n, r in out["speakers"].items():
         print(f"  {n:14s} {r['share']:6.1%}  ({r['right']} of {r['words']})")

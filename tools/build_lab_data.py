@@ -8,8 +8,8 @@ from pathlib import Path
 
 import numpy as np
 
-from transcript_lab.compare import bound, disputed
-from transcript_lab.passes import SR, align, load_all, names, norm, platform_words, read_final, read_wav
+from transcript_lab.compare import bound, differing
+from transcript_lab.passes import SR, align, in_digits, load_all, names, norm, platform_words, read_final, read_wav
 
 ROOT = Path(__file__).resolve().parent.parent
 DEMO = ROOT / "demo"
@@ -70,8 +70,9 @@ def pass_words(loaded, ref_name):
     for name in order:
         if name == ref_name:
             continue
-        for tag, i1, i2, j1, j2 in align(ref, loaded[name]):
-            if tag != "equal":
+        for _, i1, i2, j1, j2 in align(ref, loaded[name]):
+            mine, theirs = (in_digits(" ".join(w["n"] for w in part)) for part in (ref[i1:i2], loaded[name][j1:j2]))
+            if mine != theirs:
                 flagged[ref_name].update(range(i1, i2))
                 flagged[name].update(range(j1, j2))
     out = []
@@ -165,20 +166,13 @@ def regions(loaded, ref_name, final_tokens, shown_by_token, jobs):
     stored = load_json(WORK / "regions.json")["regions"]
     ref = loaded[ref_name]
     others = {n: w for n, w in loaded.items() if n != ref_name}
-    ops = {n: align(ref, w) for n, w in others.items()}
-    ranges = disputed(ops, list(others), len(ref))
+    ranges = [(s, e) for s, e, *_ in differing(ref, others, list(others))]
     if len(ranges) != len(stored):
         raise SystemExit("regions.json does not match the passes: run tlab compare again")
     to_final = align(ref, final_tokens)
     out = []
     for index, (region, (s, e)) in enumerate(zip(stored, ranges, strict=True)):
         item = dict(region)
-        if not item["differ"]:
-            for name, opcodes in ops.items():
-                extra = [others[name][k]["n"] for tag, i1, _, j1, j2 in opcodes if tag == "insert" and i1 == s for k in range(j1, j2)]
-                if extra:
-                    item[name] = " ".join(extra)
-                    item["differ"] = item["differ"] + [name]
         start = ref[min(s, len(ref) - 1)]["s"]
         end = ref[e - 1]["e"] if e > s else start
         item.update({"id": f"r{index}", "t": r2(region["t"]), "s": r2(start), "e": r2(max(end, start)), "jobs": [],
@@ -192,7 +186,7 @@ def regions(loaded, ref_name, final_tokens, shown_by_token, jobs):
         taken = False
         for item in out:
             said = " ".join(item.get(n) or "" for n in ["ref", *others]).split()
-            if job["span"][0] <= item["t"] < job["span"][1] and (contested & set(said) or any(c in w for c in numbers for w in said)):
+            if job["span"][0] <= item["t"] < job["span"][1] + 0.2 and (contested & set(said) or any(c in w for c in numbers for w in said)):
                 item["jobs"].append(job["id"])
                 taken = True
         if not taken:

@@ -5,7 +5,7 @@ const $ = (id) => document.getElementById(id);
 const audio = $("audio");
 const duration = LAB.meta.duration;
 const speakers = LAB.meta.speakers.map((s) => s.name);
-const passLabel = { pk2: "Parakeet v2", pk3: "Parakeet v3", wv3: "Whisper large-v3", wtu: "Whisper turbo", pl: "Platform", ref: "Reference" };
+const passLabel = { co2: "Cohere Transcribe", pk3: "Parakeet v3", wv3: "Whisper large-v3", qw3: "Qwen3-ASR", pl: "Platform", ref: "Reference" };
 const trapText = {
   restart: "Restarted words",
   name: "An invented name",
@@ -478,7 +478,7 @@ function scoreBlock(id, number, ids) {
     return el(
       "div",
       {},
-      el("h4", {}, `${label(model)}: gap ${gap.toFixed(2)}${gap < 1.5 ? ", a close call" : ""}`),
+      el("h4", {}, `${label(model)}: gap ${gap.toFixed(2)}${gap < 3 ? ", a close call" : ""}`),
       rows.map((row, i) =>
         el(
           "div",
@@ -711,7 +711,7 @@ function buildPlatform() {
   );
 }
 
-const resultOrder = ["platform", "pk2", "pk3", "wv3", "wtu", "voice_models", "final"];
+const resultOrder = ["platform", "co2", "pk3", "wv3", "qw3", "voice_models", "final"];
 
 function resultTables(results) {
   const names = { platform: "Platform transcript", voice_models: "Voice models, first run", final: "Finished transcript", ...results.labels };

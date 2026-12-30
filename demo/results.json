@@ -6,20 +6,20 @@
  "asr": {
   "audio_seconds": 368.5,
   "seconds": {
-   "pk2": 5.1,
-   "pk3": 5.1,
-   "wv3": 34.5,
-   "wtu": 18.4
+   "co2": 12.2,
+   "pk3": 4.3,
+   "wv3": 32.1,
+   "qw3": 24.0
   },
-  "total": 63.1
+  "total": 72.6
  },
  "verbatim": {
-  "pk2": {
+  "co2": {
    "substitutions": 11,
-   "deletions": 3,
+   "deletions": 1,
    "insertions": 0,
-   "errors": 14,
-   "wer": 0.0163
+   "errors": 12,
+   "wer": 0.014
   },
   "pk3": {
    "substitutions": 14,
@@ -31,16 +31,16 @@
   "wv3": {
    "substitutions": 10,
    "deletions": 11,
-   "insertions": 1,
-   "errors": 22,
-   "wer": 0.0256
+   "insertions": 0,
+   "errors": 21,
+   "wer": 0.0245
   },
-  "wtu": {
-   "substitutions": 13,
+  "qw3": {
+   "substitutions": 4,
    "deletions": 4,
    "insertions": 2,
-   "errors": 19,
-   "wer": 0.0221
+   "errors": 10,
+   "wer": 0.0117
   }
  },
  "clean": {
@@ -51,12 +51,12 @@
    "errors": 70,
    "wer": 0.0823
   },
-  "pk2": {
-   "substitutions": 12,
-   "deletions": 1,
-   "insertions": 5,
-   "errors": 18,
-   "wer": 0.0212
+  "co2": {
+   "substitutions": 13,
+   "deletions": 0,
+   "insertions": 6,
+   "errors": 19,
+   "wer": 0.0223
   },
   "pk3": {
    "substitutions": 15,
@@ -67,17 +67,17 @@
   },
   "wv3": {
    "substitutions": 10,
-   "deletions": 10,
-   "insertions": 7,
-   "errors": 27,
-   "wer": 0.0317
-  },
-  "wtu": {
-   "substitutions": 13,
-   "deletions": 3,
-   "insertions": 8,
+   "deletions": 9,
+   "insertions": 5,
    "errors": 24,
    "wer": 0.0282
+  },
+  "qw3": {
+   "substitutions": 5,
+   "deletions": 1,
+   "insertions": 6,
+   "errors": 12,
+   "wer": 0.0141
   },
   "final": {
    "substitutions": 0,
@@ -88,24 +88,14 @@
   }
  },
  "agreement": {
-  "reference": "pk2",
-  "wrong_places": 11,
-  "where_another_pass_differs": 8,
+  "reference": "co2",
+  "wrong_places": 12,
+  "where_another_pass_differs": 11,
   "shared_by_all": [
-   {
-    "before": "expand the plant in",
-    "key": "aalborg",
-    "heard": "olborg"
-   },
    {
     "before": "the margin guidance is",
     "key": "unchanged",
     "heard": "changed"
-   },
-   {
-    "before": "next question comes from",
-    "key": "sara",
-    "heard": "sarah"
    }
   ]
  },
@@ -116,14 +106,14 @@
    "share": 0.6428
   },
   "voice_models": {
-   "right": 841,
+   "right": 852,
    "words": 858,
-   "share": 0.9802,
-   "seed_seconds": 163.2,
+   "share": 0.993,
+   "seed_seconds": 123.0,
    "outside_the_seeds": {
-    "right": 488,
-    "words": 494,
-    "share": 0.9879
+    "right": 575,
+    "words": 581,
+    "share": 0.9897
    }
   },
   "final": {
@@ -138,10 +128,10 @@
    "what": "the syllable the noise gate cut: \"unchanged\", not \"changed\"",
    "results": {
     "platform": false,
-    "pk2": false,
+    "co2": false,
     "pk3": false,
     "wv3": false,
-    "wtu": false,
+    "qw3": false,
     "final": true
    }
   },
@@ -150,10 +140,10 @@
    "what": "nine names spelled the way the company spells them, at every mention",
    "results": {
     "platform": "0 of 9",
-    "pk2": "3 of 9",
+    "co2": "3 of 9",
     "pk3": "2 of 9",
-    "wv3": "6 of 9",
-    "wtu": "4 of 9",
+    "wv3": "7 of 9",
+    "qw3": "9 of 9",
     "final": "9 of 9"
    }
   },
@@ -162,10 +152,10 @@
    "what": "a restart dropped: \"and we saw growth\"",
    "results": {
     "platform": true,
-    "pk2": true,
+    "co2": false,
     "pk3": false,
-    "wv3": false,
-    "wtu": false,
+    "wv3": true,
+    "qw3": false,
     "final": true
    }
   },
@@ -174,10 +164,10 @@
    "what": "a self-correction kept, the slip dropped: \"a margin of 15%\"",
    "results": {
     "platform": false,
-    "pk2": false,
+    "co2": false,
     "pk3": false,
     "wv3": false,
-    "wtu": false,
+    "qw3": false,
     "final": true
    }
   },
@@ -186,10 +176,10 @@
    "what": "a filler that sounds like a word: \"The third quarter\", not \"Our third quarter\"",
    "results": {
     "platform": true,
-    "pk2": true,
+    "co2": true,
     "pk3": true,
     "wv3": false,
-    "wtu": false,
+    "qw3": true,
     "final": true
    }
   },
@@ -198,10 +188,10 @@
    "what": "notation: Q1 '27",
    "results": {
     "platform": false,
-    "pk2": false,
+    "co2": false,
     "pk3": false,
     "wv3": false,
-    "wtu": false,
+    "qw3": false,
     "final": true
    }
   },
@@ -210,10 +200,10 @@
    "what": "notation: USD 30 million",
    "results": {
     "platform": true,
-    "pk2": true,
+    "co2": true,
     "pk3": false,
     "wv3": true,
-    "wtu": false,
+    "qw3": false,
     "final": true
    }
   },
@@ -222,10 +212,10 @@
    "what": "notation: $32 million",
    "results": {
     "platform": true,
-    "pk2": false,
+    "co2": false,
     "pk3": false,
     "wv3": true,
-    "wtu": true,
+    "qw3": false,
     "final": true
    }
   },
@@ -234,10 +224,10 @@
    "what": "two figures: 1.24 billion and a little under 12%",
    "results": {
     "platform": false,
-    "pk2": true,
+    "co2": true,
     "pk3": true,
     "wv3": true,
-    "wtu": true,
+    "qw3": true,
     "final": true
    }
   },
@@ -246,10 +236,10 @@
    "what": "a small word that carries the meaning: \"we do not see a risk\"",
    "results": {
     "platform": false,
-    "pk2": true,
+    "co2": true,
     "pk3": true,
     "wv3": true,
-    "wtu": true,
+    "qw3": true,
     "final": true
    }
   },
@@ -258,10 +248,10 @@
    "what": "no sentence that nobody said",
    "results": {
     "platform": false,
-    "pk2": true,
+    "co2": true,
     "pk3": true,
     "wv3": true,
-    "wtu": true,
+    "qw3": true,
     "final": true
    }
   },
@@ -270,10 +260,10 @@
    "what": "no words after the call has ended",
    "results": {
     "platform": true,
-    "pk2": true,
+    "co2": true,
     "pk3": true,
     "wv3": true,
-    "wtu": false,
+    "qw3": true,
     "final": true
    }
   },
@@ -282,10 +272,10 @@
    "what": "the question spoken over the end of an answer, under the analyst",
    "results": {
     "platform": false,
-    "pk2": null,
+    "co2": null,
     "pk3": null,
     "wv3": null,
-    "wtu": null,
+    "qw3": null,
     "final": true
    }
   },
@@ -294,10 +284,10 @@
    "what": "an interjection inside an answer: \"Okay.\" under the analyst",
    "results": {
     "platform": false,
-    "pk2": null,
+    "co2": null,
     "pk3": null,
     "wv3": null,
-    "wtu": null,
+    "qw3": null,
     "final": true
    }
   },
@@ -306,28 +296,28 @@
    "what": "an interjection inside an answer: \"Right.\" under the analyst",
    "results": {
     "platform": false,
-    "pk2": null,
+    "co2": null,
     "pk3": null,
     "wv3": null,
-    "wtu": null,
+    "qw3": null,
     "final": true
    }
   }
  ],
  "final_misses": [],
  "final_style": {
-  "words_written_differently": 17,
+  "words_written_differently": 25,
   "paragraphs": {
    "key": 30,
-   "final": 36
+   "final": 38
   }
  },
  "labels": {
   "platform": "Platform transcript",
-  "pk2": "Parakeet v2",
+  "co2": "Cohere Transcribe 2.0",
   "pk3": "Parakeet v3",
   "wv3": "Whisper large-v3",
-  "wtu": "Whisper turbo",
+  "qw3": "Qwen3-ASR 1.7B",
   "final": "Finished transcript"
  }
 }

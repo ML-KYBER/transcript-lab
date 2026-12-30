@@ -1,16 +1,14 @@
-00:13.5 [pk3+wv3+wtu] ...are our ceo marcus [lindfist] and our cfo helena...  -> pk3/wv3/wtu: lindqvist | pl: lindquist
-00:29.0 [wv3+wtu] ...ingrid and good morning [the] third quarter was a...  -> wv3: our the | wtu: our
-00:31.4 [pk3+wtu] ...a strong one for [lumavik] revenue grew 14 percent...  -> pk3/wtu/pl: lumovic
-00:37.2 [pk3+wv3+wtu] ...412 million euros and [we] saw growth in both...  -> pk3/wv3/wtu: we we
-01:11.4 [pk3+wtu] ...plan and the first [lumavik] units with kestrana controls...  -> pk3/wtu/pl: lumovic
-01:15.2 [wv3+wtu] ...controls will ship in [q127] we have also decided...  -> wv3/wtu: q1-27 | pl: q1 2027
-02:58.8 [wv3+wtu] ...question comes from tom [okefer] at harbor street research...  -> wv3: okafor | wtu: okafer
-02:59.5 [wv3+wtu] ...from tom okefer at [harbor] street research tom please...  -> wv3/wtu: harbour
-03:58.5 [wv3+wtu] ...is about 32 million [dollars] and we expect to...  -> wv3/wtu/pl: (nothing)
-04:00.6 [wv3+wtu] ...it in the fourth [year] is that sorry is...  -> wv3/wtu: quarter and | pl: quarter
-04:16.0 [wv3+wtu] ...may the expansion in [albor] what is the investment...  -> wv3: aalborg | wtu: allborg | pl: alborg
-04:39.5 [pk3+wv3+wtu] ...from sarah whitfield at [cold definch sara] please go ahead good...  -> pk3: cul de finch sara | wv3/wtu: calder finch sarah | pl: calder fintch sarah
-04:46.3 [wv3+wtu] ...have a question on [kestrana] what did it contribute...  -> wv3/pl: castrana | wtu: kestrona
-05:51.5 [wv3+wtu] ...very much thank you [sara] there are no more...  -> wv3/wtu/pl: sarah
+00:03.5 [pk3+wv3+qw3] ...everyone and welcome to [lumavic's] presentation of the third...  -> pk3/pl: lumovic's | wv3/qw3: lumavik's
+00:31.4 [pk3+wv3+qw3] ...a strong one for [lumavic] revenue grew 14 percent...  -> pk3/pl: lumovic | wv3/qw3: lumavik
+01:11.5 [pk3+wv3+qw3] ...plan and the first [lumavic] units with kestrana controls...  -> pk3/pl: lumovic | wv3/qw3: lumavik
+01:15.2 [pk3+wv3+qw3] ...controls will ship in [q1 27] we have also decided...  -> pk3/wv3/qw3: q127 | pl: q1 2027
+01:20.6 [wv3+qw3] ...expand the plant in [olborg] the new line adds...  -> wv3/qw3: aalborg | pl: alborg
+02:58.8 [pk3+wv3+qw3] ...question comes from tom [okafer] at harbor street research...  -> pk3/pl: okefer | wv3/qw3: okafor
+02:59.4 [wv3+qw3] ...from tom okafer at [harbor] street research tom please...  -> wv3/qw3: harbour
+04:00.8 [pk3+wv3+qw3] ...it in the fourth [and is that] sorry is that at...  -> pk3: year is that | wv3: quarter and is that | qw3/pl: quarter
+04:38.5 [qw3] ...next question comes from [sarah] whitfield at colder finch...  -> qw3: sara
+04:39.5 [pk3+wv3+qw3] ...from sarah whitfield at [colder] finch sarah please go...  -> pk3: cul de | wv3/qw3: calder | pl: calder fintch
+04:40.6 [pk3+qw3] ...whitfield at colder finch [sarah] please go ahead good...  -> pk3/qw3: sara
+05:51.5 [pk3+qw3] ...very much thank you [sarah] there are no more...  -> pk3/qw3: sara
 
-reference pk2, 855 words, 27 regions. Passes that differ: wv3+wtu 9, wv3 8, pk3 3, pk3+wv3+wtu 3, pk3+wtu 2, wtu 2
+reference co2, 858 words, 29 regions, 12 shown. Passes that differ: wv3 12, pk3+wv3+qw3 7, pk3 3, qw3 3, wv3+qw3 2, pk3+qw3 2

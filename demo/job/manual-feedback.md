@@ -1,24 +1,62 @@
 # Feedback on the manual
 
-## steps.md
+The manual was enough to finish the job without looking anywhere else. These are the places where it was unclear, wrong or missing something, the most important first.
 
-1. **Step 4, "With `--platform` the platform's wording is shown as an extra opinion".** It is shown only inside regions where the passes already disagree. The places where the platform alone differs are never listed, not even with `--all`. On this call that hid the most serious ones: "do see a risk", "under 20%", "1.42 billion", the margin of 14% and a whole invented sentence. The manual should say so and tell the reader to compare the platform text by eye, or the tool should list them.
-2. **Step 5, "The higher log-likelihood wins".** Wrong when part of a word is missing from the recording. At 02:49 "changed" beat "unchanged" by 2 to 7 points in every clip, because the models score what is there and the missing part is not. The step needs a sentence such as: "Check the clip with `tlab acoustics` first. If there is a gap in it, the score does not count."
-3. **Step 5** does not say where the scores are saved. A jobs file `NAME.json` gives `WORK/scores_NAME.json`.
-4. **Step 5** says nothing about overlaps. The free transcription of a clip with two voices can be nonsense (one pass wrote "in the form of a film"). What helped was scoring the same place twice: once ending before the second voice, once starting at it.
-5. **Step 3, "It prints ... every turn, and the short stretches where another voice takes over inside a turn".** A short turn that falls between two others is also swallowed. "Perfect. Thank you." by the caller was printed as the start of the moderator's turn, right before her own "Thank you, Tom." The list at the bottom does show it, but the manual describes that list as interjections only.
-6. **Step 3** does not mention `--min`. My first run used the default and did not list the "Okay." at 03:36. The second run, with `--min 0.15` and more seeds, did. Recommend a low `--min` once the seeds are good.
-7. **Step 3** could say that it is meant to be run twice: first with a few safe seeds, then again with longer ones chosen from the first result. That is what worked. The first run cut the end of a caller's question off and gave it to the CFO; the second did not.
+## A missing sound cannot be found with the steps as written
 
-## gotchas.md
+`steps.md`, "See where the passes disagree": "Where all four agree, the text is usually right, with two exceptions that no comparison can show: a name they all spell the same wrong way, and a sound the recording does not hold."
 
-8. **"Noise gates cut syllables to digital silence. In `tlab acoustics` the energy reads 0."** True, but on this recording energy 0 is also what every normal pause looks like: there are more than a hundred of them. What set the real gap apart was three things together: 0.74 seconds long in the middle of a clause, where other pauses inside a sentence by a speaker in the room last 0.3 seconds or less; the next word starting straight on its vowel, without its first consonant; and a sentence that then contradicts itself. Worth writing down, since no list in the tool points to it. All four passes agree on the wrong word, so `compare` is silent and `verify` complains only after you have fixed it.
-9. **"Phone lines are narrow."** Add that a phone line also has a noise floor of its own. In `tlab acoustics` the callers' pauses read about 60 to 75, those of the speakers in the room about 10 to 30. The hiss just before and after a one-word interjection proves that a caller said it, when the voice margin is too small to decide (0.4 at 03:36).
-10. Pitch on the phone line is worse than "less reliable": it reads 0 for most of the male caller's words, and one of his turns gets a median of 194 Hz against 129 Hz in another.
+No step says how to look for the second exception. `tlab acoustics` can confirm a suspicion, but its help page says to keep the span short, so it does not search. In this call I noticed the place because the sentence contradicts the one before it. To make sure that it was the only one, I ran `tlab acoustics` over the whole call, which works well, and wrote a script that lists the long gaps inside a sentence. An option of the tool that does this, or one line saying that a long span is fine, would close the hole.
 
-## house-style.md
+## The rule for scores comes before its most important exception
 
-11. **Slip or dropout?** "A slip that the speaker does not correct ... stays" and "When the audio cannot decide ... choose by the structure of the sentence" point in opposite directions for "the margin guidance is changed". The rule that connects them is missing: a slip stays only if the recording is intact at that point.
-12. **Self-corrections.** "Keep the corrected word, drop the slip and the 'sorry'" does not cover a restart where the second try leaves out the first word: "And is that, sorry, is that at group margin?" I kept the "And".
-13. **Currency** covers dollars only. I kept "million euros" as spoken. A line on euros would help.
-14. **Dates and business areas** are not covered. I kept "the 9th of February 2027" as spoken, and took the capitals of Systems and Service from the fact sheet.
+`steps.md`, "Settle the disputes against the audio": "Both scores and most of the passes choose the same wording: take it."
+
+At 02:49 all four passes, the platform and both scores choose "changed", so this rule alone gives a word that goes against both the sentence before it and the fact sheet. The exception ("If a sound is missing, the wording without it wins, right or wrong") follows further down. It would be safer to put the look at `tlab acoustics` before the rule.
+
+## Two voices at once
+
+`steps.md`, same section: "Where two people talk at once, score the place twice: one clip that ends before the second voice, and one that starts at it."
+
+- When the disputed word is itself under the second voice, the first clip cuts it in half and the second starts with half a word. A third clip over the whole exchange was needed.
+- Half a word at the start of a clip could be heard as another word. A control helped: the same word by the same speaker elsewhere, cut in the same way.
+- The manual does not say how to find the point where the second voice starts. In `tlab acoustics` it is where the margin drops to about zero.
+
+## What the second list of verify leaves out
+
+`steps.md`, "Check the final text against the passes": "words that the first two passes both heard and you left out. Each must be a filler, a restart or a self-correction."
+
+- Fillers are not in the list at all. Both passes wrote "uh" or "um" at 01:17, 03:07, 03:45, 04:45 and 05:42.
+- The dropped "is that, sorry" at 04:01 is not in the list, though both passes wrote it. The words next to it changed as well, which may be the reason. So a word can be left out without showing up here.
+- Words replaced by the company's spelling (Olborg, Harbor, Sarah) or by a sign ("dollars") are in the list. The sentence does not mention them.
+
+## The third list of verify is not only close calls
+
+`steps.md`, same section: "words that only one pass backs. These are the close calls."
+
+All three lines here were spelling or notation: "q1 27" against "q127", "sara" against "sarah", "9th" against "ninth".
+
+## What compare saves
+
+`steps.md`, "See where the passes disagree", does not say that the command writes `regions.json`, nor that `--all` changes what is in it. Here it held 51 places without `--all` and 70 with it, and the places where only the platform differs are saved only with `--all`. The last line on the screen counts 51 regions while 15 are shown, without saying that the others are hidden.
+
+## Finding out who speaks
+
+`steps.md`, "Find out who speaks":
+
+- "the short stretches where another voice takes over inside a turn": a caller's remark was listed twice, once under each caller, without a margin. The manual could say that `tlab words --speakers` shows who leads.
+- "Give each speaker one or more stretches": it is not clear whether the times may have decimals, as they do for `score` and `acoustics`. I kept to whole seconds.
+- "It prints the median pitch per speaker": for one caller the pitch was 0 for most words, so the printed 134 Hz rests on a few words only. The turns of that same caller show 131, 183 and 175 Hz, which looks like more than one person. A pointer to the gotcha about narrow phone lines would help here.
+
+## Hiss on phone lines
+
+`gotchas.md`: "Hiss just before and just after a one-word remark shows that a caller made it, also when the voice models cannot tell."
+
+This was the most useful line in the manual. Two additions: an example of the levels (here 16 to 27 for the voices in the room just before a silence, 66 to 78 for the callers), and that hiss does not tell one caller from another. For that, the pitch or the sense of the exchange is needed.
+
+## Smaller points
+
+- `house-style.md`: "If the second try leaves out a word the sentence needs, keep that word". The example keeps "But", which the sentence does not strictly need. The same case came up here with "And", and I followed the example. "Keep a first word such as But or And" would be clearer.
+- `house-style.md` says nothing about hyphens (book-to-bill, follow-up, top-up) or about words that can be written in two ways (startup, capex). I followed most of the passes.
+- `steps.md`: "`prompt` is the sentence before the clip". When a clip starts in the middle of a sentence, I gave the first part of that sentence. One line on this would help.
+- `steps.md`, "Transcribe four times", does not say that `asr` and `score` wait while another job uses the models. The help page of `asr` waits too, for minutes, which looks like a fault.

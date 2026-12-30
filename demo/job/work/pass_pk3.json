@@ -2,7 +2,8 @@
  "name": "pk3",
  "model": "mlx-community/parakeet-tdt-0.6b-v3",
  "lang": "en",
- "secs": 5.1,
+ "prompt": null,
+ "secs": 4.3,
  "words": [
   {
    "w": "Good",

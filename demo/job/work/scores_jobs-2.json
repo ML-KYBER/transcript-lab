@@ -1,202 +1,168 @@
 {
- "tom-and": {
+ "control-quarter-alone": {
   "span": [
-   240.6,
+   296.65999999999997,
+   300.4
+  ],
+  "free": {
+   "co2": "So organic growth was a little under 12%.",
+   "pk3": "quarter, so organic growth was a little under twelve percent.   [low: quar(0.78) ,(0.89)]",
+   "wv3": "quarter, so organic growth was a little under 12%.",
+   "qw3": "So organic growth was a little under twelve percent."
+  },
+  "scores": {
+   "wv3": [
+    [
+     -2.02,
+     "quarter. So organic growth was a little under 12%."
+    ],
+    [
+     -4.74,
+     "So organic growth was a little under 12%."
+    ],
+    [
+     -11.96,
+     "And so organic growth was a little under 12%."
+    ]
+   ],
+   "qw3": [
+    [
+     -13.02,
+     "So organic growth was a little under 12%."
+    ],
+    [
+     -27.04,
+     "quarter. So organic growth was a little under 12%."
+    ],
+    [
+     -28.83,
+     "And so organic growth was a little under 12%."
+    ]
+   ]
+  }
+ },
+ "control-quarter-alone-2": {
+  "span": [
+   122.6,
+   124.3
+  ],
+  "free": {
+   "co2": "quarter of 2025.",
+   "pk3": "quarter of twenty twenty five.   [low: quar(0.88)]",
+   "wv3": "quarter of 2025.",
+   "qw3": "Quarter of 2025."
+  },
+  "scores": {
+   "wv3": [
+    [
+     -0.07,
+     "quarter of 2025."
+    ],
+    [
+     -23.3,
+     "And of 2025."
+    ]
+   ],
+   "qw3": [
+    [
+     -5.36,
+     "quarter of 2025."
+    ],
+    [
+     -16.35,
+     "And of 2025."
+    ]
+   ]
+  }
+ },
+ "group-margin-after-overlap": {
+  "span": [
+   240.82,
    243.4
   ],
   "free": {
-   "wv3": "fourth quarter. And is that sorry? Is that at group margin?",
-   "wtu": "And is that, sorry, is that at group margin?",
-   "pk2": "And is that sorry? Is that at group margin?   [low: And(0.83) ?(0.84)]",
-   "pk3": "And is that sorry, is that at group margin?   [low: ,(0.87)]"
+   "co2": "Is that sorry? Is that at group margin?",
+   "pk3": "Is that sorry, is that at group margin?   [low: ,(0.87)]",
+   "wv3": "Is that sorry? Is that at group margin?",
+   "qw3": "Is that sorry? Is that at group margin?"
   },
   "scores": {
    "wv3": [
     [
-     -5.15,
-     "quarter. And is that, sorry, is that at group margin?"
-    ],
-    [
-     -7.7,
-     "quarter. Is that, sorry, is that at group margin?"
-    ],
-    [
-     -7.79,
-     "And is that, sorry, is that at group margin?"
-    ],
-    [
-     -12.32,
-     "Is that, sorry, is that at group margin?"
-    ]
-   ],
-   "wtu": [
-    [
-     -3.61,
-     "And is that, sorry, is that at group margin?"
-    ],
-    [
-     -8.99,
+     -4.8,
      "Is that, sorry, is that at group margin?"
     ],
     [
-     -10.01,
-     "quarter. And is that, sorry, is that at group margin?"
+     -7.3,
+     "And is that, sorry, is that at group margin?"
     ],
     [
-     -13.58,
-     "quarter. Is that, sorry, is that at group margin?"
+     -10.02,
+     "Sorry, is that at group margin?"
+    ]
+   ],
+   "qw3": [
+    [
+     -7.98,
+     "Is that, sorry, is that at group margin?"
+    ],
+    [
+     -12.15,
+     "Sorry, is that at group margin?"
+    ],
+    [
+     -16.8,
+     "And is that, sorry, is that at group margin?"
     ]
    ]
   }
  },
- "guidance-short": {
+ "group-margin-long": {
   "span": [
-   167.8,
-   171.0
+   235.0,
+   243.4
   ],
   "free": {
-   "wv3": "So the margin guidance is changed.",
-   "wtu": "So the margin guidance is changed.",
-   "pk2": "So the margin guidance is changed.",
-   "pk3": "So the margin guidance is changed."
+   "co2": "Sure, the contract value is about thirty-two million dollars, and we expect to book it in the fourth. And is that sorry? Is that at group margin?",
+   "pk3": "Sure. The contract value is about thirty-two million dollars, and we expect to book it in the fourth.   [low: ,(0.88) fo(0.89) .(0.58)]",
+   "wv3": "Sure. The contract value is about $32 million, and we expect to book it in the fourth quarter. And is that sorry? Is that at group margin?",
+   "qw3": "Sure, the contract value is about thirty-two million dollars, and we expect to book it in the fourth quarter. Is that sorry? Is that at group margin?"
   },
   "scores": {
    "wv3": [
     [
-     -0.68,
-     "So the margin guidance is changed."
+     -6.04,
+     "Sure. The contract value is about 32 million dollars, and we expect to book it in the fourth quarter. And is that, sorry, is that at group margin?"
     ],
     [
-     -3.67,
-     "So the margin guidance is unchanged."
+     -8.62,
+     "Sure. The contract value is about 32 million dollars, and we expect to book it in the fourth quarter. Sorry, is that at group margin?"
+    ],
+    [
+     -9.28,
+     "Sure. The contract value is about 32 million dollars, and we expect to book it in the fourth quarter. Is that, sorry, is that at group margin?"
+    ],
+    [
+     -12.64,
+     "Sure. The contract value is about 32 million dollars, and we expect to book it in the fourth. And is that, sorry, is that at group margin?"
     ]
    ],
-   "wtu": [
+   "qw3": [
     [
-     -1.16,
-     "So the margin guidance is changed."
+     -15.17,
+     "Sure. The contract value is about 32 million dollars, and we expect to book it in the fourth quarter. Sorry, is that at group margin?"
     ],
     [
-     -6.92,
-     "So the margin guidance is unchanged."
-    ]
-   ]
-  }
- },
- "after-the-gap": {
-  "span": [
-   170.0,
-   171.1
-  ],
-  "free": {
-   "wv3": "changed.",
-   "wtu": "changed.",
-   "pk2": "Ranged.   [low: R(0.61)]",
-   "pk3": "Changed.   [low: Ch(0.85) .(0.90)]"
-  },
-  "scores": {
-   "wv3": [
-    [
-     -0.53,
-     "changed."
+     -19.8,
+     "Sure. The contract value is about 32 million dollars, and we expect to book it in the fourth quarter. Is that, sorry, is that at group margin?"
     ],
     [
-     -3.58,
-     "unchanged."
-    ]
-   ],
-   "wtu": [
-    [
-     -0.48,
-     "changed."
+     -21.89,
+     "Sure. The contract value is about 32 million dollars, and we expect to book it in the fourth. And is that, sorry, is that at group margin?"
     ],
     [
-     -7.34,
-     "unchanged."
-    ]
-   ]
-  }
- },
- "american-order": {
-  "span": [
-   224.3,
-   228.4
-  ],
-  "free": {
-   "wv3": "On the American order, ah yes, we can confirm it.",
-   "wtu": "On the American order, uh, yes, we can confirm it.",
-   "pk2": "On the American order, ah yes, we can confirm it.   [low: ,(0.83) a(0.87)]",
-   "pk3": "On the American order, uh yes, we can confirm it."
-  },
-  "scores": {
-   "wv3": [
-    [
-     -1.55,
-     "On the American order, ah yes, we can confirm it."
-    ],
-    [
-     -3.23,
-     "On the American order, uh, yes, we can confirm it."
-    ],
-    [
-     -4.11,
-     "On the American order, yes, we can confirm it."
-    ]
-   ],
-   "wtu": [
-    [
-     -2.43,
-     "On the American order, uh, yes, we can confirm it."
-    ],
-    [
-     -3.62,
-     "On the American order, ah yes, we can confirm it."
-    ],
-    [
-     -4.32,
-     "On the American order, yes, we can confirm it."
-    ]
-   ]
-  }
- },
- "calder-finch": {
-  "span": [
-   277.1,
-   280.6
-  ],
-  "free": {
-   "wv3": "The next question comes from Sarah Whitfield at Calder Finch.",
-   "wtu": "The next question comes from Sarah Whitfield at Calder Finch.",
-   "pk2": "The next question comes from Sarah Whitfield at Calder Finch.   [low: al(0.84)]",
-   "pk3": "The next question comes from Sara Whitfield at Calder Finch."
-  },
-  "scores": {
-   "wv3": [
-    [
-     -2.16,
-     "The next question comes from Sara Whitfield at Calder Finch."
-    ],
-    [
-     -10.84,
-     "The next question comes from Sara Whitfield at Cul de Finch."
-    ],
-    [
-     -22.76,
-     "The next question comes from Sara Whitfield at Cold DeFinch."
-    ]
-   ],
-   "wtu": [
-    [
-     -1.66,
-     "The next question comes from Sara Whitfield at Calder Finch."
-    ],
-    [
-     -13.01,
-     "The next question comes from Sara Whitfield at Cul de Finch."
-    ],
-    [
-     -15.04,
-     "The next question comes from Sara Whitfield at Cold DeFinch."
+     -22.27,
+     "Sure. The contract value is about 32 million dollars, and we expect to book it in the fourth quarter. And is that, sorry, is that at group margin?"
     ]
    ]
   }

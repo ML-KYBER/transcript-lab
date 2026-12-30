@@ -1,84 +1,102 @@
 {
- "third-quarter": {
+ "opening": {
   "span": [
-   28.3,
+   28.6,
    32.4
   ],
   "free": {
+   "co2": "Uh, the third quarter was a strong one for Lumovic.",
+   "pk3": "Uh the third quarter was a strong one for Lumavik.   [low: U(0.85) av(0.89) ik(0.87) .(0.89)]",
    "wv3": "Ah, the third quarter was a strong one for Lumavik.",
-   "wtu": "The third quarter was a strong one for Lumovic.",
-   "pk2": "Ah, the third quarter was a strong one for Lumavik.   [low: A(0.86) av(0.86) i(0.89)]",
-   "pk3": "Ah, the third quarter was a strong one for Lumovic.   [low: Ah(0.78) ov(0.85) ic(0.86)]"
+   "qw3": "Ah, the third quarter was a strong one for Lumevic."
   },
   "scores": {
    "wv3": [
     [
-     -2.84,
-     "The third quarter was a strong one for Lumavik."
-    ],
-    [
-     -3.06,
+     -2.61,
      "Uh, the third quarter was a strong one for Lumavik."
     ],
     [
-     -4.65,
+     -4.9,
      "Our third quarter was a strong one for Lumavik."
     ]
    ],
-   "wtu": [
+   "qw3": [
     [
-     -5.95,
-     "The third quarter was a strong one for Lumavik."
-    ],
-    [
-     -7.45,
-     "Our third quarter was a strong one for Lumavik."
-    ],
-    [
-     -8.01,
+     -5.6,
      "Uh, the third quarter was a strong one for Lumavik."
+    ],
+    [
+     -16.3,
+     "Our third quarter was a strong one for Lumavik."
     ]
    ]
   }
  },
- "q1-27": {
+ "ship-date": {
   "span": [
-   68.3,
-   77.2
+   70.8,
+   77.1
   ],
   "free": {
-   "wv3": "The integration is on plan and the first Lumavik units with Kestrana controls will ship in Q127.",
-   "wtu": "The integration is on plan and the first Lumovic units with Kestrana controls will ship in Q-127.",
-   "pk2": "The integration is on plan, and the first Lumavik units with Kestrana controls will ship in Q127.   [low: ,(0.89) av(0.89) i(0.89) 1(0.85)]",
-   "pk3": "The integration is on plan, and the first Lumovic units with Kestrana controls will ship in Q127."
+   "co2": "And the first Lumavic units with Kestrana controls will ship in Q127.",
+   "pk3": "And the first Lumovic units with Kestrana controls will ship in Q127.",
+   "wv3": "and the first Lumavik units with Kestrana controls will ship in Q1-27.",
+   "qw3": "And the first Lumevik units with Kestrona controls will ship in Q127."
   },
   "scores": {
    "wv3": [
     [
-     -5.73,
-     "The integration is on plan, and the first Lumavik units with Kestrana controls will ship in Q1 27."
+     -4.68,
+     "and the first Lumavik units with Kestrana controls will ship in Q1 27."
     ],
     [
-     -8.63,
-     "The integration is on plan, and the first Lumavik units with Kestrana controls will ship in Q1 2027."
-    ],
-    [
-     -13.12,
-     "The integration is on plan, and the first Lumavik units with Kestrana controls will ship in Q1."
+     -8.07,
+     "and the first Lumavik units with Kestrana controls will ship in Q1 2027."
     ]
    ],
-   "wtu": [
+   "qw3": [
     [
-     -7.43,
-     "The integration is on plan, and the first Lumavik units with Kestrana controls will ship in Q1 27."
+     -20.71,
+     "and the first Lumavik units with Kestrana controls will ship in Q1 27."
     ],
     [
-     -16.08,
-     "The integration is on plan, and the first Lumavik units with Kestrana controls will ship in Q1."
+     -26.47,
+     "and the first Lumavik units with Kestrana controls will ship in Q1 2027."
+    ]
+   ]
+  }
+ },
+ "new-line": {
+  "span": [
+   81.5,
+   86.2
+  ],
+  "free": {
+   "co2": "The new line adds capacity for about 40 large units a year.",
+   "pk3": "The new line adds capacity for about 40 large units a year.",
+   "wv3": "The new line adds capacity for about 40 large units a year.",
+   "qw3": "The new line adds capacity for about 40 large units a year."
+  },
+  "scores": {
+   "wv3": [
+    [
+     -0.99,
+     "The new line adds capacity for about 40 large units a year"
     ],
     [
-     -20.26,
-     "The integration is on plan, and the first Lumavik units with Kestrana controls will ship in Q1 2027."
+     -16.01,
+     "The new line adds capacity for about 40 more large units a year"
+    ]
+   ],
+   "qw3": [
+    [
+     -14.75,
+     "The new line adds capacity for about 40 large units a year"
+    ],
+    [
+     -41.51,
+     "The new line adds capacity for about 40 more large units a year"
     ]
    ]
   }
@@ -89,440 +107,206 @@
    171.1
   ],
   "free": {
+   "co2": "The margin range of 14 to 15% stays where it was, so the margin guidance is changed.",
+   "pk3": "The margin range of fourteen to fifteen percent stays where it was. So the margin guidance is changed.",
    "wv3": "The margin range of 14 to 15% stays where it was. So the margin guidance is changed.",
-   "wtu": "The margin range of 14 to 15% stays where it was. So the margin guidance is changed.",
-   "pk2": "The margin range of 14 to 15 percent stays where it was, so the margin guidance is changed.   [low: per(0.90) ,(0.88)]",
-   "pk3": "The margin range of fourteen to fifteen percent stays where it was. So the margin guidance is changed."
+   "qw3": "The margin range of 14 to 15 percent stays where it was, so the margin guidance is changed."
   },
   "scores": {
    "wv3": [
     [
-     -2.33,
-     "The margin range of 14 to 15% stays where it was, so the margin guidance is changed."
+     -2.05,
+     "The margin range of 14 to 15% stays where it was. So the margin guidance is changed."
     ],
     [
-     -4.5,
-     "The margin range of 14 to 15% stays where it was, so the margin guidance is unchanged."
-    ],
-    [
-     -7.86,
-     "The margin range of 14 to 15% stays where it was, so the margin guidance is not changed."
+     -6.19,
+     "The margin range of 14 to 15% stays where it was. So the margin guidance is unchanged."
     ]
    ],
-   "wtu": [
+   "qw3": [
     [
-     -2.49,
-     "The margin range of 14 to 15% stays where it was, so the margin guidance is changed."
+     -4.36,
+     "The margin range of 14 to 15% stays where it was. So the margin guidance is changed."
     ],
     [
-     -7.63,
-     "The margin range of 14 to 15% stays where it was, so the margin guidance is unchanged."
-    ],
-    [
-     -9.59,
-     "The margin range of 14 to 15% stays where it was, so the margin guidance is not changed."
+     -12.48,
+     "The margin range of 14 to 15% stays where it was. So the margin guidance is unchanged."
     ]
    ]
   }
  },
- "usd-30": {
+ "order-booking": {
   "span": [
-   198.8,
-   204.9
+   235.0,
+   240.8
   ],
   "free": {
-   "wv3": "large order in the United States worth USD 30 million.",
-   "wtu": "There was a report about a large order in the United States, worth USD 30 million.",
-   "pk2": "There was a report about a large order in the United States worth USD thirty million.   [low: th(0.90)]",
-   "pk3": "There was a report about a large order in the United States worth USD thirty million."
+   "co2": "Sure, the contract value is about thirty-two million dollars, and we expect to book it in the four.",
+   "pk3": "Sure. The contract value is about thirty two million dollars, and we expect to book it in the fourth.   [low: .(0.87)]",
+   "wv3": "Sure. The contract value is about $32 million, and we expect to book it in the fourth...",
+   "qw3": "Sure, the contract value is about thirty-two million dollars, and we expect to book it in the four."
   },
   "scores": {
    "wv3": [
     [
-     -3.63,
-     "large order in the United States, worth USD 30 million."
+     -5.63,
+     "Sure. The contract value is about 32 million dollars, and we expect to book it in the fourth quarter."
     ],
     [
-     -11.17,
-     "large order in the United States, worth $30 million."
+     -9.03,
+     "Sure. The contract value is about 32 million dollars, and we expect to book it in the fourth year."
     ],
     [
-     -12.86,
-     "large order in the United States, worth USD 32 million."
-    ],
-    [
-     -13.05,
-     "large order in the United States, worth USD 13 million."
+     -10.02,
+     "Sure. The contract value is about 32 million dollars, and we expect to book it in the fourth."
     ]
    ],
-   "wtu": [
+   "qw3": [
     [
-     -3.31,
-     "large order in the United States, worth USD 30 million."
+     -15.71,
+     "Sure. The contract value is about 32 million dollars, and we expect to book it in the fourth."
     ],
     [
-     -7.72,
-     "large order in the United States, worth $30 million."
+     -18.75,
+     "Sure. The contract value is about 32 million dollars, and we expect to book it in the fourth quarter."
     ],
     [
-     -12.51,
-     "large order in the United States, worth USD 32 million."
-    ],
-    [
-     -12.66,
-     "large order in the United States, worth USD 13 million."
+     -25.0,
+     "Sure. The contract value is about 32 million dollars, and we expect to book it in the fourth year."
     ]
    ]
   }
  },
- "usd-32": {
+ "group-margin-second-voice": {
   "span": [
-   235.7,
-   239.3
+   240.66,
+   243.4
   ],
   "free": {
-   "wv3": "The contract value is about 32 million dollars.",
-   "wtu": "The contract value is about $32 million.",
-   "pk2": "The contract value is about thirty-two million dollars.",
-   "pk3": "The contract value is about thirty-two million dollars."
+   "co2": "And is that sorry? Is that at group margin?",
+   "pk3": "And is that sorry, is that at group margin?   [low: ,(0.86)]",
+   "wv3": "And is that sorry? Is that at group margin?",
+   "qw3": "And is that sorry? Is that at group margin?"
   },
   "scores": {
    "wv3": [
     [
-     -2.68,
-     "The contract value is about 32 million dollars,"
+     -3.83,
+     "And is that, sorry, is that at group margin?"
     ],
     [
-     -9.53,
-     "The contract value is about 30 million dollars,"
+     -6.17,
+     "Is that, sorry, is that at group margin?"
     ],
     [
-     -11.53,
-     "The contract value is about 42 million dollars,"
-    ],
-    [
-     -12.61,
-     "The contract value is about USD 32 million,"
+     -8.11,
+     "Sorry, is that at group margin?"
     ]
    ],
-   "wtu": [
+   "qw3": [
     [
-     -2.7,
-     "The contract value is about 32 million dollars,"
+     -6.82,
+     "And is that, sorry, is that at group margin?"
     ],
     [
-     -9.51,
-     "The contract value is about 30 million dollars,"
+     -11.68,
+     "Sorry, is that at group margin?"
     ],
     [
-     -11.09,
-     "The contract value is about USD 32 million,"
-    ],
-    [
-     -11.86,
-     "The contract value is about 42 million dollars,"
+     -13.11,
+     "Is that, sorry, is that at group margin?"
     ]
    ]
   }
  },
- "fourth-quarter-overlap": {
+ "group-margin-whole": {
   "span": [
-   239.25,
-   243.35
+   239.2,
+   243.4
   ],
   "free": {
+   "co2": "And we expect to book it in the fourth quarter. Is that sorry? Is that at group margin?",
+   "pk3": "And we expect to book it in the fourth year.   [low: fo(0.89) ye(0.55) .(0.86)]",
    "wv3": "and we expect to book it in the fourth quarter. And is that sorry? Is that at group margin?",
-   "wtu": "and we expect to book it in the fourth quarter. And is that sorry? Is that at group margin?",
-   "pk2": "And we expect to book it in the form of a film.   [low: of(0.80) a(0.40) f(0.27) il(0.38) m(0.85) .(0.64)]",
-   "pk3": "And we expect to book it in the fourth. Is that sorry? Is that at group margin?   [low: fo(0.89) .(0.68) ?(0.87)]"
+   "qw3": "And we expect to book it in the fourth quarter. Is that sorry? Is that a group margin?"
   },
   "scores": {
    "wv3": [
     [
-     -3.33,
-     "and we expect to book it in the fourth quarter. Is that at group margin?"
+     -6.12,
+     "and we expect to book it in the fourth quarter. Sorry, is that at group margin?"
     ],
     [
-     -5.5,
+     -6.38,
      "and we expect to book it in the fourth quarter. And is that, sorry, is that at group margin?"
     ],
     [
-     -7.5,
+     -7.41,
      "and we expect to book it in the fourth quarter. Is that, sorry, is that at group margin?"
     ],
     [
-     -15.87,
+     -9.42,
+     "and we expect to book it in the fourth. And is that, sorry, is that at group margin?"
+    ],
+    [
+     -15.86,
      "and we expect to book it in the fourth year. Is that, sorry, is that at group margin?"
     ]
    ],
-   "wtu": [
+   "qw3": [
     [
-     -3.5,
+     -18.01,
+     "and we expect to book it in the fourth quarter. Sorry, is that at group margin?"
+    ],
+    [
+     -26.63,
+     "and we expect to book it in the fourth. And is that, sorry, is that at group margin?"
+    ],
+    [
+     -27.9,
      "and we expect to book it in the fourth quarter. And is that, sorry, is that at group margin?"
     ],
     [
-     -6.77,
+     -28.08,
      "and we expect to book it in the fourth quarter. Is that, sorry, is that at group margin?"
     ],
     [
-     -7.03,
-     "and we expect to book it in the fourth quarter. Is that at group margin?"
-    ],
-    [
-     -15.16,
+     -35.09,
      "and we expect to book it in the fourth year. Is that, sorry, is that at group margin?"
     ]
    ]
   }
  },
- "fourth-only": {
+ "next-report": {
   "span": [
-   239.25,
-   240.98
+   359.9,
+   365.1
   ],
   "free": {
-   "wv3": "and we expect to book it in the fourth.",
-   "wtu": "and we expect to book it in the fourth...",
-   "pk2": "And we expect to book it in the fourth.   [low: four(0.84) th(0.88) .(0.76)]",
-   "pk3": "And we expect to book it in the fourth.   [low: .(0.89)]"
-  },
-  "scores": {
-   "wv3": [
-    [
-     -0.45,
-     "and we expect to book it in the fourth quarter."
-    ],
-    [
-     -4.15,
-     "and we expect to book it in the fourth."
-    ],
-    [
-     -10.55,
-     "and we expect to book it in the fourth year."
-    ]
-   ],
-   "wtu": [
-    [
-     -0.83,
-     "and we expect to book it in the fourth quarter."
-    ],
-    [
-     -3.8,
-     "and we expect to book it in the fourth."
-    ],
-    [
-     -7.9,
-     "and we expect to book it in the fourth year."
-    ]
-   ]
-  }
- },
- "okay": {
-  "span": [
-   216.5,
-   217.4
-  ],
-  "free": {
-   "wv3": "Okay.",
-   "wtu": "Okay.",
-   "pk2": "Okay.",
-   "pk3": "Okay."
-  },
-  "scores": {
-   "wv3": [
-    [
-     -0.57,
-     "Okay."
-    ],
-    [
-     -10.93,
-     "Yes."
-    ],
-    [
-     -11.57,
-     "Right."
-    ],
-    [
-     -11.65,
-     "Great."
-    ]
-   ],
-   "wtu": [
-    [
-     -0.92,
-     "Okay."
-    ],
-    [
-     -10.47,
-     "Right."
-    ],
-    [
-     -11.05,
-     "Great."
-    ],
-    [
-     -11.13,
-     "Yes."
-    ]
-   ]
-  }
- },
- "organic": {
-  "span": [
-   297.2,
-   300.5
-  ],
-  "free": {
-   "wv3": "so organic growth was a little under 12%.",
-   "wtu": "so organic growth was a little under 12%.",
-   "pk2": "So organic growth was a little under twelve percent.",
-   "pk3": "So organic growth was a little under twelve percent."
-  },
-  "scores": {
-   "wv3": [
-    [
-     -0.4,
-     "so organic growth was a little under 12%."
-    ],
-    [
-     -7.74,
-     "so organic growth was a little over 12%."
-    ],
-    [
-     -11.57,
-     "so organic growth was a little under 20%."
-    ]
-   ],
-   "wtu": [
-    [
-     -0.73,
-     "so organic growth was a little under 12%."
-    ],
-    [
-     -7.99,
-     "so organic growth was a little over 12%."
-    ],
-    [
-     -9.84,
-     "so organic growth was a little under 20%."
-    ]
-   ]
-  }
- },
- "right": {
-  "span": [
-   304.0,
-   304.9
-  ],
-  "free": {
-   "wv3": "Right.",
-   "wtu": "Right.",
-   "pk2": "Right.",
-   "pk3": "Right."
-  },
-  "scores": {
-   "wv3": [
-    [
-     -0.28,
-     "Right."
-    ],
-    [
-     -7.99,
-     "Great."
-    ],
-    [
-     -8.27,
-     "Yes."
-    ],
-    [
-     -9.64,
-     "Okay."
-    ]
-   ],
-   "wtu": [
-    [
-     -0.35,
-     "Right."
-    ],
-    [
-     -7.46,
-     "Yes."
-    ],
-    [
-     -7.72,
-     "Okay."
-    ],
-    [
-     -7.84,
-     "Great."
-    ]
-   ]
-  }
- },
- "poland-risk": {
-  "span": [
-   327.4,
-   338.5
-  ],
-  "free": {
-   "wv3": "The scheme for district heating was confirmed in September and it runs until the end of 2029, so we do not see a risk for the projects in our backlog.",
-   "wtu": "The scheme for district heating was confirmed in September and it runs until the end of 2029, so we do not see a risk for the projects in our backlog.",
-   "pk2": "The scheme for district heating was confirmed in September, and it runs until the end of 2029, so we do not see a risk for the projects in our backlog.   [low: ,(0.89)]",
-   "pk3": "The scheme for district heating was confirmed in September, and it runs until the end of 2029, so we do not see a risk for the projects in our backlog."
-  },
-  "scores": {
-   "wv3": [
-    [
-     -1.74,
-     "The scheme for district heating was confirmed in September, and it runs until the end of 2029, so we do not see a risk for the projects in our backlog."
-    ],
-    [
-     -11.26,
-     "The scheme for district heating was confirmed in September, and it runs until the end of 2029, so we do see a risk for the projects in our backlog."
-    ]
-   ],
-   "wtu": [
-    [
-     -1.97,
-     "The scheme for district heating was confirmed in September, and it runs until the end of 2029, so we do not see a risk for the projects in our backlog."
-    ],
-    [
-     -9.88,
-     "The scheme for district heating was confirmed in September, and it runs until the end of 2029, so we do see a risk for the projects in our backlog."
-    ]
-   ]
-  }
- },
- "date": {
-  "span": [
-   359.8,
-   365.2
-  ],
-  "free": {
+   "co2": "And the next report for the fourth quarter is due on the ninth of February, 2027.",
+   "pk3": "And the next report for the fourth quarter is due on the ninth of february twenty twenty seven.",
    "wv3": "and the next report for the fourth quarter is due on the 9th of February 2027.",
-   "wtu": "and the next report for the fourth quarter is due on the 9th of February 2027.",
-   "pk2": "and the next report for the fourth quarter is due on the ninth of february twenty twenty seven.   [low: and(0.90)]",
-   "pk3": "And the next report for the fourth quarter is due on the ninth of february twenty twenty seven."
+   "qw3": "And the next report for the fourth quarter is due on the ninth of February, twenty twenty-seven."
   },
   "scores": {
    "wv3": [
     [
-     -4.39,
-     "and the next report, for the fourth quarter, is due on 9 February 2027."
+     -0.7,
+     "and the next report for the fourth quarter is due on 9 February 2027."
     ],
     [
-     -5.12,
-     "and the next report, for the fourth quarter, is due on the 9th of February 2027."
+     -2.12,
+     "and the next report for the fourth quarter is due on the 9th of February 2027."
     ]
    ],
-   "wtu": [
+   "qw3": [
     [
-     -5.32,
-     "and the next report, for the fourth quarter, is due on the 9th of February 2027."
+     -16.53,
+     "and the next report for the fourth quarter is due on the 9th of February 2027."
     ],
     [
-     -7.61,
-     "and the next report, for the fourth quarter, is due on 9 February 2027."
+     -26.66,
+     "and the next report for the fourth quarter is due on 9 February 2027."
     ]
    ]
   }
