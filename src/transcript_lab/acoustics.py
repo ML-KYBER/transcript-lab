@@ -10,7 +10,7 @@ def main(argv=None, prog=None):
     ap = argparse.ArgumentParser(prog=prog, description="Print energy, pitch and the leading voice per 20 ms, for "
                                  "syllables, overlaps and gaps.")
     ap.add_argument("work")
-    ap.add_argument("span", help="mm:ss.s-mm:ss.s, keep it short")
+    ap.add_argument("span", help="mm:ss.s-mm:ss.s")
     ap.add_argument("--step", type=float, default=0.02)
     a = ap.parse_args(argv)
     y = read_wav(a.work) * 32768.0

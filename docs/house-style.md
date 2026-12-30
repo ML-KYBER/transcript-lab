@@ -6,7 +6,7 @@ The transcript is clean verbatim: the speaker's own words, without the noise of 
 
 - Fillers: uh, um, er, and their cousins in other languages.
 - Stutters and restarts: "and we, we saw growth" becomes "and we saw growth".
-- Self-corrections: keep the corrected word, drop the slip and the "sorry". "A margin of 14, sorry, 15%" becomes "a margin of 15%". If the second try leaves out a word the sentence needs, keep that word: "And is that, sorry, is that at group margin?" becomes "And is that at group margin?".
+- Self-corrections: keep the corrected word, drop the slip and the "sorry". "A margin of 14, sorry, 15%" becomes "a margin of 15%". If the second try leaves out a word the sentence needs, or a first word such as "And" or "But", keep that word: "And is that, sorry, is that at group margin?" becomes "And is that at group margin?".
 
 ## What stays
 
@@ -17,6 +17,8 @@ The transcript is clean verbatim: the speaker's own words, without the noise of 
 ## Names and terms
 
 Names, product names and terms are fixed from the company's own material: the slides, the report, the website. A recogniser spells a name the way it sounds, and four recognisers often agree on the same wrong spelling.
+
+Hyphens, and words with two spellings such as "startup" and "start-up", follow the company's material too, or else most of the passes.
 
 ## Numbers and notation
 

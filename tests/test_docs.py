@@ -9,6 +9,7 @@ import pytest
 
 from conftest import ROOT, load_hygiene
 from transcript_lab.cli import COMMANDS, main
+from transcript_lab.passes import ORDER
 
 hygiene = load_hygiene()
 PAGES = [n for n in hygiene.tracked(ROOT) if n.endswith((".md", ".html"))]
@@ -146,6 +147,9 @@ def test_the_demo_page_tells_the_stored_job():
             f"{style['words_written_differently']} words in punctuation or capitals, and {style['paragraphs']['final']} paragraphs "
             f"where the key has {style['paragraphs']['key']}.",
         ],
+        "docs/limits.md": [
+            f"{found['asr']['audio_seconds'] / 60:.1f} minutes took {found['asr']['total']:.0f} seconds of model time",
+        ],
         "README.md": [
             f"the first pass is wrong in {first['wrong_places']} places. "
             f"In {first['where_another_pass_differs']} of them another pass differs",
@@ -203,6 +207,9 @@ def test_numbers_in_the_text_equal_the_benchmark():
             f"Qwen was right in {rate['scores_differ_qwen']} of those places, Whisper in {rate['scores_differ_whisper']}.",
             f"it wrote {names['right']['qw3-named']} of the {names['places']} names right, against {names['right']['qw3']} without.",
             f"{names['errors_in_all_words_with_the_names_given']} errors in all, against {found['models']['qw3']['errors']}.",
+        ],
+        "docs/limits.md": [
+            f"the {found['minutes']} minutes of the benchmark took {sum(found['models'][n]['seconds'] for n in ORDER)} seconds",
         ],
         "docs/steps.md": [
             f"right in {rate['most_passes_and_both_scores']} of such places, "

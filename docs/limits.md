@@ -5,15 +5,17 @@
 - Python 3.12 to 3.15, which uv gets by itself, and ffmpeg for the two model steps.
 - `tlab asr` and `tlab score` run the models with MLX and need an Apple Silicon Mac.
 - Every other command runs without MLX, on a work folder that already holds the passes.
-- Just under 10 GB of disk space for the four models, and a connection to download them on first use.
+- Just under 11 GB of disk space for the four models, about 6.5 GB of free memory, and a connection to download the models on first use.
 
 ## Speed
 
-The demo call lasts 6.1 minutes. The four passes took 63 seconds of model time on an Apple M4 Pro with 24 GB of memory, which would be about ten minutes per hour of audio. The seconds of each pass are the `secs` fields of `demo/job/work/pass_*.json`, added up in `demo/results.json`. Other machines will differ.
+An hour of audio takes about twelve minutes on an Apple M4 Pro with 24 GB of memory. The demo call of 6.1 minutes took 73 seconds of model time (`demo/results.json`), and the 63.5 minutes of the benchmark took 729 seconds (`bench/results.json`). Other machines will differ.
+
+Memory grows little with the length of a recording, because every model works through it in pieces. `tlab asr` used 6.0 GB at most on the demo call, and 6.4 GB on the stretches of the benchmark joined into one recording of an hour.
 
 ## Languages
 
-`--lang` goes to Whisper. Parakeet v2 is English only, so any other language gets three passes. Which languages Parakeet v3 and Whisper handle, and how well, is stated by their makers. The text normaliser is written with English in mind. Its spelling map and the way it reads `%` are English, and it drops "er" and "um" as fillers, which are ordinary words in Danish and German: in those languages the passes can differ over them without `compare` or `verify` saying so. `tlab docx --title` writes an English heading.
+`--lang` goes to every model except Parakeet, which finds the language itself. Cohere Transcribe knows 14: Arabic, Chinese, Dutch, English, French, German, Greek, Italian, Japanese, Korean, Polish, Portuguese, Spanish and Vietnamese. For any other language it is left out and you get three passes. Which languages the other models handle, and how well, is stated by their makers. The tool compares word by word, so it does not suit a language written without spaces, such as Chinese or Japanese. The text normaliser is written with English in mind. Its spelling map, the way it reads `%` and the way it reads numbers in words are English, and it drops "er" and "um" as fillers, which are ordinary words in Danish and German: in those languages the passes can differ over them without `compare` or `verify` saying so. `tlab docx --title` writes an English heading.
 
 ## Speakers
 

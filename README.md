@@ -24,7 +24,7 @@ This walks through a finished job: where four transcriptions of one call disagre
 
 ## Use it on your own recording
 
-You need an Apple Silicon Mac and just under 11 GB of space for the speech models, which are downloaded the first time.
+You need an Apple Silicon Mac with about 6.5 GB of free memory, and just under 11 GB of space for the speech models, which are downloaded the first time.
 
 ```
 brew install uv ffmpeg
@@ -38,7 +38,7 @@ Open a new Terminal window, so that it knows the new command, and give it a reco
 tlab asr call.mp3
 ```
 
-If you know the names in the call, add them: `tlab asr call.mp3 --prompt "names and terms from the call"`. The comparison below then shows you where a name was misheard.
+If you know the names in the call, add them: `tlab asr call.mp3 --prompt "names and terms from the call"`. The comparison below then shows you where a name was misheard. An hour of audio takes about twelve minutes on an Apple M4 Pro.
 
 This makes a folder `call-transcript` next to the recording. `draft.txt` in it is the first of the four transcriptions as plain text, unchecked. Then see where the others heard something else:
 

@@ -20,18 +20,19 @@ The recording as one channel, 16 kHz, 16-bit PCM. `tlab asr` makes it again on e
 
 ## pass_NAME.json
 
-`NAME` is `pk2`, `pk3`, `wv3` or `wtu`.
+`NAME` is `co2`, `pk3`, `wv3` or `qw3`.
 
 | Field | Content |
 |---|---|
 | `name` | the pass name |
 | `model` | the model repository it ran |
 | `lang` | the language code given to `asr` |
+| `prompt` | the names and terms from `--prompt`, for the two models that take them, else `null` |
 | `secs` | how long the pass took, model loading included |
 | `words` | list of `{w, s, e, p}`: word as written, start, end, confidence from 0 to 1 |
-| `sents` | list of `{s, e, text}`: sentences (Parakeet) or segments (Whisper) |
+| `sents` | list of `{s, e, text}`: sentences, or for Whisper its segments |
 
-For Parakeet, `p` is the confidence of the word's weakest token. For Whisper it is the word probability.
+`p` is the probability of the word's weakest token, and for Whisper that of the word. The times of `qw3` are borrowed from the other passes, see [how it works](how-it-works.md).
 
 ```json
 {"w": "Good", "s": 1.12, "e": 1.44, "p": 0.997}
@@ -65,16 +66,16 @@ A NumPy archive with 100 frames for every second of audio.
 
 ## regions.json
 
-`{ref, regions}`: the reference pass and every region of disagreement, including those not printed. It is rewritten on each run of `compare`.
+`{ref, regions}`: the reference pass and every region of disagreement, including those not printed. It is rewritten on each run of `compare`, and only a run with `--all` adds the places where the platform stands alone.
 
 | Field of a region | Content |
 |---|---|
 | `t` | time of the region in the reference pass |
 | `ref` | the reference's words, normalised |
 | `pre`, `post` | four reference words before and after |
-| `pk3`, `wv3`, `wtu` | what each other pass has there, empty for nothing. With another `--ref`, the keys change accordingly |
+| `pk3`, `wv3`, `qw3` | what each other pass has there, empty for nothing. With another `--ref`, the keys change accordingly |
 | `pl` | the platform's wording, only with `--platform` |
-| `differ` | the passes whose words are not the reference's; `pl` is only counted with `--all` |
+| `differ` | the passes whose words are not the reference's. A number in words counts as the same number in digits. `pl` is only counted with `--all` |
 
 ## The jobs file
 
@@ -82,8 +83,9 @@ A JSON list you write for `tlab score`.
 
 ```json
 [
-  {"id": "fourth-only", "span": "03:59.2-04:01.0", "prompt": "The sentence before the clip.",
-   "candidates": ["and we expect to book it in the fourth quarter.", "and we expect to book it in the fourth year."]}
+  {"id": "order-booking", "span": "03:55.0-04:00.8", "prompt": "Helena, will you take that?",
+   "candidates": ["Sure. The contract value is about 32 million dollars, and we expect to book it in the fourth quarter.",
+                  "Sure. The contract value is about 32 million dollars, and we expect to book it in the fourth year."]}
 ]
 ```
 
@@ -91,7 +93,7 @@ A JSON list you write for `tlab score`.
 |---|---|
 | `id` | your name for the dispute, unique in the file |
 | `span` | `mm:ss.s-mm:ss.s`, `h:mm:ss-h:mm:ss` or plain seconds `start-end`, 30 seconds at most. Instead of `span` you may give the numbers `start` and `end` |
-| `prompt` | optional: the text just before the clip |
+| `prompt` | optional: what was said just before the clip |
 | `candidates` | optional: the wordings to score |
 
 ## scores_NAME.json
@@ -102,7 +104,7 @@ A JSON list you write for `tlab score`.
 |---|---|
 | `span` | `[start, end]` |
 | `free` | map from pass name to the free transcription of the clip. A Parakeet text may end in `[low: ...]`, its doubtful tokens. Empty with `--no-free` |
-| `scores` | map from `wv3` and `wtu` to a list of `[log-likelihood, candidate]`, best first |
+| `scores` | map from `wv3` and `qw3` to a list of `[log-likelihood, candidate]`, best first |
 
 ## final.txt
 

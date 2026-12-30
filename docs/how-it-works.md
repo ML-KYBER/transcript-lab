@@ -4,26 +4,32 @@ A recogniser gives you one text and no sign of where it is wrong. Transcript Lab
 
 The commands, in the order of a job, are in [the steps](steps.md). The files they write are in [the data formats](data.md). This page explains what happens inside, with the names of the functions in `src/transcript_lab/`.
 
-## Four passes, two families
+## Four passes, four models
 
 `tlab asr` (`asr.py`) converts the recording to one channel at 16 kHz with ffmpeg (`to_wav`) and transcribes it four times.
 
-| Pass | Model | Family |
+| Pass | Model | Runs through |
 |---|---|---|
-| `pk2` | Parakeet TDT 0.6b v2, English only | Parakeet, through parakeet-mlx |
-| `pk3` | Parakeet TDT 0.6b v3 | Parakeet, through parakeet-mlx |
-| `wv3` | Whisper large-v3 | Whisper, through mlx-whisper |
-| `wtu` | Whisper large-v3 turbo | Whisper, through mlx-whisper |
+| `co2` | Cohere Transcribe 2.0, 14 languages | mlx-audio |
+| `pk3` | Parakeet TDT 0.6b v3 | parakeet-mlx |
+| `wv3` | Whisper large-v3 | mlx-whisper |
+| `qw3` | Qwen3-ASR 1.7B | mlx-audio |
 
-The two families are built differently and tend to fail in different ways. When passes from both arrive at the same words, that is evidence for those words. When they differ, that is a place to listen. Agreement is not proof: all four can spell a name the same wrong way (see [gotchas](gotchas.md)).
+The four come from four makers, are built differently and tend to fail in different ways. When they arrive at the same words, that is evidence for those words. When they differ, that is a place to listen. Agreement is not proof: all four can spell a name the same wrong way (see [gotchas](gotchas.md)). Why these four, with the measurements, is in [choosing the models](choosing-the-models.md).
 
-`run_parakeet` transcribes in chunks of 120 seconds with 15 seconds of overlap, so a long recording is handled piece by piece and a word cut at the end of one chunk is heard again in the next. Parakeet answers in tokens. The function joins tokens into words, and a word's confidence is that of its weakest token.
+`run_cohere` lets the model cut the recording at quiet points into stretches of 35 seconds at most. Cohere Transcribe is asked for every word, fillers included, and times each word itself, one stretch after the other, so that a long call needs no more memory than a short one. The word times make it the first pass: the speaker labels and the draft are built on its words. `cohere_reads` then has the model read its own text against the audio once more, which gives a probability for every token. A word's confidence is that of its weakest token.
+
+`run_parakeet` transcribes in chunks of 120 seconds with 15 seconds of overlap, so a long recording is handled piece by piece and a word cut at the end of one chunk is heard again in the next. Parakeet answers in tokens. The function joins tokens into words, and here too a word's confidence is that of its weakest token.
 
 `run_whisper` sets three things:
 
-- `word_timestamps=True`, because every later step works on word times.
+- `word_timestamps=True`, because the later steps work on word times.
 - `condition_on_previous_text=False`. Each window is transcribed without the text of the one before, which stops Whisper from looping on its own words. The price is that `--prompt` only reaches the first window.
-- `hallucination_silence_threshold=2.0` for large-v3 only. It tells mlx-whisper to skip silences longer than 2 seconds when it suspects that text was invented over them. Turbo runs without it.
+- `hallucination_silence_threshold=2.0`. It tells mlx-whisper to skip silences longer than 2 seconds when it suspects that text was invented over them.
+
+`run_qwen` works in stretches of about two minutes, cut at quiet points, and gives the names in `--prompt` to every one of them. With shorter stretches it made more errors and wrote words into silence and music. Qwen3-ASR writes text without word times. `borrow_times` gives each word the time of the same word in the first other pass that heard it there, and `fill_times` puts the few that are left between their neighbours. That is why Qwen runs last: in a folder without other passes its times are only rough. `qwen_reads` gives the confidence, as for Cohere.
+
+The models are loaded one after the other, never two at once, and MLX may keep at most half a gigabyte of memory it no longer uses (`require_mlx`).
 
 At the end `write_draft` puts the sentences of the first pass in `draft.txt`, one per line.
 
@@ -31,15 +37,17 @@ At the end `write_draft` puts the sentences of the first pass in `draft.txt`, on
 
 Every comparison goes through `passes.norm`. It lowers the case, drops most punctuation and the fillers in `FILLERS`, removes thousands separators, writes `%` as `percent`, drops `$`, splits hyphenated words and maps a few spellings in `CANON` onto one. So two passes do not differ over a comma, an "um" or "all right" against "alright". The text in the pass files is left as the model wrote it.
 
+Models also differ in how they write numbers, and Qwen and Parakeet can change from digits to words within one call. `passes.in_digits` reads "four hundred and twelve" as 412 and "the twenty-first" as the 21st. `compare` and `verify` ask it before they list a place, so a number in words is no disagreement.
+
 ## Finding the disputes
 
-`tlab compare` (`compare.py`) takes one pass as the reference, the first in the order `pk2`, `pk3`, `wv3`, `wtu` unless you give `--ref`.
+`tlab compare` (`compare.py`) takes one pass as the reference, the first in the order `co2`, `pk3`, `wv3`, `qw3` unless you give `--ref`.
 
 1. `passes.align` aligns every other pass to the reference, word by word, with `difflib.SequenceMatcher`.
 2. `disputed` marks each reference position where some pass is not equal to it, an insertion included. Marked positions that touch become one region.
 3. `bound` maps the start and end of a region back to each pass, so you see what that pass heard there.
 
-`differ` lists the passes whose words are not the reference's. Regions where fewer than two passes differ are not printed without `--all`, because a single dissenter is usually wrong. They are still in `regions.json`. If the reference is the one that is wrong, the other three differ from it and the region is printed.
+`differing` puts these together. `differ` lists the passes whose words are not the reference's, and a region where none is left, because they only write a number in another way, is dropped. Regions where fewer than two passes differ are not printed without `--all`, because a single dissenter is usually wrong. They are still in `regions.json`. If the reference is the one that is wrong, the other three differ from it and the region is printed. One kind of single dissenter is printed all the same: a pass that wrote a word from your `--prompt` where the reference has something else. Often that is a name the other passes misspell.
 
 A platform transcript given with `--platform` is read by `passes.platform_words` and shown as `pl`. It adds an opinion and never creates a region or counts in `differ`, unless you ask for `--all`: then the places where only the platform differs are listed too.
 
@@ -47,16 +55,17 @@ A platform transcript given with `--platform` is read by `passes.platform_words`
 
 `tlab score` (`score.py`) takes a list of clips, each with candidate wordings.
 
-First, all four models transcribe the clip on its own (`whisper_pass`, `parakeet_pass`). A short clip is a new question: the model is not carried along by the minutes before it. Whisper runs at temperature 0 and with your prompt. Parakeet takes no prompt, and its tokens with a confidence under 0.9 are listed after its text.
+First, all four models transcribe the clip on its own. A short clip is a new question: the model is not carried along by the minutes before it. Whisper runs at temperature 0, and Whisper and Qwen get your prompt. Cohere and Parakeet take none. Parakeet's tokens with a confidence under 0.9 are listed after its text.
 
-Then `whisper_pass` asks both Whisper models how likely each candidate is. It encodes the clip once. For each candidate it feeds the decoder the prompt as previous text (its last 200 tokens), then the candidate, then the end-of-text token, and adds up the log-probability of every one of those tokens. That sum is the log-likelihood. It is negative, and closer to zero is better.
+Then Whisper and Qwen are asked how likely each candidate is (`whisper_pass`, `qwen_pass`). Each encodes the clip once. For each candidate the decoder is given the prompt (for Whisper as previous text, its last 200 tokens, for Qwen as context), then the candidate, then the end-of-text token, and the log-probabilities of all tokens of the candidate and the end are added up. That sum is the log-likelihood. It is negative, and closer to zero is better.
 
 This is a different question from transcription. The model is not asked what it hears but which of your wordings fits the audio best, with the previous sentence as context.
 
 Read the result with care:
 
 - The sum covers every token. Keep candidates identical apart from the words in doubt.
-- A gap under about 1.5 is a close call. This is a rule of thumb, stated in the command's help. The code does not apply it.
+- The two models count in their own tokens. Compare the candidates within one model, never the numbers of one model with those of the other.
+- A gap under about 3 is a close call. This is a rule of thumb from [the benchmark](choosing-the-models.md), stated in the command's help. The command does not act on it.
 - A clip longer than 30 seconds, the length of Whisper's input window, is refused.
 - A model can prefer the wrong wording, above all where the recording holds no sound.
 
@@ -91,7 +100,7 @@ You write `final.txt`. No command writes it for you.
 `tlab verify` (`verify.py`) normalises your text, aligns it with every pass and prints three lists:
 
 - **Heard by no pass.** Either you corrected a name or a notation on purpose, or you typed something that was never said.
-- **Heard by both families and left out.** Words that one Parakeet pass and one Whisper pass (`pk2` and `wv3` by default, or `--pair`) both have at the same place, and you do not. This includes words you replaced. Each should be a filler, a restart, a self-correction or a deliberate fix.
+- **Heard by two passes and left out.** Words that the first two passes (or the two you name with `--pair`) both have at the same place, and you do not. This includes words you replaced. Each should be a filler, a restart, a self-correction or a deliberate fix.
 - **Backed by one pass only.** Your choice against three others, or a word only one pass caught.
 
 It checks words, not speakers, punctuation or paragraphs.
