@@ -58,6 +58,16 @@ def test_verify_needs_both_families(make_work, tmp_path):
         verify.main([str(make_work(pk2="good morning", pk3="good morning")), str(final)])
 
 
+def test_demo_walks_through_the_job_and_leaves_no_files(tmp_path, monkeypatch, capsys):
+    monkeypatch.chdir(tmp_path)
+    main(["demo"])
+    out = capsys.readouterr().out
+    assert [out.count(f"\ntlab {name}: ") for name in ("compare", "words", "acoustics", "verify")] == [1, 1, 1, 1]
+    assert "reference pk2, 855 words" in out
+    assert "851 words, 5 heard by no pass." in out
+    assert not list(tmp_path.iterdir())
+
+
 def forbidden(*args, **kwargs):
     raise AssertionError("a model was loaded")
 

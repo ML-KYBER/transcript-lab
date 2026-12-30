@@ -43,6 +43,11 @@ tlab = "transcript_lab.cli:main"
 [tool.hatch.build.targets.wheel]
 packages = ["src/transcript_lab"]
 
+[tool.hatch.build.targets.wheel.force-include]
+"demo/job/work" = "transcript_lab/assets/demo/job/work"
+"demo/job/final.txt" = "transcript_lab/assets/demo/job/final.txt"
+"demo/call/platform-transcript.docx" = "transcript_lab/assets/demo/call/platform-transcript.docx"
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
