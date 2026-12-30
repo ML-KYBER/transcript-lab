@@ -155,10 +155,12 @@ def bench(name="results"):
 
 def test_readme_table_equals_the_results():
     demo, real = results(), bench("finished")
-    assert table(["", "Length", "Words", "Errors in the draft", "Errors in the finished text"], "README.md") == [
-        ["Demo call", f"{demo['asr']['audio_seconds'] / 60:.0f} minutes", str(demo["key_words"]["clean"]),
-         str(demo["clean"]["co2"]["errors"]), str(demo["clean"]["final"]["errors"])],
-        ["Real call", f"{real['minutes']:.0f} minutes", f"{real['words']:,}", str(real["errors"]["co2"]), str(real["errors"]["finished"])]]
+    jobs = [("Real call", real["minutes"], real["words"], real["errors"]["co2"], real["errors"]["finished"]),
+            ("Demo call", demo["asr"]["audio_seconds"] / 60, demo["key_words"]["clean"],
+             demo["clean"]["co2"]["errors"], demo["clean"]["final"]["errors"])]
+    assert table(["", "Errors in the draft", "Errors in the finished text"], "README.md") == [
+        [f"{name}, {minutes:.0f} minutes", *(f"{percent(n, words)} of the words" if n else "none" for n in errors)]
+        for name, minutes, words, *errors in jobs]
 
 
 def test_the_real_call_is_told_as_counted():
@@ -169,11 +171,11 @@ def test_the_real_call_is_told_as_counted():
     said = {
         "docs/demo.md": [f"put {real['put_right']} of the draft's errors right and made {real['made']} new ones",
                          f"For {real['left_where_no_model_is_right']} of the {left} none of the four models has"],
+        "README.md": [f"Most of the {left} errors left in its {words:,} words"],
         "docs/limits.md": [f"still had {left} errors in {words:,} words"],
         "CHANGELOG.md": [f"{left} errors were left in {words:,} words, of {errors['co2']} in the draft"],
     }
     assert not [(page, text) for page, texts in said.items() for text in texts if text not in read(page)]
-    assert "In half of what is left, none of the four models" in read("README.md") and 2 * real["left_where_no_model_is_right"] == left
 
 
 CHOOSING = "docs/choosing-the-models.md"

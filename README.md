@@ -88,15 +88,15 @@ No comparison finds everything. At 02:49 of the demo call a noise gate cut the f
 
 ## How good is it
 
-Two jobs were done with only the manual and the material a real job would have. The operator was a language model, not a person, and it could not listen: it read what the tool prints.
+The draft is what the tool writes by itself. The finished text is that draft after the doubtful places were settled. In these two jobs a language model did that, with only the manual and the material a real job would have. It could not listen: it read what the tool prints.
 
-| | Length | Words | Errors in the draft | Errors in the finished text |
-|---|---:|---:|---:|---:|
-| Demo call | 6 minutes | 851 | 19 | 0 |
-| Real call | 15 minutes | 1,721 | 77 | 38 |
+| | Errors in the draft | Errors in the finished text |
+|---|---:|---:|
+| Real call, 15 minutes | 4.5% of the words | 2.2% of the words |
+| Demo call, 6 minutes | 2.2% of the words | none |
 
-- The demo call is short, clean and synthetic, and the company's fact sheet was there. No errors there is not a promise.
-- The real call is from a public set of earnings calls whose text was corrected by hand. There was no material with it, and every word had to stay, slips and repeats included. In half of what is left, none of the four models has the words of the corrected text, and that text has mistakes of its own.
+- **The real call** is from a public set of earnings calls whose text was corrected by hand. The speakers are on the phone, and there was no material with it. The count is strict: every small word, slip and repeat has to be the same. Most of the 38 errors left in its 1,721 words are of that kind, such as "these" for "this". No name and no figure is wrong, and in a few places it is the corrected text that looks wrong.
+- **The demo call** is short, clean and synthetic, and the company's fact sheet was there. No errors there is not a promise.
 
 The numbers come from [`demo/score.py`](demo/score.py) and [`bench/finished.py`](bench/finished.py). [The demo's write-up](docs/demo.md) goes through both jobs, and there is [a silent film of about a minute](docs/films/walkthrough.mp4). [`demo/`](demo/) holds the recording, the job and the answer key.
 
