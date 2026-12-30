@@ -19,7 +19,7 @@ import numpy as np
 from matplotlib.patches import Circle, FancyArrowPatch, FancyBboxPatch, Rectangle
 from PIL import Image, ImageDraw, ImageFont
 
-from transcript_lab.passes import load_all, norm, ts
+from transcript_lab.passes import ORDER, load_all, norm, ts
 
 ROOT = Path(__file__).resolve().parent.parent
 DEMO = ROOT / "demo"
@@ -103,7 +103,7 @@ class Canvas:
 def pipeline(theme, colours):
     steps = [
         ("in", "The recording", None),
-        ("tool", "Four passes, two model families", "tlab asr"),
+        ("tool", "Four passes with four models", "tlab asr"),
         ("tool", "Who speaks", "tlab speakers"),
         ("tool", "Where the passes disagree", "tlab compare"),
         ("tool", "Score each dispute against the audio", "tlab score"),
@@ -138,7 +138,7 @@ def pipeline(theme, colours):
 
 
 def pipeline_wide(theme, colours):
-    labels = read(DEMO / "results.json")["labels"]
+    models = [("Cohere", "Transcribe 2.0"), ("Parakeet", "v3"), ("Whisper", "large-v3"), ("Qwen3-ASR", "1.7B")]
     cv = Canvas(474, colours, WIDE)
 
     def box(x, y, w, h, lines, kind="tool"):
@@ -162,11 +162,8 @@ def pipeline_wide(theme, colours):
     cv.arrow((118, mid), (134, mid))
     cv.text(214, 78, "Four passes", 17, bold=True, ha="center")
     cv.text(214, 100, "tlab asr", 15, colour="accent", mono=True, ha="center")
-    for top, family, keys in ((116, "Parakeet", ("pk2", "pk3")), (260, "Whisper", ("wv3", "wtu"))):
-        cv.rect(136, top, 156, 122, edge="muted", lw=1.5, radius=10)
-        cv.text(214, top + 24, f"{family} family", 15, colour="muted", ha="center")
-        for i, key in enumerate(keys):
-            box(144, top + 34 + i * 42, 140, 36, [(labels[key].replace(f"{family} ", ""), "plain")])
+    for i, lines in enumerate(models):
+        box(136, 116 + i * 68, 156, 60, [(line, "plain") for line in lines])
     cv.arrow((294, mid), (312, mid))
     cv.text(421, 78, "The evidence", 17, bold=True, ha="center")
     steps = [("Who speaks", ["tlab speakers"]), ("Where they disagree", ["tlab compare"]), ("Score against audio", ["tlab score"]),
@@ -311,11 +308,22 @@ def clock(t):
     return ts(t).split(".")[0]
 
 
+def scored_pairs(one, other):
+    found = []
+    for path in sorted(WORK.glob("scores_jobs*.json")):
+        for job in read(path).values():
+            tables = {model: {text: p for p, text in rows} for model, rows in job["scores"].items()}
+            text = next((t for t in tables["wv3"] if one in t and t.replace(one, other) in tables["wv3"]), None)
+            if text:
+                found.append((job["span"], {m: (t[text], t[text.replace(one, other)]) for m, t in tables.items()}))
+    return sorted(found, key=lambda x: x[0][1])
+
+
 def gate_data():
-    line = next(x for x in read(DEMO / "key" / "timeline.json")["lines"] if x.get("trap") == "gate")
+    key = read(DEMO / "key" / "timeline.json")
+    line = next(x for x in key["lines"] if x.get("trap") == "gate")
     said = norm(line["spoken"])[0]
-    job = read(WORK / "scores_jobs-2.json")["guidance-short"]
-    start, end = job["span"][0], job["span"][1] + 0.2
+    start, end = key["planted_gate"][0][0] - 1.75, key["planted_gate"][0][1] + 0.8
     passes = load_all(WORK)
     heard = {}
     for name, words in passes.items():
@@ -326,15 +334,14 @@ def gate_data():
     gap0, gap1 = longest_silence(a, rate, start, end)
     title = f"All {count} passes hear “{common}”" if count == len(heard) else f"{count} of {len(heard)} passes hear “{common}”"
     words = []
-    for w in passes["pk2"]:
+    for w in passes[ORDER[0]]:
         if start <= w["s"] and w["e"] <= end + 0.1:
             if words and (w["s"] < gap0) == (words[-1][1] < gap0):
                 words[-1] = [f"{words[-1][0]} {w['raw']}", words[-1][1], w["e"]]
             else:
                 words.append([w["raw"], w["s"], w["e"]])
-    scored = {}
-    for model in ("wv3", "wtu"):
-        scored[model] = {norm(c)[-1]: p for p, c in job["scores"][model]}
+    _, tables = next(x for x in scored_pairs(" changed", " unchanged") if x[0][0] < start)
+    scored = {model: dict(zip(("changed", "unchanged"), pair, strict=True)) for model, pair in tables.items()}
     return title, said, a[int(start * rate):int(end * rate)].astype(float), start, end, gap0, gap1, words, scored
 
 
@@ -372,18 +379,17 @@ def gate(theme, colours, wide=False):
         cv.line([px(s), px(e) - 3], [top + height + 10] * 2, "muted", 4)
         cv.text(min(max((px(s) + px(e)) / 2, x0 + half), x1 - half), top + height + (34 if wide else 44), label,
                 18 if wide else 23, ha="center")
-    cv.text(x0, 322 if wide else 458, "Words and times as Parakeet v2 wrote them", small, colour="muted")
+    cv.text(x0, 322 if wide else 458, "Words and times as Cohere Transcribe wrote them", small, colour="muted")
     y = 340 if wide else 494
     cv.line([x0, x1], [y, y], "rule", 2)
     cv.text(x0, y + (34 if wide else 38), "Score against the audio", 19 if wide else 26, bold=True)
     cv.text(x0, y + (60 if wide else 70), "Log-likelihood: closer to zero is better", small, colour="muted")
     if wide:
-        columns = [(700, "wv3", "Whisper large-v3"), (880, "wtu", "Whisper turbo")]
+        columns = [(700, "wv3", "Whisper"), (880, "qw3", "Qwen")]
         word_x, note_x, heads, first, step, size, box = 390, 516, y + 28, y + 64, 36, 19, (120, 30, 22)
     else:
-        columns = [(470, "wv3", "large-v3"), (650, "wtu", "turbo")]
+        columns = [(470, "wv3", "Whisper"), (650, "qw3", "Qwen")]
         word_x, note_x, heads, first, step, size, box = x0, 224, y + 140, y + 188, 46, 27, (140, 42, 31)
-        cv.text(560, y + 112, "Whisper", 22, colour="muted", ha="center")
     for x, _, label in columns:
         cv.text(x, heads, label, small, colour="muted", ha="center")
     for row, word in enumerate(("changed", "unchanged")):
@@ -401,19 +407,17 @@ def gate(theme, colours, wide=False):
 
 
 def dispute(theme, colours, wide=False):
-    scores = read(WORK / "scores_jobs.json")
-    clips = [("fourth-only", "Clip ends as the second voice starts"), ("fourth-quarter-overlap", "Clip with both voices")]
-    models = [("wv3", "Whisper large-v3"), ("wtu", "Whisper turbo")]
-    data = {}
-    for clip, _ in clips:
-        for model, _ in models:
-            table = {c: p for p, c in scores[clip]["scores"][model]}
-            year = next(c for c in table if "fourth year" in c and c.replace("fourth year", "fourth quarter") in table)
-            data[clip, model, "quarter"], data[clip, model, "year"] = table[year.replace("fourth year", "fourth quarter")], table[year]
+    second = next(x["start"] for x in read(DEMO / "key" / "timeline.json")["lines"] if x.get("trap") == "overlap")
+    fitting = scored_pairs("fourth quarter", "fourth year")
+    clips = [(span, tables, "Clip ends as the second voice starts" if span[1] < second + 0.6 else "Clip with both voices")
+             for span, tables in (fitting[0], fitting[-1])]
+    models = [("wv3", "Whisper large-v3"), ("qw3", "Qwen3-ASR 1.7B")]
+    data = {(k, model, w): value for k, (_, tables, _) in enumerate(clips) for model, _ in models
+            for w, value in zip(("quarter", "year"), tables[model], strict=True)}
     low = int(np.floor(min(data.values()) / 4) * 4)
-    wins = all(data[c, m, "quarter"] > data[c, m, "year"] for c, _ in clips for m, _ in models)
+    wins = all(data[k, m, "quarter"] > data[k, m, "year"] for k in range(len(clips)) for m, _ in models)
     title = "“Fourth quarter” beats “fourth year”" if wins else "“Fourth quarter” against “fourth year”"
-    at = clock(scores["fourth-only"]["span"][1])
+    at = clock(clips[0][0][1])
     width = WIDE if wide else WIDTH
     cv = Canvas(394 if wide else 814, colours, width)
     cv.text(24, 34 if wide else 42, title, 24 if wide else 31, bold=True)
@@ -448,13 +452,13 @@ def dispute(theme, colours, wide=False):
             cv.text(x, axis + (24 if wide else 34), str(v), 15 if wide else 22, colour="muted", ha="center")
 
     if wide:
-        for (x0, x1, left), (clip, label) in zip(((52, 462, 24), (540, 950, 512)), clips, strict=True):
-            panel(x0, x1, left, 104, clip, label)
+        for k, ((x0, x1, left), (*_, label)) in enumerate(zip(((52, 462, 24), (540, 950, 512)), clips, strict=True)):
+            panel(x0, x1, left, 104, k, label)
             scale(x0, x1, 316)
         cv.text(WIDE - 24, 376, "Closer to zero is better →", 16, bold=True, ha="right")
     else:
-        for y, (clip, label) in zip((184, 468), clips, strict=True):
-            panel(60, WIDTH - 60, 24, y, clip, label)
+        for k, (y, (*_, label)) in enumerate(zip((184, 468), clips, strict=True)):
+            panel(60, WIDTH - 60, 24, y, k, label)
         scale(60, WIDTH - 60, 732)
         cv.text(WIDTH - 24, 804, "Closer to zero is better →", 23, bold=True, ha="right")
     return cv.save("dispute-wide" if wide else "dispute", theme, "png")
@@ -463,13 +467,12 @@ def dispute(theme, colours, wide=False):
 def errors(theme, colours):
     results = read(DEMO / "results.json")
     clean, labels = results["clean"], results["labels"]
-    passes = ["pk2", "pk3", "wv3", "wtu"]
     rates = {k: clean[k]["wer"] * 100 for k in clean}
     top_rate = max(rates.values())
     cv = Canvas(800, colours)
     x0, x1 = 24, WIDTH - 130
     cv.text(x0, 42, "Word errors against the clean transcript", 29, bold=True)
-    low, high = min(rates[p] for p in passes), max(rates[p] for p in passes)
+    low, high = min(rates[p] for p in ORDER), max(rates[p] for p in ORDER)
     cv.text(x0, 80, f"Single passes {low:.1f} to {high:.1f}%, finished {rates['final']:.1f}%", 25)
 
     def bar(y, key, fill, edge="none"):
@@ -481,7 +484,7 @@ def errors(theme, colours):
         cv.text(x0 + width + 14, y + 37, f"{rates[key]:.1f}%", 26, bold=True)
 
     y = 134
-    for key in passes:
+    for key in ORDER:
         bar(y, key, "muted")
         y += 76
     bar(y, "final", "accent")
@@ -501,12 +504,11 @@ def errors(theme, colours):
 def errors_wide(theme, colours):
     results = read(DEMO / "results.json")
     clean, labels = results["clean"], results["labels"]
-    passes = ["pk2", "pk3", "wv3", "wtu"]
     rates = {k: clean[k]["wer"] * 100 for k in clean}
     top_rate = max(rates.values())
     cv = Canvas(466, colours, WIDE)
     x0, x1 = 230, WIDE - 90
-    low, high = min(rates[p] for p in passes), max(rates[p] for p in passes)
+    low, high = min(rates[p] for p in ORDER), max(rates[p] for p in ORDER)
     cv.text(24, 34, "Word errors against the clean transcript", 24, bold=True)
     cv.text(24, 62, f"Single passes {low:.1f} to {high:.1f}%, finished {rates['final']:.1f}%", 18)
     cv.text(WIDE - 24, 62, f"Synthetic call, {results['key_words']['clean']} words.", 15, colour="muted", ha="right")
@@ -520,7 +522,7 @@ def errors_wide(theme, colours):
         cv.text(x0 + length + 12, y + 21, f"{rates[key]:.1f}%", 19, bold=True)
 
     y = 86
-    for key in passes:
+    for key in ORDER:
         bar(y, key, "muted")
         y += 44
     bar(y, "final", "accent")
