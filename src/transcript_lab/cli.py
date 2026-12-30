@@ -7,7 +7,7 @@ from . import __version__
 
 COMMANDS = {
     "demo": "walk through a finished job, no models needed",
-    "asr": "transcribe a recording four times with two model families",
+    "asr": "transcribe a recording with four speech models",
     "text": "print the text of a platform transcript (.docx)",
     "speakers": "train a voice model per speaker and label every word",
     "compare": "list the regions where the passes disagree",

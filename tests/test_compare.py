@@ -36,15 +36,27 @@ def regions(work):
 
 
 def test_word_added_after_the_last_reference_word_is_shown(make_work, capsys):
-    work = make_work(pk2="we are done", pk3="we are done now", wv3="we are done now", wtu="we are done")
+    work = make_work(co2="we are done", pk3="we are done now", wv3="we are done now", qw3="we are done")
     compare.main([str(work)])
     assert "pk3/wv3: now" in capsys.readouterr().out
     assert regions(work)[0]["pk3"] == "now"
 
 
+def test_a_given_name_is_shown_even_if_one_pass_wrote_it(make_work, capsys):
+    work = make_work(co2="the plant in olborg grew fast", pk3="the plant in olborg grew fast",
+                     wv3="the plant in olborg grew fast", qw3="the plant in aalborg grew vast")
+    compare.main([str(work)])
+    assert "aalborg" not in capsys.readouterr().out
+    path = work / "pass_qw3.json"
+    path.write_text(json.dumps(json.loads(path.read_text(encoding="utf8")) | {"prompt": "Aalborg, Gdansk"}), encoding="utf8")
+    compare.main([str(work)])
+    assert "[qw3] ...the plant in [olborg] grew fast...  -> qw3: aalborg" in (out := capsys.readouterr().out)
+    assert "vast" not in out
+
+
 def test_only_the_platform_differs(make_work, tmp_path, capsys):
-    work = make_work(pk2="the margin is unchanged today", pk3="the margin is unchanged today",
-                     wv3="the margin is unchanged today", wtu="the margin is unchanged today")
+    work = make_work(co2="the margin is unchanged today", pk3="the margin is unchanged today",
+                     wv3="the margin is unchanged today", qw3="the margin is unchanged today")
     docx = str(write_docx(tmp_path / "p.docx", [paragraph("The margin is changed today.")]))
     compare.main([str(work), "--platform", docx])
     assert regions(work) == []
@@ -57,5 +69,5 @@ def test_only_the_platform_differs(make_work, tmp_path, capsys):
 
 
 def test_a_reference_that_is_not_there(make_work):
-    with pytest.raises(SystemExit, match="there is no pass wv9, only pk2, wv3"):
-        compare.main([str(make_work(pk2="we are done", wv3="we are done")), "--ref", "wv9"])
+    with pytest.raises(SystemExit, match="there is no pass wv9, only co2, wv3"):
+        compare.main([str(make_work(co2="we are done", wv3="we are done")), "--ref", "wv9"])

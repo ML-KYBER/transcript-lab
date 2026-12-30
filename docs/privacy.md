@@ -8,7 +8,11 @@ Give `tlab asr` a local file. The path is passed to ffmpeg as it is, and ffmpeg 
 
 ## Model downloads
 
-The models are downloaded from Hugging Face on first use and cached on your machine. That is done by the model libraries, not by this code. They contact the hub again on later runs, to check the cached files. To stop that once the models are there:
+The models are downloaded from Hugging Face on first use and cached on your machine. That is done by the model libraries, not by this code. They contact the hub again on later runs, to check the cached files.
+
+Cohere Transcribe and Qwen3-ASR are fetched at one fixed version each, the one that was measured. For Qwen that is a safeguard as well: the library that runs it would also run Python code from the model's folder. The fixed version holds none, and a later one is never fetched.
+
+To keep the libraries from contacting the hub once the models are there:
 
 ```
 export HF_HUB_OFFLINE=1
@@ -28,5 +32,5 @@ Treat the folder, `final.txt` and the Word file as you treat the recording. Dele
 ## Three places that are easy to miss
 
 - An AI that writes the final text for you reads the transcripts. If it runs online, that text leaves your machine.
-- `tlab score` writes each clip to a temporary file for the Parakeet models, in the system's temporary directory, and deletes it when the pass is done. If the run is broken off, the file may stay behind.
+- `tlab score` writes each clip to a temporary file for Parakeet, in the system's temporary directory, and deletes it when the pass is done. If the run is broken off, the file may stay behind.
 - `tlab docx --template FILE` copies everything in the template except the body, so its document properties, header, footer and any comments go into your new file. Check them before you send it. The built-in template has no author.

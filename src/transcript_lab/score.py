@@ -7,14 +7,18 @@ import wave
 
 import numpy as np
 
+from .models import MODELS, cut, for_language, load_audio_model, logprobs, qwen_reads
 from .passes import SR, inside, read_wav, require_mlx, window
-
-WHISPER = {"wv3": "mlx-community/whisper-large-v3-mlx", "wtu": "mlx-community/whisper-large-v3-turbo"}
-PARAKEET = {"pk2": "mlx-community/parakeet-tdt-0.6b-v2", "pk3": "mlx-community/parakeet-tdt-0.6b-v3"}
 
 
 def span_of(j):
     return window(j["span"]) if "span" in j else (j["start"], j["end"])
+
+
+def cohere_pass(repo, audio, jobs, lang, res):
+    model = load_audio_model(repo)
+    for j in jobs:
+        res[j["id"]]["free"]["co2"] = model.generate(cut(audio, *span_of(j)), language=lang).text.strip()
 
 
 def whisper_pass(repo, audio, jobs, lang, res, free):
@@ -25,10 +29,8 @@ def whisper_pass(repo, audio, jobs, lang, res, free):
     from mlx_whisper.transcribe import ModelHolder
     model = ModelHolder.get_model(repo, mx.float16)
     tok = get_tokenizer(model.is_multilingual, num_languages=model.num_languages, language=lang, task="transcribe")
-    name = [k for k, v in WHISPER.items() if v == repo][0]
     for j in jobs:
-        s0, s1 = span_of(j)
-        seg = audio[int(s0 * SR):int(s1 * SR)]
+        seg = cut(audio, *span_of(j))
         mel = pad_or_trim(log_mel_spectrogram(seg, n_mels=model.dims.n_mels, padding=N_SAMPLES), N_FRAMES, axis=-2)
         feats = model.embed_audio(mel.astype(mx.float16)[None])
         prefix = ([tok.sot_prev] + tok.encode(" " + j["prompt"].strip())[-200:]) if j.get("prompt") else []
@@ -37,32 +39,41 @@ def whisper_pass(repo, audio, jobs, lang, res, free):
         if free:
             d = mlx_whisper.transcribe(seg, path_or_hf_repo=repo, language=lang, condition_on_previous_text=False,
                                        initial_prompt=j.get("prompt") or None, temperature=0.0)
-            r["free"][name] = d["text"].strip()
+            r["free"]["wv3"] = d["text"].strip()
         sc = []
         for c in j.get("candidates", []):
             ct = tok.encode(" " + c.strip()) + [tok.eot]
-            logits = model.logits(mx.array([prefix + ct]), feats)[0].astype(mx.float32)
-            lp = np.array(logits - mx.logsumexp(logits, axis=-1, keepdims=True))
-            idx = np.arange(len(prefix) - 1, len(prefix) - 1 + len(ct))
-            sc.append((round(float(lp[idx, ct].sum()), 2), c))
-        r["scores"][name] = sorted(sc, reverse=True)
+            lp = logprobs(model.logits(mx.array([prefix + ct]), feats), len(prefix), ct)
+            sc.append((round(float(lp.sum()), 2), c))
+        r["scores"]["wv3"] = sorted(sc, reverse=True)
+    ModelHolder.model = None
 
 
-def parakeet_pass(repo, audio, jobs, res, name):
+def qwen_pass(repo, audio, jobs, lang, res, free):
+    model = load_audio_model(repo)
+    for j in jobs:
+        seg, prompt, texts = cut(audio, *span_of(j)), j.get("prompt"), j.get("candidates", [])
+        r = res[j["id"]]
+        if free:
+            r["free"]["qw3"] = model.generate(seg, language=lang, system_prompt=prompt, max_tokens=600).text.strip()
+        reads = qwen_reads(model, seg, lang, prompt, [c.strip() for c in texts])
+        r["scores"]["qw3"] = sorted([(round(float(lp.sum()), 2), c) for (_, lp), c in zip(reads, texts, strict=True)], reverse=True)
+
+
+def parakeet_pass(repo, audio, jobs, res):
     from parakeet_mlx import from_pretrained
     m = from_pretrained(repo)
     with tempfile.TemporaryDirectory() as tmp:
         fn = os.path.join(tmp, "clip.wav")
         for j in jobs:
-            s0, s1 = span_of(j)
             with wave.open(fn, "w") as o:
                 o.setnchannels(1)
                 o.setsampwidth(2)
                 o.setframerate(SR)
-                o.writeframes((audio[int(s0 * SR):int(s1 * SR)] * 32768).astype(np.int16).tobytes())
+                o.writeframes((cut(audio, *span_of(j)) * 32768).astype(np.int16).tobytes())
             r = m.transcribe(fn)
             low = [f"{t.text.strip()}({t.confidence:.2f})" for s in r.sentences for t in s.tokens if t.confidence < 0.9]
-            res[j["id"]]["free"][name] = r.text.strip() + (f"   [low: {' '.join(low)}]" if low else "")
+            res[j["id"]]["free"]["pk3"] = r.text.strip() + (f"   [low: {' '.join(low)}]" if low else "")
 
 
 def report(jobs, res):
@@ -78,8 +89,8 @@ def report(jobs, res):
 
 def main(argv=None, prog=None):
     ap = argparse.ArgumentParser(prog=prog, description="For each disputed clip: the free transcription by all four "
-                                 "models, then the log-likelihood of each candidate wording under both Whisper "
-                                 "models. Higher wins; a gap under about 1.5 is a close call.")
+                                 "models, then the log-likelihood of each candidate wording under Whisper and "
+                                 "Qwen. Higher wins; a gap under about 3 is a close call.")
     ap.add_argument("work")
     ap.add_argument("jobs", help='JSON list: {"id", "span": "mm:ss.s-mm:ss.s", "prompt": "...", "candidates": [...]}')
     ap.add_argument("--lang", default="en")
@@ -97,13 +108,12 @@ def main(argv=None, prog=None):
     if len({j["id"] for j in jobs}) < len(jobs):
         sys.exit("two jobs have the same id")
     res = {j["id"]: {"span": span_of(j), "free": {}, "scores": {}} for j in jobs}
-    for repo in WHISPER.values():
-        whisper_pass(repo, audio, jobs, a.lang, res, not a.no_free)
     if not a.no_free:
-        for name, repo in PARAKEET.items():
-            if name == "pk2" and a.lang != "en":
-                continue
-            parakeet_pass(repo, audio, jobs, res, name)
+        if "co2" in for_language(a.lang):
+            cohere_pass(MODELS["co2"], audio, jobs, a.lang, res)
+        parakeet_pass(MODELS["pk3"], audio, jobs, res)
+    whisper_pass(MODELS["wv3"], audio, jobs, a.lang, res, not a.no_free)
+    qwen_pass(MODELS["qw3"], audio, jobs, a.lang, res, not a.no_free)
     report(jobs, res)
     out = os.path.join(a.work, "scores_" + os.path.splitext(os.path.basename(a.jobs))[0] + ".json")
     json.dump(res, open(out, "w", encoding="utf8"), ensure_ascii=False, indent=1)

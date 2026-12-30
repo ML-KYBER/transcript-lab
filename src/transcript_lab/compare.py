@@ -4,7 +4,7 @@ import os
 import sys
 from collections import Counter
 
-from .passes import align, load_all, names, platform_words, ts, window
+from .passes import align, given_words, load_all, names, platform_words, ts, window
 
 
 def bound(oc, x, side):
@@ -48,7 +48,8 @@ def disputed(ops, asr, size):
 
 def main(argv=None, prog=None):
     ap = argparse.ArgumentParser(prog=prog, description="List every region where the passes disagree, with the "
-                                 "passes that differ. Writes WORK/regions.json.")
+                                 "passes that differ. A name from the --prompt of tlab asr is listed even if only one "
+                                 "pass wrote it. Writes WORK/regions.json.")
     ap.add_argument("work")
     ap.add_argument("--ref", default=None, help="the pass the others are aligned to, default the first")
     ap.add_argument("--platform", default=None, help="the platform's .docx, shown as an extra opinion (pl)")
@@ -64,7 +65,7 @@ def main(argv=None, prog=None):
         P["pl"] = platform_words(a.platform)
     voters = [n for n in P if a.all or n != "pl"]
     ops = {n: align(ref, h) for n, h in P.items()}
-    N = len(ref)
+    N, given = len(ref), given_words(a.work)
     lo, hi = window(a.span) if a.span else (0, 1e9)
     out, cnt = [], Counter()
     for s, e in disputed(ops, voters, N):
@@ -77,7 +78,8 @@ def main(argv=None, prog=None):
         out.append(r)
         key = "+".join(r["differ"])
         cnt[key] += 1
-        if not (lo <= t0 < hi) or (len(r["differ"]) < 2 and not a.all):
+        named = any(given & set(r[n].split()) - set(r["ref"].split()) for n in r["differ"])
+        if not (lo <= t0 < hi) or (len(r["differ"]) < 2 and not named and not a.all):
             continue
         alts = {}
         for n in P:

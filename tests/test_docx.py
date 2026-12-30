@@ -18,7 +18,7 @@ def test_mmss():
 
 @pytest.fixture
 def job(make_work, tmp_path):
-    work = make_work(pk2="good morning everyone thank you")
+    work = make_work(co2="good morning everyone thank you")
     final = tmp_path / "final.txt"
     final.write_text("# Ada One\nGood morning, everyone.\n\n# Bo Two\nThank you.\n", encoding="utf8")
     return [str(work), str(final), str(tmp_path / "out.docx")]

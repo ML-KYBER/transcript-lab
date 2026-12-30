@@ -11,7 +11,6 @@
 | Interjection | A short remark by another speaker inside a turn, such as "Right." |
 | Log-likelihood | The sum of the log-probabilities a model gives each token of a candidate, given the audio. Closer to zero is better. |
 | Margin | How far the best voice model leads the second for a word. |
-| Model family | Models built the same way. Here Parakeet and Whisper. |
 | Noise gate | A filter that cuts the signal below a level, sometimes taking soft syllables with it. |
 | Operator | Whoever does the job: runs the commands, settles the disputes and writes the final text. |
 | Pass | One transcription of the whole recording by one model. |

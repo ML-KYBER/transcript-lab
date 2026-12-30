@@ -52,11 +52,20 @@ def test_asr_names_the_file_ffmpeg_could_not_read(tmp_path, monkeypatch):
         asr.to_wav("call.mp3", tmp_path)
 
 
-def test_verify_needs_both_families(make_work, tmp_path):
+def test_verify_needs_two_passes(make_work, tmp_path):
     final = tmp_path / "final.txt"
     final.write_text("# Ada One\nGood morning.\n", encoding="utf8")
-    with pytest.raises(SystemExit, match="one Parakeet and one Whisper pass, and there is only pk2, pk3"):
-        verify.main([str(make_work(pk2="good morning", pk3="good morning")), str(final)])
+    with pytest.raises(SystemExit, match="needs two passes to compare, and there is only co2"):
+        verify.main([str(make_work(co2="good morning")), str(final)])
+
+
+def test_verify_lists_what_the_first_two_passes_heard(make_work, tmp_path, capsys):
+    final = tmp_path / "final.txt"
+    final.write_text("# Ada One\nWe do see a risk.\n", encoding="utf8")
+    said = "we do not see a risk"
+    verify.main([str(make_work(co2=said, pk3=said, wv3="we do see a risk", qw3=said)), str(final)])
+    assert "heard by both co2 and pk3 but left out" in (out := capsys.readouterr().out)
+    assert "...we do [-not] see a risk..." in out
 
 
 def test_demo_walks_through_the_job_and_leaves_no_files(tmp_path, monkeypatch, capsys):
@@ -64,8 +73,8 @@ def test_demo_walks_through_the_job_and_leaves_no_files(tmp_path, monkeypatch, c
     main(["demo"])
     out = capsys.readouterr().out
     assert [out.count(f"\ntlab {name}: ") for name in ("compare", "words", "acoustics", "verify")] == [1, 1, 1, 1]
-    assert "reference pk2, 855 words" in out
-    assert "851 words, 5 heard by no pass." in out
+    for name in ("compare", "verify"):
+        assert (ROOT / "tests" / "golden" / f"{name}.txt").read_text(encoding="utf8").splitlines()[-1] in out
     assert not list(tmp_path.iterdir())
 
 
@@ -73,8 +82,8 @@ def fake_models(monkeypatch, text):
     result = [{"w": w, "s": 0.0, "e": 1.0, "p": 0.9} for w in text.split()], [{"s": 0.0, "e": 1.0, "text": text}]
     monkeypatch.setattr(asr, "require_mlx", lambda: None)
     monkeypatch.setattr(asr, "to_wav", lambda src, work: ("audio16k.wav", [0] * asr.SR))
-    monkeypatch.setattr(asr, "run_parakeet", lambda *args: result)
-    monkeypatch.setattr(asr, "run_whisper", lambda *args: result)
+    for name in ("run_cohere", "run_parakeet", "run_whisper", "run_qwen"):
+        monkeypatch.setattr(asr, name, lambda *args: result)
 
 
 def test_asr_makes_its_own_folder_and_a_draft(tmp_path, monkeypatch, capsys):
@@ -94,18 +103,30 @@ def test_asr_leaves_no_folder_for_a_name_that_is_wrong(tmp_path, monkeypatch):
     assert not list(tmp_path.iterdir())
 
 
+def test_cohere_only_runs_in_the_languages_it_knows(tmp_path, monkeypatch):
+    fake_models(monkeypatch, "God morgen.")
+    asr.main(["call.mp3", str(tmp_path / "work"), "--lang", "da"])
+    assert passes.names(tmp_path / "work") == ["pk3", "wv3", "qw3"]
+
+
+def test_a_pass_that_does_not_exist_is_refused_before_anything_runs(tmp_path, monkeypatch):
+    fake_models(monkeypatch, "Good morning.")
+    with pytest.raises(SystemExit, match="--only takes co2, pk3, wv3, qw3, not wtu"):
+        asr.main(["call.mp3", str(tmp_path / "work"), "--only", "wtu"])
+    assert not list(tmp_path.iterdir())
+
+
 def test_draft_is_the_first_pass_whatever_ran_last(tmp_path, monkeypatch):
     shutil.copytree(JOB / "work", tmp_path / "work", ignore=shutil.ignore_patterns("audio16k.wav", "._*"))
     fake_models(monkeypatch, "Something else.")
-    asr.main(["call.mp3", str(tmp_path / "work"), "--only", "wtu"])
-    lines = (tmp_path / "work" / "draft.txt").read_text(encoding="utf8").splitlines()
-    assert lines[:2] == ["# Speaker", "Good morning, everyone, and welcome to Lumavik's presentation of the third quarter of 2026."]
-    assert len(lines) == 86
+    asr.main(["call.mp3", str(tmp_path / "work"), "--only", "qw3"])
+    first = json.loads((JOB / "work" / "pass_co2.json").read_text(encoding="utf8"))["sents"]
+    assert (tmp_path / "work" / "draft.txt").read_text(encoding="utf8").splitlines() == ["# Speaker", *(s["text"] for s in first)]
 
 
 def test_draft_with_a_number_sign_stays_readable(tmp_path):
     sents = [{"text": "We are"}, {"text": "#1 in Europe."}, {"text": ""}]
-    (tmp_path / "pass_pk2.json").write_text(json.dumps({"sents": sents}), encoding="utf8")
+    (tmp_path / "pass_co2.json").write_text(json.dumps({"sents": sents}), encoding="utf8")
     asr.write_draft(tmp_path)
     assert passes.read_final(tmp_path / "draft.txt")[0]["paras"] == ["We are #1 in Europe."]
 
@@ -122,7 +143,7 @@ def forbidden(*args, **kwargs):
     ([{"id": "one", "span": "00:01-00:02"}, {"id": "one", "start": 3, "end": 4}], "two jobs have the same id"),
 ])
 def test_score_checks_the_jobs_before_any_model_loads(jobs, message, tmp_path, monkeypatch):
-    for name in ("whisper_pass", "parakeet_pass"):
+    for name in ("cohere_pass", "parakeet_pass", "whisper_pass", "qwen_pass"):
         monkeypatch.setattr(score, name, forbidden)
     monkeypatch.setattr(score, "require_mlx", lambda: None)
     write_wav(tmp_path, [0] * 40 * score.SR)

@@ -14,7 +14,7 @@ import numpy as np
 FILLERS = {"uh", "um", "uhm", "umm", "er", "erm", "ah", "eh", "ehm", "hmm", "hm", "mm", "mhm", "øh", "øhm", "æh", "æhm", "öh"}
 CANON = {"alright": "all right", "ok": "okay", "favour": "favor", "realise": "realize", "realised": "realized",
          "unfavourable": "unfavorable", "toward": "towards"}
-ORDER = ["pk2", "pk3", "wv3", "wtu"]
+ORDER = ["co2", "pk3", "wv3", "qw3"]
 SR = 16000
 HERE = os.path.dirname(os.path.abspath(__file__))
 TEMPLATE = os.path.join(HERE, "assets", "template.docx")
@@ -56,6 +56,14 @@ def load_all(work):
     return {n: load(os.path.join(work, f"pass_{n}.json")) for n in names(work)}
 
 
+def given_words(work):
+    out = set()
+    for n in names(work):
+        with open(os.path.join(work, f"pass_{n}.json"), encoding="utf8") as f:
+            out.update(norm(json.load(f).get("prompt") or ""))
+    return out
+
+
 def read_wav(work):
     path = os.path.join(work, "audio16k.wav")
     if not os.path.exists(path):
@@ -65,9 +73,11 @@ def read_wav(work):
 
 
 def require_mlx():
-    if any(importlib.util.find_spec(m) is None for m in ("mlx_whisper", "parakeet_mlx")):
+    if any(importlib.util.find_spec(m) is None for m in ("mlx_audio", "mlx_whisper", "parakeet_mlx")):
         sys.exit("this step runs the models with MLX and needs an Apple Silicon Mac. To install them:\n"
                  "uv tool install 'transcript-lab[mlx] @ git+https://github.com/ML-KYBER/transcript-lab'")
+    import mlx.core as mx
+    mx.set_cache_limit(512 * 1024 * 1024)
 
 
 def document_xml(path):

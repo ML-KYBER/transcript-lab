@@ -1,29 +1,42 @@
 # Third-party models, libraries and tools
 
-This repository contains its own code and the demo material. It does not contain the models, libraries or tools below: they are installed or downloaded by you. Each licence was looked up at the address shown, on 29 December 2026. Read the licence itself before you rely on it.
+This repository contains its own code and the demo material. It does not contain the models, libraries or tools below: they are installed or downloaded by you. Each licence was looked up at the address shown, on 29 and 30 December 2026. Read the licence itself before you rely on it.
 
 ## Models, downloaded on first use
 
 | Model | Licence | Checked at |
 |---|---|---|
-| `mlx-community/parakeet-tdt-0.6b-v2` | CC BY 4.0 | https://huggingface.co/api/models/mlx-community/parakeet-tdt-0.6b-v2 |
-| its original, `nvidia/parakeet-tdt-0.6b-v2` | CC BY 4.0 | https://huggingface.co/api/models/nvidia/parakeet-tdt-0.6b-v2 |
+| `mlx-community/cohere-transcribe-2.0-8bit` | Apache-2.0 | https://huggingface.co/api/models/mlx-community/cohere-transcribe-2.0-8bit |
+| its original, `CohereLabs/cohere-transcribe-2.0` | Apache-2.0 | https://huggingface.co/api/models/CohereLabs/cohere-transcribe-2.0 |
 | `mlx-community/parakeet-tdt-0.6b-v3` | CC BY 4.0 | https://huggingface.co/api/models/mlx-community/parakeet-tdt-0.6b-v3 |
 | its original, `nvidia/parakeet-tdt-0.6b-v3` | CC BY 4.0 | https://huggingface.co/api/models/nvidia/parakeet-tdt-0.6b-v3 |
 | `mlx-community/whisper-large-v3-mlx` | MIT | https://huggingface.co/api/models/mlx-community/whisper-large-v3-mlx |
-| `mlx-community/whisper-large-v3-turbo` | not confirmed: its model card names no licence | https://huggingface.co/api/models/mlx-community/whisper-large-v3-turbo |
-| original `openai/whisper-large-v3` | Apache-2.0 on the model card | https://huggingface.co/api/models/openai/whisper-large-v3 |
-| original `openai/whisper-large-v3-turbo` | MIT | https://huggingface.co/api/models/openai/whisper-large-v3-turbo |
+| its original, `openai/whisper-large-v3` | Apache-2.0 on the model card | https://huggingface.co/api/models/openai/whisper-large-v3 |
 | Whisper code, `openai/whisper` | MIT | https://api.github.com/repos/openai/whisper/license |
+| `mlx-community/Qwen3-ASR-1.7B-8bit` | Apache-2.0 | https://huggingface.co/api/models/mlx-community/Qwen3-ASR-1.7B-8bit |
+| its original, `Qwen/Qwen3-ASR-1.7B` | Apache-2.0 | https://huggingface.co/api/models/Qwen/Qwen3-ASR-1.7B |
 
 CC BY 4.0 asks for attribution when you share the material it covers. The Parakeet models are by NVIDIA.
+
+## Used only by the benchmark
+
+[`bench/`](bench/README.md) compares the four models with three others and downloads stretches of real earnings calls. None of it is in this repository, and you need none of it to use the tool.
+
+| Part | Licence | Checked at |
+|---|---|---|
+| Earnings-22, recordings and transcripts of earnings calls, by Rev | CC BY-SA 4.0 | https://raw.githubusercontent.com/revdotcom/speech-datasets/main/earnings22/README.md |
+| `mlx-community/parakeet-tdt-0.6b-v2` | CC BY 4.0 | https://huggingface.co/api/models/mlx-community/parakeet-tdt-0.6b-v2 |
+| `selcukkubur/parakeet-ultra-mlx`, from `moondream/parakeet-ultra` | CC BY 4.0 | https://huggingface.co/api/models/selcukkubur/parakeet-ultra-mlx |
+| `mlx-community/whisper-large-v3-turbo` | not confirmed: its model card names no licence | https://huggingface.co/api/models/mlx-community/whisper-large-v3-turbo |
 
 ## Libraries
 
 | Library | Used for | Licence | Checked at |
 |---|---|---|---|
+| mlx-audio | running Cohere Transcribe and Qwen3-ASR | MIT | https://pypi.org/pypi/mlx-audio/json |
 | parakeet-mlx | running Parakeet | Apache-2.0 | https://pypi.org/pypi/parakeet-mlx/json |
 | mlx-whisper | running Whisper | MIT | https://pypi.org/pypi/mlx-whisper/json |
+| transformers | Qwen's tokenizer, and the text normaliser of the benchmark | Apache-2.0 | https://pypi.org/pypi/transformers/json |
 | mlx | arrays on Apple Silicon | MIT | https://pypi.org/pypi/mlx/json |
 | numpy | arrays | BSD-3-Clause, with parts under 0BSD, MIT or CC0-1.0 as listed by the project | https://pypi.org/pypi/numpy/json |
 | librosa | audio features and pitch | ISC | https://pypi.org/pypi/librosa/json |

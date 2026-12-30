@@ -7,17 +7,16 @@ from .passes import load_all, norm, read_final, ts
 
 def main(argv=None, prog=None):
     ap = argparse.ArgumentParser(prog=prog, description="Check a final transcript against the passes: words no pass "
-                                 "heard, words both model families heard that were left out, and words only one "
-                                 "pass backs.")
+                                 "heard, words two passes heard that were left out, and words only one pass backs.")
     ap.add_argument("work")
     ap.add_argument("final")
-    ap.add_argument("--pair", default=None, help="two passes from different families, default the first parakeet and whisper")
+    ap.add_argument("--pair", default=None, help="the two passes for the second list, default the first two")
     a = ap.parse_args(argv)
     P = load_all(a.work)
     fin = [n for t in read_final(a.final) for p in t["paras"] for n in norm(p)]
-    pair = a.pair.split(",") if a.pair else [next((n for n in P if n.startswith(x)), None) for x in ("pk", "w")]
+    pair = a.pair.split(",") if a.pair else list(P)[:2]
     if len(pair) != 2 or any(n not in P for n in pair):
-        sys.exit(f"verify needs one Parakeet and one Whisper pass, and there is only {', '.join(P)}")
+        sys.exit(f"verify needs two passes to compare, and there is only {', '.join(P)}")
     sup = [set() for _ in fin]
     tmap, dels = {}, {n: [] for n in pair}
     for name, h in P.items():

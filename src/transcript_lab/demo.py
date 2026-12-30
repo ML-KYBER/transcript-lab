@@ -25,7 +25,7 @@ def main(argv=None, prog=None):
     argparse.ArgumentParser(prog=prog, description="Walk through a finished job: six minutes of an invented company's "
                             "earnings call. Needs no models and leaves no files.").parse_args(argv)
     print("Six minutes of an invented earnings call, already transcribed four times.")
-    print("pk2 and pk3 are Parakeet, wv3 and wtu are Whisper, pl is the webcast platform.")
+    print("co2 is Cohere Transcribe, pk3 Parakeet, wv3 Whisper, qw3 Qwen, and pl the webcast platform.")
     with tempfile.TemporaryDirectory() as folder:
         paths = {name: os.path.join(folder, name) for name in FILES}
         for name, place in FILES.items():

@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.12,<3.16"
 license = "MIT"
 license-files = ["LICENSE"]
-keywords = ["transcription", "speech recognition", "whisper", "parakeet", "mlx", "speaker attribution"]
+keywords = ["transcription", "speech recognition", "cohere transcribe", "qwen3-asr", "whisper", "parakeet", "mlx", "speaker attribution"]
 classifiers = [
     "Environment :: Console",
     "Operating System :: MacOS",
@@ -26,8 +26,9 @@ dependencies = [
 
 [project.optional-dependencies]
 mlx = [
-    "parakeet-mlx>=0.7; sys_platform == 'darwin' and platform_machine == 'arm64'",
+    "mlx-audio==0.6.13; sys_platform == 'darwin' and platform_machine == 'arm64'",
     "mlx-whisper>=0.4.3; sys_platform == 'darwin' and platform_machine == 'arm64'",
+    "parakeet-mlx>=0.7; sys_platform == 'darwin' and platform_machine == 'arm64'",
 ]
 dev = [
     "pytest>=8",

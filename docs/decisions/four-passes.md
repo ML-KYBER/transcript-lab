@@ -1,4 +1,4 @@
-# Four passes from two model families
+# Four passes with four models
 
 ## Context
 
@@ -6,8 +6,8 @@ One recogniser gives a text without saying where it is wrong. Its own confidence
 
 ## Decision
 
-Transcribe with Parakeet v2 and v3 and with Whisper large-v3 and turbo. Read agreement as evidence and disagreement as the place to listen.
+Transcribe with four models from four makers: Cohere Transcribe 2.0, Parakeet v3, Whisper large-v3 and Qwen3-ASR 1.7B. Read agreement as evidence and disagreement as the place to listen. Until version 1.2 the four were two versions of Parakeet and two of Whisper.
 
 ## Consequence
 
-A job takes about four times the model work, and the errors the passes share stay hidden. In return, attention goes to the places in doubt. Languages other than English have three passes.
+A job takes about four times the model work, and the errors the passes share stay hidden. In return, attention goes to the places in doubt. Fewer errors are shared than with two pairs of relatives, and [the benchmark](../choosing-the-models.md) says how many. A language that Cohere Transcribe does not know has three passes.
