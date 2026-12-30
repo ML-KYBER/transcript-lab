@@ -9,22 +9,9 @@
   <img src="docs/films/edit-light.webp" alt="The page of tlab edit on the demo call. On the left the transcript with its speakers and the doubtful words marked, on the right one place after the other with the wordings the four models heard. A pointer clicks the right one, a word is typed at a silence, and a speaker gets a name." width="1000">
 </picture>
 
-## Try it
-
-[Open the demo call in your browser](https://ml-kyber.github.io/transcript-lab/lab/edit.html). It is the page you work on, with a six-minute call of an invented company.
-
-Or run it yourself. On a Mac with [Homebrew](https://brew.sh), paste these two lines into Terminal:
-
-```
-brew install uv
-uvx --from git+https://github.com/ML-KYBER/transcript-lab tlab demo
-```
-
-It needs no speech models. [uv](https://docs.astral.sh/uv/) gets the right Python by itself, and `uv cache clean` throws away the 0.7 GB it downloaded. Without Homebrew, or on Windows and Linux, [install uv](https://docs.astral.sh/uv/getting-started/installation/) first and run only the second line.
-
 ## Use it on your own recording
 
-You need an Apple Silicon Mac with about 7 GB of free memory, and just under 11 GB of space for the speech models, which are downloaded the first time.
+You need an Apple Silicon Mac with about 7 GB of free memory, and just under 11 GB of space for the speech models, which are downloaded the first time. With [Homebrew](https://brew.sh), paste these lines into Terminal:
 
 ```
 brew install uv ffmpeg
@@ -32,7 +19,7 @@ uv tool install "transcript-lab[mlx] @ git+https://github.com/ML-KYBER/transcrip
 uv tool update-shell
 ```
 
-Open a new Terminal window, so that it knows the new command, and give it a recording:
+[uv](https://docs.astral.sh/uv/) installs the tool and gets the right Python by itself. Open a new Terminal window, so that it knows the new command, and give it a recording:
 
 ```
 tlab asr call.mp3
@@ -65,7 +52,7 @@ You do not have to keep it. `tlab uninstall` takes the tool and its 11 GB of spe
 
 One model gives you a text without saying where it is wrong. Four give you a list of places to check. They come from four makers, because models of one family share more of their mistakes. [Which four, and why](docs/choosing-the-models.md), was measured on real earnings calls.
 
-No comparison finds everything. At 02:49 of the demo call a noise gate cut the first syllable of "unchanged", and all four hear "changed". No model can bring that syllable back. The tool marks the silence, and you read what the sentence says. A name can be like that too, when all four spell it the same wrong way: you find those with the company's own material. The [gotchas](docs/gotchas.md) explain how.
+No comparison finds everything. At 02:49 of the [demo call](docs/demo.md) a noise gate cut the first syllable of "unchanged", and all four hear "changed". No model can bring that syllable back. The tool marks the silence, and you read what the sentence says. A name can be like that too, when all four spell it the same wrong way: you find those with the company's own material. The [gotchas](docs/gotchas.md) explain how.
 
 ## How a job goes
 
